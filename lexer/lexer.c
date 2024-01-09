@@ -5,15 +5,15 @@
 #include "token.h"
 struct lexer *lexer_new(FILE *input)
 {
-    char *buf = malloc(100);
-    size_t r = fread(buf, sizeof(char), 100, input);
+    char *buf = malloc(128);
+    size_t r = fread(buf, sizeof(char), 128, input);
     if (r == 0)
         return NULL;
     struct lexer *new = malloc(sizeof(struct lexer));
     if (!new)
         return NULL;
     buf[r-1] = '\0';
-    new->input = malloc(100);
+    new->input = malloc(128);
     strcpy(new->input, buf);
     new->pos = 0;
     free(buf);
@@ -64,7 +64,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
         token.type = TOKEN_ELIF;
         lexer->pos += 4;
     }
-    else if (strncmp(&lexer->input[lexer->pos], "ELSE", 4) == 0)
+    else if (strncmp(&lexer->input[lexer->pos], "else", 4) == 0)
     {
         token.type = TOKEN_ELSE;
         lexer->pos += 4;
@@ -106,7 +106,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
         token.value = new;
         lexer->pos++;
     }
-    else if (lexer->input[lexer->pos] == EOF)
+    else if (lexer->input[lexer->pos] == '\0')
     {
         token.type = TOKEN_EOF;
         lexer->pos++;
