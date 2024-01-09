@@ -1,1 +1,1 @@
-echo then
+echo else
