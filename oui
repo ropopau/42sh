@@ -1,0 +1,54 @@
+==============================
+instruction rapide et temporaires pour les copains
+
+==============================
+EXECUTIONS
+
+executez dans cet ordre:
+- ./src/ztempsh/start.sh
+- make
+Pour executer le binaire: ./src/42sh 
+Pour tester: make check
+
+
+pour supprimer tout:
+- ./src/ztempsh/delete.sh
+
+
+==============================
+INFOS SUR L'ARBORESCENCE ACTUELLE:
+
+.
+├── src
+│   ├── lexer
+│   │   ├── tests
+│   │   │   └── nimp.sh
+│   │   ├── lexer.c
+│   │   ├── lexer.h
+│   │   └── Makefile.am
+│   ├── parser
+│   │   ├── tests
+│   │   │   └── nimp.sh
+│   │   ├── Makefile.am
+│   │   ├── parser.c
+│   │   └── parser.h
+│   ├── 42sh.c
+│   └── Makefile.am
+├── tests
+│   ├── Makefile.am
+│   └── testsuite.sh
+├── ztempsh
+│   ├── delete.sh
+│   └── start.sh
+├── configure.ac
+└── Makefile.am
+
+
+src/42sh.c est le fichier avec la fonction main
+
+pour chaque modules: - Un dossier a son noms et dans ce dossier:
+                        - fichier Makefile.am, 
+                        - un sourcecode .c
+                        - dossier "tests" pour les tests unitaires
+
+
