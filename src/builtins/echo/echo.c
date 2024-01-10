@@ -33,13 +33,9 @@ int is_option(char *source){
 void print_apply_ws(char *str, int escaped){
     int i = 0;
     while (str[i] != '\0'){
-
         if (str[i] == '\\' && str[i + 1] != '\0'){
-            // Si les whitespace ne sont escaped
             if (!escaped){
-                // On verifie le suivant
                 i++;
-                // Verifie si null
                 switch (str[i]){
                     case 'a':
                         putchar('\a');
@@ -63,23 +59,17 @@ void print_apply_ws(char *str, int escaped){
                         putchar('\r');
                         break;
                     default:
-                        // Si pas un whitespace,
                         putchar('\\');
                         break;
                 }
                 i++;
                 if (str[i] == '\0')
                     return;
-
             }
         }
         putchar(str[i]);
         i++;
     }
-
-
-
-
 }
 
 
@@ -102,7 +92,8 @@ int echo(char **args){
     int *pt_esc = &is_escaped;
     int *pt_nl = &is_newline;
     int ind = 1; // Index des arguments
-    
+    if (args[ind] == NULL)
+        return 0;
     int opt_flag = 0;
     
     if (is_option(args[ind]))
