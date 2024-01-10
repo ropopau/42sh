@@ -2,7 +2,6 @@
 #define AST_H
 
 #include <unistd.h>
-#include "parser.h"
 
 
 enum ast_type

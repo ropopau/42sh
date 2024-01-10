@@ -10,7 +10,7 @@ enum parser_status
 };
 
 
-enum parser_status parse(struct ast **,struct lexer*);
+enum parser_status parse(struct ast **res,struct lexer*);
 enum parser_status parse_list(struct ast **,struct lexer*);
 enum parser_status parse_simple_command(struct ast **,struct lexer*);
 enum parser_status parse_element(struct ast **,struct lexer*);
