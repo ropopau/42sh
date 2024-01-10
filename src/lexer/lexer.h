@@ -2,7 +2,7 @@
 #define LEXER_H
 
 #include "token.h"
-
+#include <stdio.h>
 /**
  * \page Lexer
  *
