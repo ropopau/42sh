@@ -43,7 +43,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
 {
     skip_space(lexer);
     struct token token;
-    if (lexer->pos > strlen(lexer->input))
+    if (lexer->pos > strlen(lexer->input) + 1)
     {
         token.type = TOKEN_ERROR;
         perror("taille de l'input depasse");
@@ -136,7 +136,7 @@ struct token lexer_peek(struct lexer *lexer)
                 lexer->pos--;
             lexer->pos -= 4;
         }
-        if (tmp.type == TOKEN_WORDS)
+        else if (tmp.type == TOKEN_WORDS)
         {
             while (lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
