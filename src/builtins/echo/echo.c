@@ -11,7 +11,6 @@ int containstr(char *source, char ch){
         if (source[i] == ch)
         {
             ind = i;
-            break;
         }
     }
     return ind;
@@ -35,48 +34,43 @@ void print_apply_ws(char *str, int escaped){
     int i = 0;
     while (str[i] != '\0'){
 
-        if (str[i] == '\\'){
-            
+        if (str[i] == '\\' && str[i + 1] != '\0'){
             // Si les whitespace ne sont escaped
             if (!escaped){
                 // On verifie le suivant
-                char act = str[i + 1];
-                if (act == '\0')
-                    return;
                 i++;
-                switch (str[i + 1]){
+                // Verifie si null
+                switch (str[i]){
                     case 'a':
-                        act = '\a';
+                        putchar('\a');
                         break;
                     case 'b':
-                        act = '\b';
+                        putchar('\b');
                         break;
                     case 't':
-                        act = '\t';
+                        putchar('\t');
                         break;
                     case 'n':
-                        act = '\n';
+                        putchar('\n');
                         break;
                     case 'v':
-                        act = '\v';
+                        putchar('\v');
                         break;
                     case 'f':
-                        act = '\f';
+                        putchar('\f');
                         break;
                     case 'r':
-                        act = '\r';
+                        putchar('\r');
                         break;
                     default:
                         // Si pas un whitespace,
                         putchar('\\');
-                        i--;
                         break;
                 }
-
                 i++;
-                if (act == '\0')
+                if (str[i] == '\0')
                     return;
-                putchar(act);
+
             }
         }
         putchar(str[i]);
@@ -87,33 +81,52 @@ void print_apply_ws(char *str, int escaped){
 
 
 }
+
+
+void update_option(char *partstr, int *pt_esc, int *pt_nl){
+    // Si c'est une option.
+    *pt_nl = (containstr(partstr, 'n') > -1) ? 0 : 1;
+    int small_e_ind = containstr(partstr, 'e');
+    int big_e_ind = containstr(partstr, 'E');
+    
+    if (small_e_ind > big_e_ind)
+        *pt_esc = 0;
+}
+
 // -e applique les \n\t 
 // -E n'applique pas
 // -n ne rajoute pas le \n a la fin du echo
 int echo(char **args){
-    int is_escaped = 0; // -e = 0  et -E = 1 (default)
+    int is_escaped = 1; // -e = 0  et -E = 1 (default)
     int is_newline = 1; // -n
+    int *pt_esc = &is_escaped;
+    int *pt_nl = &is_newline;
     int ind = 1; // Index des arguments
     
-    // Si c'est une option.
-    if (is_option(args[ind])){
-        is_newline = containstr(args[ind], 'n');
+    int opt_flag = 0;
     
-
-
-
+    if (is_option(args[ind]))
+        update_option(args[ind], pt_esc, pt_nl);
+    else{
+        print_apply_ws(args[ind], is_escaped);
+        putchar(' ');
+        opt_flag = 1;
     }
-
-
-    // Si rien a afficher.
-    if (args[ind] == NULL)
-        return 0;
-    
-    print_apply_ws(args[ind], is_escaped);
     ind++;
 
     while (args[ind] != NULL){
+        
+        // Si c'est une option, on met a jour les flags
+        if (is_option(args[ind]) && opt_flag == 0){
+            update_option(args[ind], pt_esc, pt_nl);
+            ind++;
+            continue;
+        }
+        // Sinon, on print 
         print_apply_ws(args[ind], is_escaped);
+        if (args[ind + 1] != NULL)
+            putchar(' ');
+        opt_flag = 1;
         ind++;
     }
     if (is_newline == 1)
