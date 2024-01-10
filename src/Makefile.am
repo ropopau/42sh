@@ -1,6 +1,8 @@
 # define the sub directories
 SUBDIRS = lexer \
-      parser
+      parser \
+	  builtins/echo \
+	  builtins/bool
 
 bin_PROGRAMS = 42sh
 
