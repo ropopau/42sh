@@ -1,15 +1,15 @@
-lib_LIBRARIES = libbuildins.a
+lib_LIBRARIES = libbuiltins.a
 
-libbuildins_a_SOURCES =  \
+libbuiltins_a_SOURCES =  \
 					   echo/echo.c \
 					   echo/echo.h \
 
-libbuildins_a_CPPFLAGS = -I$(top_srcdir)/src
+libbuiltins_a_CPPFLAGS = -I$(top_srcdir)/src
 
-libbuildins_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
+libbuiltins_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic
 
 check-local:
-	@echo --- TEST LIBBUILDINS.A ---
+	@echo --- TEST LIBBUILTINS.A ---
 	@./tests/nimp.sh
 
-noinst_LIBRARIES = libbuildins.a
+noinst_LIBRARIES = libbuiltins.a
