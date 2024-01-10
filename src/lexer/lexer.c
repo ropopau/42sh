@@ -109,6 +109,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
     else if (lexer->input[lexer->pos] == '\0')
     {
         token.type = TOKEN_EOF;
+        lexer->pos++;
     }
     else
     {
@@ -121,25 +122,18 @@ struct token parse_input_for_tok(struct lexer *lexer)
 struct token lexer_peek(struct lexer *lexer)
 {
     struct token tmp = parse_input_for_tok(lexer);
-    printf("%d\n", tmp.type);
     if (tmp.type != TOKEN_ERROR && tmp.type != TOKEN_EOF) 
     {
         if (tmp.type == TOKEN_IF || tmp.type == TOKEN_FI)
         {
-            while (lexer->input[lexer->pos - 1] == ' ')
-                lexer->pos--;
             lexer->pos -= 2;
         }
-        if (tmp.type == TOKEN_THEN || tmp.type == TOKEN_ELIF || tmp.type == TOKEN_ELSE)
+        else if (tmp.type == TOKEN_THEN || tmp.type == TOKEN_ELIF || tmp.type == TOKEN_ELSE)
         {
-            while (lexer->input[lexer->pos - 1] == ' ')
-                lexer->pos--;
             lexer->pos -= 4;
         }
-        if (tmp.type == TOKEN_WORDS)
+        else if (tmp.type == TOKEN_WORDS)
         {
-            while (lexer->input[lexer->pos - 1] == ' ')
-                lexer->pos--;
             while (chara(lexer->input[lexer->pos - 1]))
                 lexer->pos--;
         }
