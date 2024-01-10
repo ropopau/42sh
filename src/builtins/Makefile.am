@@ -3,6 +3,8 @@ lib_LIBRARIES = libbuiltins.a
 libbuiltins_a_SOURCES =  \
 					   echo/echo.c \
 					   echo/echo.h \
+					   dbool/dbool.c \
+					   dbool/dbool.h
 
 libbuiltins_a_CPPFLAGS = -I$(top_srcdir)/src
 
