@@ -121,17 +121,21 @@ struct token parse_input_for_tok(struct lexer *lexer)
 struct token lexer_peek(struct lexer *lexer)
 {
     struct token tmp = parse_input_for_tok(lexer);
-    if (tmp.type != TOKEN_ERROR) 
+    if (tmp.type != TOKEN_ERROR && tmp.type != TOKEN_EOF) 
     {
         if (tmp.type == TOKEN_IF || tmp.type == TOKEN_FI)
         {
             lexer->pos -= 2;
+            while (lexer->input[lexer->pos - 1] == ' ')
+                lexer->pos--;
         }
         else if (tmp.type == TOKEN_THEN || tmp.type == TOKEN_ELIF || tmp.type == TOKEN_ELSE)
         {
             lexer->pos -= 4;
+            while (lexer->input[lexer->pos - 1] == ' ')
+                lexer->pos--;
         }
-        else if (tmp.type == TOKEN_WORDS || tmp.type == TOKEN_EOF)
+        else if (tmp.type == TOKEN_WORDS)
         {
             while (lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
@@ -141,13 +145,21 @@ struct token lexer_peek(struct lexer *lexer)
         else
             lexer->pos--;
     }
+    if(tmp.type == TOKEN_WORDS)
+        free(tmp.value);
     return tmp;
 }
 
 struct token lexer_pop(struct lexer *lexer)
 {
     struct token tmp = parse_input_for_tok(lexer);
-    if (tmp.type != TOKEN_WORDS)
-        tmp.value = 0;
+    if(lexer->current_tok.type == TOKEN_WORDS)
+        free(lexer->current_tok.value);
+    lexer->current_tok = tmp;
+    lexer->current_tok.type = tmp.type;
+    if (lexer->current_tok.type == TOKEN_WORDS)
+        lexer->current_tok.value = tmp.value;
+    else
+        lexer->current_tok.value = NULL;
     return tmp;
 }
