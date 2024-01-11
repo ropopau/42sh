@@ -35,3 +35,29 @@ void append_list(struct list *list,struct ast *ast)
     temp->next = new;
     return;
 }
+
+
+void free_list(struct list *list)
+{
+    if(list == NULL)
+        return;
+    if(list->head == NULL)
+    {
+        free(list);
+        return;
+    }
+    struct list_item *temp = list->head;
+    while(temp != NULL)
+    {
+        if(temp->item->type == u_simple_command)
+        {
+            free_simple_command(temp->item->cat.u_simple_command);
+            free(temp->item);
+        }
+        struct list_item *temp_free = temp->next;
+        free(temp);
+        temp = temp_free;
+    }
+    free(list);
+}
+

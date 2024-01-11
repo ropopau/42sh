@@ -29,7 +29,6 @@ enum parser_status parse(struct ast **res,struct lexer *lexer)
             return PARSER_OK;
         }
     }
-    // free ?
     return PARSER_UNEXPECTED_TOKEN;
 }
 
