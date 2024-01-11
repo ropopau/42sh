@@ -1,5 +1,5 @@
 #include "ast.h"
-
+#include "parser.h"
 #include <err.h>
 #include <stdlib.h>
 
@@ -10,4 +10,12 @@ struct ast *ast_new(enum ast_type type)
         return NULL;
     new->type = type;
     return new;
+}
+void free_ast(struct ast **ast)
+{
+    if((*ast)->type == u_simple_command)
+    {
+        free_simple_command((*ast)->cat.u_simple_command);
+    }
+    free(*ast);
 }
