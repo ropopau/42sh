@@ -39,6 +39,7 @@ int check_apo(struct lexer *lexer)
             return 0;
         }
     }
+    lexer->pos = start_pos;
     return 1;
 }
 
