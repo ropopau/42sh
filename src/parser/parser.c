@@ -4,33 +4,6 @@
 #include "ast.h"
 #include <string.h>
 
-
-struct simple_command *create_simple_command(struct lexer *lexer)
-{
-    struct simple_command *new = malloc(sizeof(struct simple_command));
-    char **str = malloc(sizeof(char *) * 2);
-    char * temp = malloc(strlen(lexer->current_tok.value) + 1);
-    strcpy(temp,lexer->current_tok.value);
-    str[0] = temp;
-    str[1] = NULL;
-    new->taille = 2;
-    new->args = str;
-    return new;
-}
-
-
-
-void append_simple_command(struct simple_command *res,struct lexer *lexer)
-{
-    res->args = realloc(res->args,res->taille * sizeof(char *) + sizeof(char *));
-    char * temp = malloc(strlen(lexer->current_tok.value) + 1);
-    strcpy(temp,lexer->current_tok.value);
-    res->args[res->taille - 1] = temp;
-    res->args[res->taille] = NULL;
-    res->taille += 1;
-
-}
-
 /*
     input   -> list '\n'
             |  list EOF
@@ -66,17 +39,33 @@ enum parser_status parse(struct ast **res,struct lexer *lexer)
 
 */
 
-
 enum parser_status parse_list(struct ast **res,struct lexer *lexer)
 {
+    struct ast *ltemp = NULL;
 
-    if(parse_simple_command(res,lexer) == PARSER_OK)
+    if(parse_simple_command(&ltemp,lexer) == PARSER_OK)
     {
+        *res = ast_new(u_list);
+        struct list *list = create_list(lexer); // create list
+        (*res)->cat.u_list = list;
+        (*res)->type = u_list;
+        append_list(list,ltemp);
+        struct token token = lexer_peek(lexer);
+        while(token.type == TOKEN_PV)
+        {
+            lexer_pop(lexer);
+            struct ast *rtemp = NULL;
+            if(parse_simple_command(&rtemp,lexer) == PARSER_OK)
+            {
+                append_list(list,rtemp);
+            }
+            token = lexer_peek(lexer);
+
+        }
         return PARSER_OK;
     }
     return PARSER_UNEXPECTED_TOKEN;
 }
-
 
 /*
 
@@ -90,13 +79,13 @@ enum parser_status parse_list(struct ast **res,struct lexer *lexer)
 enum parser_status parse_simple_command(struct ast **res,struct lexer *lexer)
 {
     struct token token = lexer_peek(lexer);
-    if (token.type == TOKEN_WORDS)
+    if (token.type == TOKEN_WORDS || token.type == TOKEN_APO)
     {
         token = lexer_pop(lexer);
         struct ast *temp = ast_new(u_simple_command);
         *res =temp;
         struct simple_command *new = create_simple_command(lexer);
-        (*res)->cat.u_simple_com = new;
+        (*res)->cat.u_simple_command = new;
         (*res)->type = u_simple_command;
         while(parse_element(res,lexer)== PARSER_OK)
         {
@@ -119,12 +108,41 @@ enum parser_status parse_element(struct ast **res,struct lexer *lexer)
 {
 
     struct token token = lexer_peek(lexer);
-    if (token.type == TOKEN_WORDS)
+    if (token.type == TOKEN_WORDS || token.type == TOKEN_APO)
     {
         token = lexer_pop(lexer);
-        append_simple_command((*res)->cat.u_simple_com,lexer);
+        append_simple_command((*res)->cat.u_simple_command,lexer);
         return PARSER_OK;
     }
     return PARSER_UNEXPECTED_TOKEN;
 }
 
+enum parser_status parse_command(struct ast **res,struct lexer *lexer)
+{
+
+    if (parse_simple_command(res,lexer) == PARSER_OK)
+    {
+        return PARSER_OK;
+    }
+    return PARSER_UNEXPECTED_TOKEN;
+}
+
+enum parser_status parse_pipeline(struct ast **res,struct lexer *lexer)
+{
+
+    if (parse_command(res, lexer) == PARSER_OK)
+    {
+        return PARSER_OK;
+    }
+    return PARSER_UNEXPECTED_TOKEN;
+}
+
+enum parser_status parse_and_or(struct ast **res,struct lexer *lexer)
+{
+
+    if (parse_pipeline(res, lexer) == PARSER_OK)
+    {
+        return PARSER_OK;
+    }
+    return PARSER_UNEXPECTED_TOKEN;
+}
