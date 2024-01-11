@@ -224,7 +224,7 @@ Test(parse_input, parse_bn)
     lexer_free(lexer);
 }
 
-/*Test(parse_input, parse_apo)
+Test(parse_input, parse_apo)
 {
     FILE *file = fopen("parse_apo.txt", "r");
     struct lexer *lexer = lexer_new(file);
@@ -238,7 +238,7 @@ Test(parse_input, parse_bn)
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
 act_type, exp_type); lexer_free(lexer);
-}*/
+}
 
 Test(parse_input, parse_words)
 {
