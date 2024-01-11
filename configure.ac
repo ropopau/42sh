@@ -22,6 +22,7 @@ AX_COMPILER_FLAGS([], [], [], [-Wall -Wextra -Werror -Wvla -pedantic -std=c99])
 # List Makefile in subdirectories
 AC_CONFIG_FILES([
                     Makefile
+                    tests/Makefile
                     src/Makefile
                     src/lexer/Makefile
                     src/parser/Makefile
