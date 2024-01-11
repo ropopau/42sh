@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "builtins/echo.h"
 
 
 int main(int argc,char *argv[])
