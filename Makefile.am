@@ -6,6 +6,8 @@ bin_PROGRAMS = 42sh
 	src/lexer/lexer.c src/lexer/lexer.h src/lexer/token.h \
 	src/builtins/echo/echo.c src/builtins/echo/echo.h \
 	src/builtins/bool/dbool.c src/builtins/bool/dbool.h
+	src/eval/eval_ast.c src/eval/eval_list.c src/eval_simple_command.c \
+	src/usage/usage.c src/usage/usage.h 
 
 42sh_CFLAGS = -Wall -Werror -Wextra -std=c99 -pedantic
 42sh_CPPFLAGS = -Isrc

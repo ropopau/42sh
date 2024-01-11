@@ -27,5 +27,7 @@ AC_CONFIG_FILES([
                     src/parser/Makefile
                     src/builtins/echo/Makefile
                     src/builtins/bool/Makefile
+                    src/usage/Makefile
+                    src/eval/Makefile
                 ])
 AC_OUTPUT
