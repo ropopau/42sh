@@ -26,6 +26,22 @@ void lexer_free(struct lexer *lexer)
     free(lexer);
 }
 
+int check_apo(struct lexer *lexer)
+{
+    int start_pos = lexer->pos;
+    lexer->pos++;
+    while (strncmp("'",&lexer->input[lexer->pos],1) != 0)
+    {
+        lexer->pos++;
+        if (lexer->pos > strlen(lexer->input) + 1)
+        {
+            lexer->pos = start_pos;
+            return 0;
+        }
+    }
+    return 1;
+}
+
 void value(struct lexer *lexer, struct token *token)
 {
     if (token->type == TOKEN_APO)
@@ -73,8 +89,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
     if (lexer->pos > strlen(lexer->input) + 1)
     {
         token.type = TOKEN_ERROR;
-        perror("taille de l'input depasse");
-        return token;
+        fprintf(stderr, "taille de l'input depasse\n");
     }
     else if (strncmp(&lexer->input[lexer->pos], "if", 2) == 0)
     {
@@ -113,8 +128,16 @@ struct token parse_input_for_tok(struct lexer *lexer)
     }
     else if (strncmp(&lexer->input[lexer->pos], "'", 1) == 0)
     {
-        token.type = TOKEN_APO;
-        value(lexer, &token);
+        if (check_apo(lexer) == 0)
+        {
+            token.type = TOKEN_ERROR;
+            token.value = "unexpected EOF while looking for matching `''\n";
+        }
+        else
+        {
+            token.type = TOKEN_APO;
+            value(lexer, &token);
+        }
     }
     else if (lexer->input[lexer->pos] == '\0')
     {
