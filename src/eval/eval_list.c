@@ -1,10 +1,17 @@
 #include "eval.h"
 
-void execute_simple_command(struct simple_command * com)
+void execute_list(struct list *list)
 {
-    if(com->args[0] != NULL)
+    if(list == NULL || list->head == NULL)
+        return;
+    struct list_item * temp = list->head;
+    while(temp != NULL)
     {
-        if(strcmp(com->args[0],"echo") == 0)
-            echo(com->args);
+        if(temp->item->type == u_simple_command)
+        {
+            execute_simple_command(temp->item->cat.u_simple_command);
+        }
+        temp = temp->next;
     }
+
 }

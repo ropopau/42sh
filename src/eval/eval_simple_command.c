@@ -1,17 +1,15 @@
 #include "eval.h"
-
-void execute_list(struct list *list)
+#include <stdio.h>
+void execute_simple_command(struct simple_command * com)
 {
-    if(list == NULL || list->head == NULL)
-        return;
-    struct list_item * temp = list->head;
-    while(temp != NULL)
+    if(com->args[0] != NULL)
     {
-        if(temp->item->type == u_simple_command)
+        if(strcmp(com->args[0],"echo") == 0)
+            echo(com->args);
+        else
         {
-            execute_simple_command(temp->item->cat.u_simple_command);
+            fprintf(stderr,"42sh: %s: command not found\n",com->args[0]);
         }
-        temp = temp->next;
     }
 
 }
