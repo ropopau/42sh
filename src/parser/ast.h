@@ -41,6 +41,7 @@ struct ast
 
 
 struct ast *ast_new(enum ast_type);
-void free_ast(struct ast **ast);
-
+void free_ast(struct ast *ast);
+void free_list(struct list *list);
+void free_simple_command(struct simple_command *res);
 #endif // AST_H
