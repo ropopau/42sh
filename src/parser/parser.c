@@ -29,6 +29,10 @@ enum parser_status parse(struct ast **res,struct lexer *lexer)
             return PARSER_OK;
         }
     }
+    if(token.type == TOKEN_ERROR)
+    {
+        fprintf(stderr,"%s",token.value);
+    }
     return PARSER_UNEXPECTED_TOKEN;
 }
 

@@ -21,5 +21,4 @@ void free_ast(struct ast *ast)
     {
         free_list(ast->cat.u_list);
     }
-    free(ast);
 }
