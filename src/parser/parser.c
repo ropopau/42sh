@@ -46,7 +46,7 @@ enum parser_status parse_list(struct ast **res,struct lexer *lexer)
     if(parse_simple_command(&ltemp,lexer) == PARSER_OK)
     {
         *res = ast_new(u_list);
-        struct list *list = create_list(lexer); // create list
+        struct list *list = create_list(); // create list
         (*res)->cat.u_list = list;
         (*res)->type = u_list;
         append_list(list,ltemp);

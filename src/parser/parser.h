@@ -18,6 +18,6 @@ enum parser_status parse_element(struct ast **,struct lexer*);
 struct simple_command *create_simple_command(struct lexer *lexer);
 void append_simple_command(struct simple_command *res,struct lexer *lexer);
 void free_simple_command(struct simple_command *res);
-struct list *create_list(struct lexer *lexer);
+struct list *create_list(void);
 void append_list(struct list *list,struct ast*);
 #endif //PARSER_H
