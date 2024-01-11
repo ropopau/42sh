@@ -7,7 +7,7 @@
 enum ast_type
 {
     u_list,
-    u_simple_command,
+    u_simple_command
 };
 
 struct list
