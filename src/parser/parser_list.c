@@ -5,7 +5,7 @@
 #include <string.h>
 
 
-struct list *create_list(struct lexer *lexer)
+struct list *create_list(void)
 {
     struct list *new = malloc(sizeof(struct list));
     new->size = 0;

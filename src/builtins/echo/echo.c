@@ -7,7 +7,7 @@
 int containstr(char *source, char ch){
     int ind = -1;
 
-    for (int i = 0; i < strlen(source); i++){
+    for (size_t i = 0; i < strlen(source); i++){
         if (source[i] == ch)
         {
             ind = i;

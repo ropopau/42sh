@@ -2,7 +2,7 @@ lib_LIBRARIES = libecho.a
 
 libecho_a_SOURCES =  \
 					   echo.c \
-					   echo.h \
+					   echo.h 
 
 libecho_a_CPPFLAGS = -I$(top_srcdir)/src
 
