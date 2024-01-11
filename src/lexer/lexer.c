@@ -44,7 +44,7 @@ void value(struct lexer *lexer, struct token *token)
     }
     else if(token->type == TOKEN_WORDS)
     {
-        while (lexer->input[lexer->pos] != ' ' && lexer->input[lexer->pos] != '\n' && lexer->input[lexer->pos] != '\0')
+        while (lexer->input[lexer->pos] != ' ' && lexer->input[lexer->pos] != '\n' && lexer->input[lexer->pos] != '\0' && lexer->input[lexer->pos] != ';' )
         {
             lexer->pos++;
             len++;
