@@ -2,8 +2,7 @@
 
 SUBDIRS = lexer \
       parser \
-	  builtins/echo \
-	  builtins/bool \
+	  builtins \
 	  eval \
 	  usage
 

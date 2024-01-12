@@ -6,12 +6,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-
-int main(int argc,char *argv[])
-{
+int launch(int argc, char *argv[]){
     FILE * f = create_input(argc,argv);
     if(f == NULL)
         return 2;
+
     struct lexer *lexer = lexer_new(f);
     struct ast *ast;
     enum parser_status status = parse(&ast,lexer);
@@ -26,4 +25,19 @@ int main(int argc,char *argv[])
     free_ast(ast);
     lexer_free(lexer);
     fclose(f);
+    return 0;
 }
+
+int main(int argc,char *argv[]){
+    int ret = 0;
+    if (argc == 1){
+        while (1){
+            ret = launch(argc, argv);
+        }
+    }
+    else{
+        ret = launch(argc, argv);
+    }
+    return ret;
+}
+

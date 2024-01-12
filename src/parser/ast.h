@@ -6,9 +6,29 @@
 
 enum ast_type
 {
+    u_if,
+    u_co_list,
     u_list,
     u_simple_command
 };
+
+struct co_list{
+    struct co_list_item *head;
+    size_t size;
+};
+
+struct co_list_item{
+    struct co_list_item *next;
+    struct ast *item;
+};
+
+struct pif {
+    struct ast *cond;
+    struct ast *then;
+    struct ast *elif;
+};
+
+
 
 struct list
 {
@@ -32,6 +52,8 @@ struct ast
 {
     union u_ast
     {
+        struct pif *u_if;
+        struct co_list *u_co_list;
         struct list * u_list;
         struct simple_command * u_simple_command;
     } cat;

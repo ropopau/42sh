@@ -25,10 +25,14 @@ AC_CONFIG_FILES([
                     tests/Makefile
                     src/Makefile
                     src/lexer/Makefile
+                    src/lexer/tests/Makefile
                     src/parser/Makefile
+                    src/builtins/Makefile
+                    src/builtins/tests/Makefile
                     src/builtins/echo/Makefile
                     src/builtins/bool/Makefile
                     src/usage/Makefile
+                    src/usage/tests/Makefile
                     src/eval/Makefile
                 ])
 AC_OUTPUT

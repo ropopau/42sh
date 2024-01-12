@@ -1,0 +1,3 @@
+SUBDIRS = echo \
+		  bool \
+		  tests
