@@ -52,7 +52,12 @@ void value(struct lexer *lexer, struct token *token)
     int len = 1;
     if (token->type == TOKEN_APO)
     {
-        while (strncmp("'",&lexer->input[lexer->pos],1) != 0)
+        if (lexer->input[lexer->pos] == '\0')
+        {
+            len--;
+            lexer->pos--;
+        }
+        while (strncmp("'",&lexer->input[lexer->pos],1) != 0 && lexer->input[lexer->pos] != '\0')
         {
             lexer->pos++;
             len++;
@@ -180,9 +185,11 @@ struct token lexer_peek(struct lexer *lexer)
         {
             lexer->pos--;
             lexer->pos--;
-            while (lexer->pos != 0 && strncmp(&lexer->input[lexer->pos], "'", 1) != 0)
+            while (lexer->pos != 0 && strncmp(&lexer->input[lexer->pos - 1], "'", 1) != 0)
                 lexer->pos--;
             lexer->pos--;
+            if (strncmp(tmp.value, "", 0) == 0)
+                lexer->pos++;
         }
         else
             lexer->pos--;
