@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 #include <string.h>
-
+#include <stdlib.h>
 
 FILE *create_input(int argc, char *argv[])
 {
@@ -30,7 +30,22 @@ FILE *create_input(int argc, char *argv[])
     }
     else if (argc == 1) // Standard Input
     {
-        return stdin;
+        char c;
+
+        char *buffer = malloc(128);
+        size_t ind = 0;
+        while ((c = fgetc(stdin)) != '\n'){
+            if (c == EOF)
+                break;
+            buffer[ind] = c;
+            ind++;
+        }
+        buffer[ind] = '\0';
+        if ((file = fmemopen(buffer, ind + 1, "r")) == NULL)
+        {
+            goto error;
+        }
+        return file;
     }
 
     // Invalid Usage
