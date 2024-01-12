@@ -3,6 +3,7 @@
 
 #include "parser/ast.h"
 #include "builtins/echo/echo.h"
+#include "builtins/bool/dbool.h"
 #include <string.h>
 void execute_list(struct list *list);
 int execute_simple_command(struct simple_command * com);

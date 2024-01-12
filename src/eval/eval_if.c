@@ -6,7 +6,7 @@ int execute_if(struct pif *pif)
     {
         return execute_compound_list(pif->then->cat.u_co_list);
     }
-    else
+    else if (pif->elif != NULL)
     {
 
         if(pif->elif->type == u_co_list)
