@@ -54,8 +54,8 @@ void value(struct lexer *lexer, struct token *token)
     {
         if (lexer->input[lexer->pos] == '\0')
         {
-            len--;
             lexer->pos--;
+            len--;
         }
         while (strncmp("'",&lexer->input[lexer->pos],1) != 0 && lexer->input[lexer->pos] != '\0')
         {
@@ -82,15 +82,27 @@ void skip(struct lexer *lexer)
 {
     while (lexer->input[lexer->pos] == ' ')
         lexer->pos++;
+}
+
+int com(struct lexer *lexer)
+{
     if (lexer->input[lexer->pos] == '#')
+    {
         if (lexer->pos == 0 || lexer->input[lexer->pos-1] == ' ' || lexer->input[lexer->pos-1] == '\n')
-            while (lexer->input[lexer->pos] != '\n' || lexer->input[lexer->pos] != '\0')
+        {
+            while (lexer->input[lexer->pos] != '\n' && lexer->input[lexer->pos] != '\0')
                 lexer->pos++;
+        }
+        return 1;
+    }
+    return 0;
 }
 
 struct token parse_input_for_tok(struct lexer *lexer)
 {
     skip(lexer);
+    int start_pos = lexer->pos;
+    int c = com(lexer);
     struct token token;
     if (lexer->pos > strlen(lexer->input) + 1)
     {
@@ -148,6 +160,8 @@ struct token parse_input_for_tok(struct lexer *lexer)
     else if (lexer->input[lexer->pos] == '\0')
     {
         token.type = TOKEN_EOF;
+        if (c == 1)
+            lexer->pos = start_pos;
     }
     else
     {
@@ -165,13 +179,13 @@ struct token lexer_peek(struct lexer *lexer)
         if (tmp.type == TOKEN_IF || tmp.type == TOKEN_FI)
         {
             lexer->pos -= 2;
-            while (lexer->input[lexer->pos - 1] == ' ')
+            while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
         }
         else if (tmp.type == TOKEN_THEN || tmp.type == TOKEN_ELIF || tmp.type == TOKEN_ELSE)
         {
             lexer->pos -= 4;
-            while (lexer->input[lexer->pos - 1] == ' ')
+            while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
         }
         else if (tmp.type == TOKEN_WORDS)
@@ -185,7 +199,7 @@ struct token lexer_peek(struct lexer *lexer)
         {
             lexer->pos--;
             lexer->pos--;
-            while (lexer->pos != 0 && strncmp(&lexer->input[lexer->pos - 1], "'", 1) != 0)
+            while (lexer->pos != 0 && strncmp(&lexer->input[lexer->pos-1], "'", 1) != 0)
                 lexer->pos--;
             lexer->pos--;
             if (strncmp(tmp.value, "", 0) == 0)
