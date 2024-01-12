@@ -7,7 +7,7 @@
 
 Test(Echo, simple)
 {
-    char *args[3] = {"echo", "pypy", "popo"}
+    char *args[4] = {"echo", "pypy", "popo", NULL};
     int a = echo(args);
     char buf[64];
     char c;
@@ -18,17 +18,17 @@ Test(Echo, simple)
         buf[ind] = c;
         ind++;
     }
-    buf[ind] = '\0'
+    buf[ind] = '\0';
 
 
-    int rescmp = strcmp("pypy popo\n", buf)
+    int rescmp = strcmp("pypy popo\n", buf);
     cr_expect_eq(rescmp, 0);
 }
 
 
 Test(Echo, n_option)
 {
-    char *args[4] = {"echo", "-n", "pypy", "popo"}
+    char *args[5] = {"echo", "-n", "pypy", "popo", NULL};
     int a = echo(args);
     char buf[64];
     char c;
@@ -39,17 +39,17 @@ Test(Echo, n_option)
         buf[ind] = c;
         ind++;
     }
-    buf[ind] = '\0'
+    buf[ind] = '\0';
 
 
-    int rescmp = strcmp("pypy popo", buf)
+    int rescmp = strcmp("pypy popo", buf);
     cr_expect_eq(rescmp, 0);
 }
 
 
 Test(Echo, e_option)
 {
-    char *args[3] = {"echo", "-e", "pypy\npopo"}
+    char *args[4] = {"echo", "-e", "pypy\npopo", NULL};
     int a = echo(args);
     char buf[64];
     char c;
@@ -60,16 +60,16 @@ Test(Echo, e_option)
         buf[ind] = c;
         ind++;
     }
-    buf[ind] = '\0'
+    buf[ind] = '\0';
 
-    int rescmp = strcmp("pypy\npopo\n", buf)
+    int rescmp = strcmp("pypy\npopo\n", buf);
     cr_expect_eq(rescmp, 0);
 }
 
 
 Test(Echo, E_option)
 {
-    char *args[3] = {"echo", "-E", "pypy\npopo"}
+    char *args[4] = {"echo", "-E", "pypy\npopo", NULL};
     int a = echo(args);
     char buf[64];
     char c;
@@ -80,16 +80,16 @@ Test(Echo, E_option)
         buf[ind] = c;
         ind++;
     }
-    buf[ind] = '\0'
+    buf[ind] = '\0';
 
 
-    int rescmp = strcmp("pypy\\npopo\n", buf)
-    cr_expect_eq(rescp, 0);
+    int rescmp = strcmp("pypy\\npopo\n", buf);
+    cr_expect_eq(rescmp, 0);
 }
 
 Test(Echo, last_e)
 {
-    char *args[3] = {"echo", "-nEeEEEEEEeeeEe", "pypy\n\n\npopo"}
+    char *args[4] = {"echo", "-nEeEEEEEEeeeEe", "pypy\n\n\npopo", NULL};
     int a = echo(args);
     char buf[64];
     char c;
@@ -100,16 +100,16 @@ Test(Echo, last_e)
         buf[ind] = c;
         ind++;
     }
-    buf[ind] = '\0'
+    buf[ind] = '\0';
 
 
-    int rescmp = strcmp("pypy\n\n\npopo", buf)
-    cr_expect_eq(rescp, 0);
+    int rescmp = strcmp("pypy\n\n\npopo", buf);
+    cr_expect_eq(rescmp, 0);
 }
 
 Test(Echo, last_E)
 {
-    char *args[3] = {"echo", "-EEEEEEEEeeeEEeE", "pypy\n\n\npopo"}
+    char *args[4] = {"echo", "-EEEEEEEEeeeEEeE", "pypy\n\n\npopo", NULL};
     int a = echo(args);
     char buf[64];
     char c;
@@ -120,9 +120,9 @@ Test(Echo, last_E)
         buf[ind] = c;
         ind++;
     }
-    buf[ind] = '\0'
+    buf[ind] = '\0';
 
 
-    int rescmp = strcmp("pypy\\n\\n\\npopo", buf)
-    cr_expect_eq(rescp, 0);
+    int rescmp = strcmp("pypy\\n\\n\\npopo", buf);
+    cr_expect_eq(rescmp, 0);
 }
