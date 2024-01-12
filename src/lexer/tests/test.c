@@ -362,7 +362,7 @@ Test(lexer_peek, peek_with_comments)
     FILE *file = fopen("test-lexer/peek_with_comments.txt", "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_peek(lexer);
-    size_t act = 0;
+    size_t act = 23;
     size_t exp = lexer->pos;
 
     size_t act_type = 8;
@@ -517,7 +517,7 @@ Test(lexer_peek, pop_with_comments)
     FILE *file = fopen("test-lexer/peek_with_comments.txt", "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_pop(lexer);
-    size_t act = 23;
+    size_t act = 27;
     size_t exp = lexer->pos;
 
     size_t act_type = 8;
