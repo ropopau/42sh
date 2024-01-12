@@ -356,7 +356,7 @@ act_type, exp_type);
     lexer_free(lexer);
 }
 
-/*
+
 Test(lexer_peek, peek_with_comments)
 {
     FILE *file = fopen("test-lexer/peek_with_comments.txt", "r");
@@ -365,7 +365,7 @@ Test(lexer_peek, peek_with_comments)
     size_t act = 0;
     size_t exp = lexer->pos;
 
-    size_t act_type = 6;
+    size_t act_type = 8;
     size_t exp_type = token.type;
 
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
@@ -373,7 +373,7 @@ Test(lexer_peek, peek_with_comments)
 act_type, exp_type);
     lexer_free(lexer);
 }
-*/
+
 
 Test(lexer_peek, peek_after_parse)
 {
@@ -509,6 +509,23 @@ Test(lexer_pop, pop_words)
     cr_expect_eq(act_type_2, exp_type_2,
                  "Expected after pop type %zu. Got type %zu.\n", act_type_2,
                  exp_type_2);
+    lexer_free(lexer);
+}
+
+Test(lexer_peek, pop_with_comments)
+{
+    FILE *file = fopen("test-lexer/peek_with_comments.txt", "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = lexer_pop(lexer);
+    size_t act = 23;
+    size_t exp = lexer->pos;
+
+    size_t act_type = 8;
+    size_t exp_type = token.type;
+
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+act_type, exp_type);
     lexer_free(lexer);
 }
 
