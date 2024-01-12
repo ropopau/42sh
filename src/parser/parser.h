@@ -12,6 +12,13 @@ enum parser_status
 
 enum parser_status parse(struct ast **res,struct lexer*);
 enum parser_status parse_list(struct ast **,struct lexer*);
+enum parser_status parse_and_or(struct ast **,struct lexer*);
+enum parser_status parse_pipeline(struct ast **,struct lexer*);
+enum parser_status parse_command(struct ast **,struct lexer*);
+enum parser_status parse_shell_command(struct ast **,struct lexer*);
+enum parser_status parse_rule_if(struct ast **,struct lexer*);
+enum parser_status parse_else_clause(struct ast **,struct lexer*);
+enum parser_status parse_compound_list(struct ast **,struct lexer*);
 enum parser_status parse_simple_command(struct ast **,struct lexer*);
 enum parser_status parse_element(struct ast **,struct lexer*);
 
@@ -20,4 +27,7 @@ void append_simple_command(struct simple_command *res,struct lexer *lexer);
 void free_simple_command(struct simple_command *res);
 struct list *create_list(void);
 void append_list(struct list *list,struct ast*);
+struct pif * create_if(void);
+struct co_list * create_co_list(void);
+void co_append_list(struct co_list *list,struct ast *ast);
 #endif //PARSER_H
