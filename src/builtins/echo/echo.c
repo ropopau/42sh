@@ -122,5 +122,5 @@ int echo(char **args){
     }
     if (is_newline == 1)
         printf("\n");
-    return 0;
+    return 1;
 }
