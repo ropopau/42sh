@@ -93,7 +93,10 @@ int echo(char **args){
     int *pt_nl = &is_newline;
     int ind = 1; // Index des arguments
     if (args[ind] == NULL)
-        return 0;
+    {
+        putchar('\n');
+        return 1;
+    }
     int opt_flag = 0;
     
     if (is_option(args[ind]))
@@ -122,5 +125,6 @@ int echo(char **args){
     }
     if (is_newline == 1)
         printf("\n");
+    fflush(stdin);
     return 1;
 }
