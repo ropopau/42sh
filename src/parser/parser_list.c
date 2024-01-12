@@ -37,6 +37,8 @@ void append_list(struct list *list,struct ast *ast)
 }
 
 
+
+
 void free_list(struct list *list)
 {
     if(list == NULL)
@@ -52,6 +54,11 @@ void free_list(struct list *list)
         if(temp->item->type == u_simple_command)
         {
             free_simple_command(temp->item->cat.u_simple_command);
+            free(temp->item);
+        }
+        else if(temp->item->type == u_if)
+        {
+            free_if(temp->item->cat.u_if);
             free(temp->item);
         }
         struct list_item *temp_free = temp->next;

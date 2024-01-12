@@ -30,4 +30,6 @@ void append_list(struct list *list,struct ast*);
 struct pif * create_if(void);
 struct co_list * create_co_list(void);
 void co_append_list(struct co_list *list,struct ast *ast);
+void free_compound_list (struct co_list* list);
+void free_if(struct pif *pif);
 #endif //PARSER_H

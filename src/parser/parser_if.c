@@ -13,3 +13,22 @@ struct pif * create_if(void)
     return new;
 }
 
+void free_if(struct pif *pif)
+{
+
+    free_compound_list(pif->cond->cat.u_co_list);
+    free(pif->cond);
+    free_compound_list(pif->then->cat.u_co_list);
+    free(pif->then);
+    if(pif->elif != NULL)
+    {
+        if(pif->elif->type == u_co_list)
+            free_compound_list(pif->elif->cat.u_co_list);
+        else
+            free_if(pif->elif->cat.u_if);
+        free(pif->elif);
+    }
+    free(pif);
+
+
+}
