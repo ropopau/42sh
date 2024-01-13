@@ -15,7 +15,8 @@ struct pif * create_if(void)
 
 void free_if(struct pif *pif)
 {
-
+    if (pif == NULL)
+        return;
     free_compound_list(pif->cond->cat.u_co_list);
     free(pif->cond);
     free_compound_list(pif->then->cat.u_co_list);
