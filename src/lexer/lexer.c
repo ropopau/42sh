@@ -139,7 +139,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
         token.type = TOKEN_PV;
         lexer->pos++;
     }
-    else if (lexer->input[lexer->pos] == '\n')
+    else if (strncmp(&lexer->input[lexer->pos], "\n", 1) == 0)
     {
         token.type = TOKEN_BN;
         lexer->pos++;
@@ -192,7 +192,7 @@ struct token lexer_peek(struct lexer *lexer)
         {
             while (lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
-            while (lexer->pos != 0 && lexer->input[lexer->pos - 1] != ' ' && lexer->input[lexer->pos - 1] != ';')
+            while (lexer->pos != 0 && lexer->input[lexer->pos - 1] != ' ' && lexer->input[lexer->pos - 1] != ';' && lexer->input[lexer->pos - 1] != '\n')
                 lexer->pos--;
         }
         else if (tmp.type == TOKEN_APO)
