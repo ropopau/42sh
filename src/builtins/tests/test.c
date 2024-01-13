@@ -1,128 +1,76 @@
 #include <criterion/criterion.h>
+#include <criterion/redirect.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/stat.h>
+
 
 #include "../echo/echo.h"
 #include "../bool/dbool.h"
 
-Test(Echo, simple)
+
+
+Test(Echo, noargs, .init = cr_redirect_stdout)
+{
+    char *args[2] = {"echo",  NULL};
+    int a = echo(args);
+    char *expected_str = "\n";
+
+    cr_assert_stdout_eq_str(expected_str);
+
+}
+
+
+Test(Echo, simple, .init = cr_redirect_stdout)
 {
     char *args[4] = {"echo", "pypy", "popo", NULL};
     int a = echo(args);
-    char buf[64];
-    char c;
-    size_t ind = 0;
-    while ((c = fgetc(stdout)) != '\n'){
-        if (c == EOF)
-            break;
-        buf[ind] = c;
-        ind++;
-    }
-    buf[ind] = '\0';
-
-
-    int rescmp = strcmp("pypy popo\n", buf);
-    cr_expect_eq(rescmp, 0);
+    char *expected_str = "pypy popo\n";
+    cr_assert_stdout_eq_str(expected_str);
 }
 
 
-Test(Echo, n_option)
+Test(Echo, n_option, .init = cr_redirect_stdout)
 {
     char *args[5] = {"echo", "-n", "pypy", "popo", NULL};
     int a = echo(args);
-    char buf[64];
-    char c;
-    size_t ind = 0;
-    while ((c = fgetc(stdout)) != '\n'){
-        if (c == EOF)
-            break;
-        buf[ind] = c;
-        ind++;
-    }
-    buf[ind] = '\0';
+    char *expected_str = "pypy popo";
 
-
-    int rescmp = strcmp("pypy popo", buf);
-    cr_expect_eq(rescmp, 0);
+    cr_assert_stdout_eq_str(expected_str);
 }
 
 
-Test(Echo, e_option)
+Test(Echo, e_option, .init = cr_redirect_stdout)
 {
-    char *args[4] = {"echo", "-e", "pypy\npopo", NULL};
+    char *args[4] = {"echo", "-e", "pypy\\npopo", NULL};
     int a = echo(args);
-    char buf[64];
-    char c;
-    size_t ind = 0;
-    while ((c = fgetc(stdout)) != '\n'){
-        if (c == EOF)
-            break;
-        buf[ind] = c;
-        ind++;
-    }
-    buf[ind] = '\0';
-
-    int rescmp = strcmp("pypy\npopo\n", buf);
-    cr_expect_eq(rescmp, 0);
+    char *expected_str = "pypy\npopo\n";
+    cr_assert_stdout_eq_str(expected_str);
 }
 
 
-Test(Echo, E_option)
+Test(Echo, E_option, .init = cr_redirect_stdout)
 {
-    char *args[4] = {"echo", "-E", "pypy\npopo", NULL};
+    char *args[4] = {"echo", "-E", "pypy\\npopo", NULL};
     int a = echo(args);
-    char buf[64];
-    char c;
-    size_t ind = 0;
-    while ((c = fgetc(stdout)) != '\n'){
-        if (c == EOF)
-            break;
-        buf[ind] = c;
-        ind++;
-    }
-    buf[ind] = '\0';
-
-
-    int rescmp = strcmp("pypy\\npopo\n", buf);
-    cr_expect_eq(rescmp, 0);
+    char *expected_str = "pypy\\npopo\n";
+    cr_assert_stdout_eq_str(expected_str);
 }
 
-Test(Echo, last_e)
+Test(Echo, last_e, .init = cr_redirect_stdout)
 {
-    char *args[4] = {"echo", "-nEeEEEEEEeeeEe", "pypy\n\n\npopo", NULL};
+    char *args[4] = {"echo", "-nEeEEEEEEeeeEe", "pypy\\n\\n\\npopo", NULL};
     int a = echo(args);
-    char buf[64];
-    char c;
-    size_t ind = 0;
-    while ((c = fgetc(stdout)) != '\n'){
-        if (c == EOF)
-            break;
-        buf[ind] = c;
-        ind++;
-    }
-    buf[ind] = '\0';
+    char *expected_str = "pypy\n\n\npopo";
+    cr_assert_stdout_eq_str(expected_str);
 
-
-    int rescmp = strcmp("pypy\n\n\npopo", buf);
-    cr_expect_eq(rescmp, 0);
 }
 
-Test(Echo, last_E)
+Test(Echo, last_E, .init = cr_redirect_stdout)
 {
-    char *args[4] = {"echo", "-EEEEEEEEeeeEEeE", "pypy\n\n\npopo", NULL};
+    char *args[4] = {"echo", "-EEEEEEEEeeeEEeE", "pypy\\n\\n\\npopo", NULL};
     int a = echo(args);
-    char buf[64];
-    char c;
-    size_t ind = 0;
-    while ((c = fgetc(stdout)) != '\n'){
-        if (c == EOF)
-            break;
-        buf[ind] = c;
-        ind++;
-    }
-    buf[ind] = '\0';
 
-
-    int rescmp = strcmp("pypy\\n\\n\\npopo", buf);
-    cr_expect_eq(rescmp, 0);
+    char *expected_str = "pypy\\n\\n\\npopo\n";
+    cr_assert_stdout_eq_str(expected_str);
 }

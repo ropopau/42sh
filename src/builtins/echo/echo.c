@@ -65,6 +65,7 @@ void print_apply_ws(char *str, int escaped){
                 i++;
                 if (str[i] == '\0')
                     return;
+                continue;
             }
         }
         putchar(str[i]);
@@ -95,6 +96,7 @@ int echo(char **args){
     if (args[ind] == NULL)
     {
         putchar('\n');
+        fflush(stdout);
         return 1;
     }
     int opt_flag = 0;
@@ -125,6 +127,6 @@ int echo(char **args){
     }
     if (is_newline == 1)
         printf("\n");
-    fflush(stdin);
+    fflush(stdout);
     return 1;
 }
