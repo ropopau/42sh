@@ -22,6 +22,8 @@ struct lexer *lexer_new(FILE *input)
 
 void lexer_free(struct lexer *lexer)
 {
+    if (lexer->current_tok.type == TOKEN_WORDS)
+        free(lexer->current_tok.value);
     free(lexer->input);
     free(lexer);
 }
@@ -103,10 +105,73 @@ int com(struct lexer *lexer)
     return 0;
 }
 
+
+int is_spe(struct lexer *lexer, char *tok, int length){
+    int lexer_ind = lexer->pos;
+    for (int i = 0; i < length; i++){
+        if (tok[i] != lexer->input[lexer_ind])
+            return 0;
+        lexer_ind++;
+    }
+    if (lexer->input[lexer->pos + length] == '\0' || lexer->input[lexer->pos + length] == '\n' || lexer->input[lexer->pos + length] == ' ')
+        return 1;
+    return 0;
+
+}
+
+int verif_spe(struct token *token, struct lexer *lexer){
+    
+    if (is_spe(lexer, "then", 4))
+    {
+        token->type = TOKEN_THEN;
+        lexer->pos += 4;
+        return 1;
+    }
+    else if (is_spe(lexer, "elif", 4))
+    {
+        token->type = TOKEN_ELIF;
+        lexer->pos += 4;
+        return 1;
+    }
+    else if (is_spe(lexer, "else", 4))
+    {
+        token->type = TOKEN_ELSE;
+        lexer->pos += 4;
+        return 1;
+    }
+    else if (is_spe(lexer, "if", 2))
+    {
+        token->type = TOKEN_IF;
+        lexer->pos += 2;
+        return 1;
+    }
+    else if (is_spe(lexer, "fi ", 2))
+    {
+        token->type = TOKEN_FI;
+        lexer->pos += 2;
+        return 1;
+    }
+    else if (is_spe(lexer, "'", 1))
+    {
+        if (check_apo(lexer) == 0)
+        {
+            token->type = TOKEN_ERROR;
+            token->value = "unexpected EOF while looking for matching `''\n";
+        }
+        else
+        {
+            token->type = TOKEN_APO;
+            value(lexer, token);
+        }
+        return 1;
+    }
+    return 0;
+}
+
 struct token parse_input_for_tok(struct lexer *lexer)
 {
     skip(lexer);
-    int start_pos = lexer->pos;
+    int start_pos = lexer->pos; 
     int c = com(lexer);
     struct token token;
     if (lexer->pos > strlen(lexer->input) + 1)
@@ -114,31 +179,10 @@ struct token parse_input_for_tok(struct lexer *lexer)
         token.type = TOKEN_ERROR;
         fprintf(stderr, "taille de l'input depasse\n");
     }
-    else if (strncmp(&lexer->input[lexer->pos], "if", 2) == 0)
-    {
-        token.type = TOKEN_IF;
-        lexer->pos += 2;
-    }
-    else if (strncmp(&lexer->input[lexer->pos], "then", 4) == 0)
-    {
-        token.type = TOKEN_THEN;
-        lexer->pos += 4;
-    }
-    else if (strncmp(&lexer->input[lexer->pos], "elif", 4) == 0)
-    {
-        token.type = TOKEN_ELIF;
-        lexer->pos += 4;
-    }
-    else if (strncmp(&lexer->input[lexer->pos], "else", 4) == 0)
-    {
-        token.type = TOKEN_ELSE;
-        lexer->pos += 4;
-    }
-    else if (strncmp(&lexer->input[lexer->pos], "fi", 2) == 0)
-    {
-        token.type = TOKEN_FI;
-        lexer->pos += 2;
-    }
+    
+    struct token *pt_token = &token;
+    if (verif_spe(pt_token, lexer))
+        return token;
     else if (lexer->input[lexer->pos] == ';')
     {
         token.type = TOKEN_PV;
@@ -148,19 +192,6 @@ struct token parse_input_for_tok(struct lexer *lexer)
     {
         token.type = TOKEN_BN;
         lexer->pos++;
-    }
-    else if (strncmp(&lexer->input[lexer->pos], "'", 1) == 0)
-    {
-        if (check_apo(lexer) == 0)
-        {
-            token.type = TOKEN_ERROR;
-            token.value = "unexpected EOF while looking for matching `''\n";
-        }
-        else
-        {
-            token.type = TOKEN_APO;
-            value(lexer, &token);
-        }
     }
     else if (lexer->input[lexer->pos] == '\0')
     {
@@ -195,7 +226,7 @@ struct token lexer_peek(struct lexer *lexer)
         }
         else if (tmp.type == TOKEN_WORDS)
         {
-            while (lexer->input[lexer->pos - 1] == ' ')
+            while (lexer->input[lexer->pos - 1] == ' ' && lexer->pos != 0)
                 lexer->pos--;
             while (lexer->pos != 0 && lexer->input[lexer->pos - 1] != ' ' && lexer->input[lexer->pos - 1] != ';' && lexer->input[lexer->pos - 1] != '\n')
                 lexer->pos--;

@@ -93,6 +93,7 @@ int echo(char **args){
     int *pt_esc = &is_escaped;
     int *pt_nl = &is_newline;
     int ind = 1; // Index des arguments
+    int prems = 0;
     if (args[ind] == NULL)
     {
         putchar('\n');
@@ -105,12 +106,14 @@ int echo(char **args){
         update_option(args[ind], pt_esc, pt_nl);
     else{
         print_apply_ws(args[ind], is_escaped);
-        putchar(' ');
         opt_flag = 1;
+        prems = 1;
     }
     ind++;
 
     while (args[ind] != NULL){
+        if (prems == 1)
+            putchar(' ');
         
         // Si c'est une option, on met a jour les flags
         if (is_option(args[ind]) && opt_flag == 0){
@@ -120,9 +123,8 @@ int echo(char **args){
         }
         // Sinon, on print 
         print_apply_ws(args[ind], is_escaped);
-        if (args[ind + 1] != NULL)
-            putchar(' ');
         opt_flag = 1;
+        prems = 1;
         ind++;
     }
     if (is_newline == 1)
