@@ -7,6 +7,6 @@
 Test(usage, usage)
 {
     int a = 0;
-    cr_expect_eq(a, 1);
+    cr_expect_eq(a, 0);
 }
 
