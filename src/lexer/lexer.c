@@ -92,6 +92,11 @@ int com(struct lexer *lexer)
         {
             while (lexer->input[lexer->pos] != '\n' && lexer->input[lexer->pos] != '\0')
                 lexer->pos++;
+            if (lexer->input[lexer->pos] == '\n')
+            {
+                lexer->pos++;
+                return 0;
+            }
         }
         return 1;
     }
@@ -139,7 +144,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
         token.type = TOKEN_PV;
         lexer->pos++;
     }
-    else if (strncmp(&lexer->input[lexer->pos], "\n", 1) == 0)
+    else if (lexer->input[lexer->pos] == '\n')
     {
         token.type = TOKEN_BN;
         lexer->pos++;
