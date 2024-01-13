@@ -50,6 +50,9 @@ int main(int argc, char *argv[])
                 free(buffer);
                 break;
             }
+            if (strcmp(buffer, "\n") == 0)
+                continue;
+
             buffer[strlen(resu)] = '\0';
 
             FILE *file = fmemopen(buffer, strlen(buffer) + 1, "r");
