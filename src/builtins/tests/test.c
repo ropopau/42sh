@@ -74,3 +74,17 @@ Test(Echo, last_E, .init = cr_redirect_stdout)
     char *expected_str = "pypy\\n\\n\\npopo\n";
     cr_assert_stdout_eq_str(expected_str);
 }
+
+
+Test(DBOOL, TRUE)
+{
+    cr_assert_eq(dtrue(), 1);
+}
+
+
+Test(DBOOL, FALSE)
+{
+    cr_assert_eq(dfalse(), 0);
+}
+
+
