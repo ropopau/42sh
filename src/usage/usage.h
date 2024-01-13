@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <string.h>
 
-
-FILE *create_input(int,char*[]);
+FILE *create_input(int, char *[]);
 
 #endif // USAGE_H

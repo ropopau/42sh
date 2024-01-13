@@ -1,11 +1,11 @@
 #include "dbool.h"
 
-int dtrue(void){
+int dtrue(void)
+{
     return 1;
 }
 
-int dfalse(void){
+int dfalse(void)
+{
     return 0;
 }
-
-

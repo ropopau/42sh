@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "parser.h"
-#include "ast.h"
 #include <string.h>
 
+#include "ast.h"
+#include "parser.h"
 
 struct list *create_list(void)
 {
@@ -13,10 +13,9 @@ struct list *create_list(void)
     return new;
 }
 
-
-void append_list(struct list *list,struct ast *ast)
+void append_list(struct list *list, struct ast *ast)
 {
-    if(list->head == NULL)
+    if (list->head == NULL)
     {
         struct list_item *new = malloc(sizeof(struct list_item));
         new->item = ast;
@@ -27,8 +26,8 @@ void append_list(struct list *list,struct ast *ast)
     struct list_item *new = malloc(sizeof(struct list_item));
     new->item = ast;
     new->next = NULL;
-    struct list_item * temp = list->head;
-    while(temp->next != NULL)
+    struct list_item *temp = list->head;
+    while (temp->next != NULL)
     {
         temp = temp->next;
     }
@@ -36,27 +35,24 @@ void append_list(struct list *list,struct ast *ast)
     return;
 }
 
-
-
-
 void free_list(struct list *list)
 {
-    if(list == NULL)
+    if (list == NULL)
         return;
-    if(list->head == NULL)
+    if (list->head == NULL)
     {
         free(list);
         return;
     }
     struct list_item *temp = list->head;
-    while(temp != NULL)
+    while (temp != NULL)
     {
-        if(temp->item->type == u_simple_command)
+        if (temp->item->type == u_simple_command)
         {
             free_simple_command(temp->item->cat.u_simple_command);
             free(temp->item);
         }
-        else if(temp->item->type == u_if)
+        else if (temp->item->type == u_if)
         {
             free_if(temp->item->cat.u_if);
             free(temp->item);
@@ -67,4 +63,3 @@ void free_list(struct list *list)
     }
     free(list);
 }
-

@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 Test(FUNCT, FUNCT)
 {
     int a = 0;

@@ -1,18 +1,18 @@
- #define _POSIX_C_SOURCE  200809L
+#define _POSIX_C_SOURCE 200809L
 
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 
 FILE *create_input(int argc, char *argv[])
 {
     FILE *file;
     if (argc == 2) // File
     {
-        if ((file = fopen(argv[1], "r")) == NULL) 
+        if ((file = fopen(argv[1], "r")) == NULL)
         {
             // Invalid File
-            fprintf(stderr,"Error: Usage Invalid file\n");
+            fprintf(stderr, "Error: Usage Invalid file\n");
             return NULL;
         }
         return file;
@@ -34,7 +34,8 @@ FILE *create_input(int argc, char *argv[])
 
         char *buffer = malloc(128);
         size_t ind = 0;
-        while ((c = fgetc(stdin)) != '\n'){
+        while ((c = fgetc(stdin)) != '\n')
+        {
             if (c == EOF)
                 break;
             buffer[ind] = c;
@@ -51,6 +52,6 @@ FILE *create_input(int argc, char *argv[])
     // Invalid Usage
 
 error:
-    fprintf(stderr,"Error: Usage 42sh [OPTIONS] [SCRIPT] [ARGUMENTS ...]\n");
+    fprintf(stderr, "Error: Usage 42sh [OPTIONS] [SCRIPT] [ARGUMENTS ...]\n");
     return NULL;
 }

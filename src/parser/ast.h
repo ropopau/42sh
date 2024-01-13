@@ -3,7 +3,6 @@
 
 #include <unistd.h>
 
-
 enum ast_type
 {
     u_if,
@@ -12,23 +11,24 @@ enum ast_type
     u_simple_command
 };
 
-struct co_list{
+struct co_list
+{
     struct co_list_item *head;
     size_t size;
 };
 
-struct co_list_item{
+struct co_list_item
+{
     struct co_list_item *next;
     struct ast *item;
 };
 
-struct pif {
+struct pif
+{
     struct ast *cond;
     struct ast *then;
     struct ast *elif;
 };
-
-
 
 struct list
 {
@@ -39,7 +39,7 @@ struct list
 struct list_item
 {
     struct list_item *next;
-    struct ast * item;
+    struct ast *item;
 };
 
 struct simple_command
@@ -54,13 +54,12 @@ struct ast
     {
         struct pif *u_if;
         struct co_list *u_co_list;
-        struct list * u_list;
-        struct simple_command * u_simple_command;
+        struct list *u_list;
+        struct simple_command *u_simple_command;
     } cat;
     enum ast_type type;
     struct ast *next;
 };
-
 
 struct ast *ast_new(enum ast_type);
 void free_ast(struct ast *ast);

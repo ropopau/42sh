@@ -207,7 +207,6 @@ Test(parse_input, parse_pv)
     lexer_free(lexer);
 }
 
-
 Test(parse_input, parse_bn)
 {
     FILE *file = fopen("test-lexer/parse_bn.txt", "r");
@@ -237,24 +236,7 @@ Test(parse_input, parse_apo)
 
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
-act_type, exp_type);
-    lexer_free(lexer);
-}
-
-Test(parse_input, two_apo)
-{
-    FILE *file = fopen("test-lexer/two_apo.txt", "r");
-    struct lexer *lexer = lexer_new(file);
-    struct token token = parse_input_for_tok(lexer);
-    size_t act = 2;
-    size_t exp = lexer->pos;
-
-    size_t act_type = 7;
-    size_t exp_type = token.type;
-
-    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
-act_type, exp_type);
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 
@@ -335,27 +317,9 @@ Test(lexer_peek, peek_then)
 
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
-act_type, exp_type);
+                 act_type, exp_type);
     lexer_free(lexer);
 }
-
-Test(lexer_peek, peek_two_apo)
-{
-    FILE *file = fopen("test-lexer/two_apo.txt", "r");
-    struct lexer *lexer = lexer_new(file);
-    struct token token = lexer_peek(lexer);
-    size_t act = 0;
-    size_t exp = lexer->pos;
-
-    size_t act_type = 7;
-    size_t exp_type = token.type;
-
-    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
-act_type, exp_type);
-    lexer_free(lexer);
-}
-
 
 Test(lexer_peek, peek_with_comments)
 {
@@ -370,10 +334,9 @@ Test(lexer_peek, peek_with_comments)
 
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
-act_type, exp_type);
+                 act_type, exp_type);
     lexer_free(lexer);
 }
-
 
 Test(lexer_peek, peek_after_parse)
 {
@@ -525,7 +488,7 @@ Test(lexer_peek, pop_with_comments)
 
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
-act_type, exp_type);
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 

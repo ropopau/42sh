@@ -1,20 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "parser.h"
-#include "ast.h"
 #include <string.h>
 
-struct co_list * create_co_list(void)
+#include "ast.h"
+#include "parser.h"
+
+struct co_list *create_co_list(void)
 {
-    struct co_list * new = malloc(sizeof(struct co_list));
+    struct co_list *new = malloc(sizeof(struct co_list));
     new->size = 0;
     new->head = NULL;
     return new;
 }
 
-void co_append_list(struct co_list *list,struct ast *ast)
+void co_append_list(struct co_list *list, struct ast *ast)
 {
-    if(list->head == NULL)
+    if (list->head == NULL)
     {
         struct co_list_item *new = malloc(sizeof(struct co_list_item));
         new->item = ast;
@@ -25,8 +26,8 @@ void co_append_list(struct co_list *list,struct ast *ast)
     struct co_list_item *new = malloc(sizeof(struct co_list_item));
     new->item = ast;
     new->next = NULL;
-    struct co_list_item * temp = list->head;
-    while(temp->next != NULL)
+    struct co_list_item *temp = list->head;
+    while (temp->next != NULL)
     {
         temp = temp->next;
     }
@@ -34,20 +35,19 @@ void co_append_list(struct co_list *list,struct ast *ast)
     return;
 }
 
-void free_compound_list (struct co_list* list)
+void free_compound_list(struct co_list *list)
 {
-
-    if(list == NULL)
+    if (list == NULL)
         return;
-    if(list->head == NULL)
+    if (list->head == NULL)
     {
         free(list);
         return;
     }
     struct co_list_item *temp = list->head;
-    while(temp != NULL)
+    while (temp != NULL)
     {
-        if(temp->item->type == u_simple_command)
+        if (temp->item->type == u_simple_command)
         {
             free_simple_command(temp->item->cat.u_simple_command);
             free(temp->item);
@@ -58,5 +58,3 @@ void free_compound_list (struct co_list* list)
     }
     free(list);
 }
-
-
