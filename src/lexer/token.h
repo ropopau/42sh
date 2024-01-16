@@ -15,7 +15,7 @@ enum token_type
     TOKEN_APO, // "'"
     TOKEN_WORDS, // words
     TOKEN_EOF, // end of file
-    TOKEN_ERROR // it is not a real token, it is returned in case of invalid
+    TOKEN_ERROR, // it is not a real token, it is returned in case of invalid
     TOKEN_REDIR, // redirections '<'
     TOKEN_PIPE, // pipelines '|'
     TOKEN_NEGA, // negations '!'
@@ -24,7 +24,7 @@ enum token_type
     TOKEN_DOUBLE, // '"'
     TOKEN_ESC, // '\'
     TOKEN_VAR, // variables '$'
-    TOKEN_FOR, // for
+    TOKEN_FOR // for
 };
 
 struct token

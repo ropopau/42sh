@@ -316,6 +316,7 @@ Test(parse_input, parse_redir)
 
     size_t act_type = 11;
     size_t exp_type = token.type;
+    free(token.value);
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
                  act_type, exp_type);
@@ -333,6 +334,7 @@ Test(parse_input, parse_redir_bis)
 
     size_t act_type = 11;
     size_t exp_type = token.type;
+    free(token.value);
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
                  act_type, exp_type);
@@ -394,7 +396,7 @@ Test(lexer_peek, peek_with_comments)
 
 Test(lexer_peek, peek_with_redir)
 {
-    char *text = ">|& toto.txt
+    char *text = ">|& toto.txt";
     FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_peek(lexer);
