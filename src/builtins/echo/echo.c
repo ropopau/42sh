@@ -29,8 +29,9 @@ int is_option(char *source)
     cp++;
     if (containstr(cp, '-') != -1)
         return 0;
-    
-    for (size_t i = 0; i < strlen(cp);i++){
+
+    for (size_t i = 0; i < strlen(cp); i++)
+    {
         if (cp[i] != 'e' && cp[i] != 'E' && cp[i] != 'n')
             return 0;
     }

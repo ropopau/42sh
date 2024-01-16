@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+
 #include "eval/eval.h"
 #include "lexer/lexer.h"
 #include "parser/parser.h"
@@ -24,16 +25,15 @@ int launch(int argc, char *argv[], FILE *ok)
     int ret = 0;
     if (status == PARSER_UNEXPECTED_TOKEN)
     {
-        if(ast != NULL)
+        if (ast != NULL)
             free_ast(ast);
         lexer_free(lexer);
         fclose(f);
         return 2;
     }
-    while(lexer->current_tok.type != TOKEN_EOF)
+    while (lexer->current_tok.type != TOKEN_EOF)
     {
-        
-        if(ast != NULL)
+        if (ast != NULL)
         {
             ret = execute_ast(ast);
             free_ast(ast);
@@ -42,7 +42,7 @@ int launch(int argc, char *argv[], FILE *ok)
         status = parse(&ast, lexer);
         if (status == PARSER_UNEXPECTED_TOKEN)
         {
-            if(ast != NULL)
+            if (ast != NULL)
                 free_ast(ast);
             lexer_free(lexer);
             fclose(f);
@@ -69,9 +69,10 @@ int main(int argc, char *argv[])
         {
             char buffer[1024];
             printf("42sh$ ");
-            char *resu = fgets(buffer, 1024, stdin); 
-            if (resu == NULL){
-   //             free(buffer);
+            char *resu = fgets(buffer, 1024, stdin);
+            if (resu == NULL)
+            {
+                //             free(buffer);
                 break;
             }
             if (strcmp(buffer, "\n") == 0)
@@ -81,7 +82,7 @@ int main(int argc, char *argv[])
 
             FILE *file = fmemopen(buffer, strlen(buffer) + 1, "r");
             ret = launch(argc, argv, file);
- //           free(buffer);
+            //           free(buffer);
         }
         return 2;
     }

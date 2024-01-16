@@ -1,11 +1,9 @@
-#include "parser.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "ast.h"
-
+#include "parser.h"
 
 /*
 
@@ -30,4 +28,3 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
     }
     return PARSER_UNEXPECTED_TOKEN;
 }
-

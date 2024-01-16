@@ -289,7 +289,6 @@ Test(parse_input, parse_eof)
     lexer_free(lexer);
 }
 
-
 /*Test(parse_input, parse_error)
 {
     FILE *file = fopen("test-lexer/parse_error.txt", "r");
@@ -411,7 +410,6 @@ Test(lexer_peek, peek_with_redir)
                  act_type, exp_type);
     lexer_free(lexer);
 }
-
 
 Test(lexer_peek, peek_after_parse)
 {

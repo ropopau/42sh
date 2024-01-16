@@ -18,7 +18,7 @@ Test(Echo, noargs, .init = cr_redirect_stdout)
 
 Test(Echo, optionandbadoption1, .init = cr_redirect_stdout)
 {
-    char *args[4] = { "echo", "-nE", "-nEx" ,NULL };
+    char *args[4] = { "echo", "-nE", "-nEx", NULL };
     int a = echo(args);
     char *expected_str = "-nEx";
 
@@ -27,7 +27,7 @@ Test(Echo, optionandbadoption1, .init = cr_redirect_stdout)
 
 Test(Echo, badoption1, .init = cr_redirect_stdout)
 {
-    char *args[3] = { "echo", "-nEx" ,NULL };
+    char *args[3] = { "echo", "-nEx", NULL };
     int a = echo(args);
     char *expected_str = "-nEx\n";
 
@@ -42,7 +42,6 @@ Test(Echo, badoption2, .init = cr_redirect_stdout)
 
     cr_assert_stdout_eq_str(expected_str);
 }
-
 
 Test(Echo, simple, .init = cr_redirect_stdout)
 {
