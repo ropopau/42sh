@@ -216,9 +216,15 @@ static int verif_spe2(struct token *token, struct lexer *lexer)
             lexer->pos++;
         return 1;
     }
-    else if (is_spe(lexer, "while", 5) || is_spe(lexer, "until", 5))
+    else if (is_spe(lexer, "while", 5))
     {
-        token->type = TOKEN_WU;
+        token->type = TOKEN_WHILE;
+        lexer->pos += 5;
+        return 1;
+    }
+    else if (is_spe(lexer, "until", 5))
+    {
+        token->type = TOKEN_UNTIL;
         lexer->pos += 5;
         return 1;
     }
@@ -313,7 +319,7 @@ struct token lexer_peek(struct lexer *lexer)
             while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
         }
-        else if (tmp.type == TOKEN_WU)
+        else if (tmp.type == TOKEN_WHILE || tmp.type == TOKEN_UNTIL)
         {
             lexer->pos -= 5;
             while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
