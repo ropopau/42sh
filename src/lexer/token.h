@@ -20,6 +20,8 @@ enum token_type
     TOKEN_PIPE, // pipelines '|'
     TOKEN_NEGA, // negations '!'
     TOKEN_WU, // while/until
+    TOKEN_DO, // do
+    TOKEN_DONE, // done
     TOKEN_OP, // and/or
     TOKEN_DOUBLE, // '"'
     TOKEN_ESC, // '\'
