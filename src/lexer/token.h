@@ -16,7 +16,15 @@ enum token_type
     TOKEN_WORDS, // words
     TOKEN_EOF, // end of file
     TOKEN_ERROR // it is not a real token, it is returned in case of invalid
-                // input
+    TOKEN_REDIR, // redirections '<'
+    TOKEN_PIPE, // pipelines '|'
+    TOKEN_NEGA, // negations '!'
+    TOKEN_WU, // while/until
+    TOKEN_OP, // and/or
+    TOKEN_DOUBLE, // '"'
+    TOKEN_ESC, // '\'
+    TOKEN_VAR, // variables '$'
+    TOKEN_FOR, // for
 };
 
 struct token
