@@ -7,7 +7,7 @@ int execute_ast(struct ast *ast)
     
     if (ast->type == u_list)
     {
-        int ret = (execute_list(ast->cat.u_list) == 0) ? 0 : 2;
+        int ret = execute_list(ast->cat.u_list);
         return ret;
     }
     return 2;

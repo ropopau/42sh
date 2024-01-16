@@ -23,6 +23,7 @@ int execute_simple_command(struct simple_command *com)
             if (pid == 0){
                 execvp(com->args[0], com->args);
                 fprintf(stderr, "42sh: %s: command not found\n", com->args[0]);
+                return 127;
             }
             else{
                 wait(&statval);
