@@ -395,7 +395,7 @@ Test(lexer_peek, peek_with_comments)
 
 Test(lexer_peek, peek_with_redir)
 {
-    char *text = ">|& toto.txt";
+    char *text = ">& toto.txt";
     FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_peek(lexer);
