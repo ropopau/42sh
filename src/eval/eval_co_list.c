@@ -12,7 +12,15 @@ int execute_compound_list(struct co_list *list)
         {
             execute_simple_command(temp->item->cat.u_simple_command);
         }
+        if (temp->item->type == u_if)
+        {
+            execute_if(temp->item->cat.u_if);
+        }
         temp = temp->next;
     }
-    return execute_simple_command(temp->item->cat.u_simple_command);
+    if (temp->item->type == u_simple_command)
+        return execute_simple_command(temp->item->cat.u_simple_command);
+    else if (temp->item->type == u_if)
+            execute_if(temp->item->cat.u_if);
+    return 0;
 }
