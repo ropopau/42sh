@@ -8,7 +8,18 @@ libparser_a_SOURCES =  \
 						parser_list.c \
 						parser_simple_command.c \
 					 	parser_co_list.c \
-						parser_if.c
+						parser_if.c \
+						parser_parse_and_or.c \
+						parser_parse_command.c \
+						parser_parse_compound_list.c \
+						parser_parse_element.c \
+						parser_parse_else_clause.c \
+						parser_parse_list.c \
+						parser_parse_pipeline.c \
+						parser_parse_rule_if.c \
+						parser_parse_shell_command.c \
+						parser_parse_simple_command.c \
+						parser_parse_simple_command.c
 
 libparser_a_CPPFLAGS = -I$(top_srcdir)/src
 
