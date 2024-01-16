@@ -1,0 +1,50 @@
+#include "parser.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "ast.h"
+
+
+enum parser_status parse_rule_if(struct ast **res, struct lexer *lexer)
+{
+    struct ast *ltemp = NULL;
+    struct token token = lexer_peek(lexer);
+    if (token.type == TOKEN_IF)
+    {
+        lexer_pop(lexer);
+        if (parse_compound_list(&ltemp, lexer) == PARSER_OK)
+        {
+            *res = ast_new(u_if);
+            struct pif *new = create_if();
+            new->cond = ltemp;
+            (*res)->cat.u_if = new;
+            (*res)->type = u_if;
+            token = lexer_peek(lexer);
+            if (token.type == TOKEN_THEN)
+            {
+                lexer_pop(lexer);
+                struct ast *rtemp = NULL;
+                if (parse_compound_list(&rtemp, lexer) == PARSER_OK)
+                {
+                    new->then = rtemp;
+                    struct ast *etemp = NULL;
+                    if (parse_else_clause(&etemp, lexer) == PARSER_OK)
+                    {
+                        new->elif = etemp;
+                    }
+                    token = lexer_peek(lexer);
+                    if (token.type == TOKEN_FI)
+                    {
+                        lexer_pop(lexer);
+                        return PARSER_OK;
+                    }
+                }
+            }
+            free_if(new);
+            free(*res);
+        }
+    }
+    return PARSER_UNEXPECTED_TOKEN;
+}
