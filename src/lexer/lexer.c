@@ -137,7 +137,8 @@ static int is_spe(struct lexer *lexer, char *tok, int length)
     }
     if (lexer->input[lexer->pos + length] == '\0'
         || lexer->input[lexer->pos + length] == '\n'
-        || lexer->input[lexer->pos + length] == ' ')
+        || lexer->input[lexer->pos + length] == ' '
+        || lexer->input[lexer->pos + length] == ';')
         return 1;
     if (length == 1)
         return 1;
@@ -170,7 +171,7 @@ static int verif_spe(struct token *token, struct lexer *lexer)
         lexer->pos += 2;
         return 1;
     }
-    else if (is_spe(lexer, "fi ", 2))
+    else if (is_spe(lexer, "fi", 2))
     {
         token->type = TOKEN_FI;
         lexer->pos += 2;
