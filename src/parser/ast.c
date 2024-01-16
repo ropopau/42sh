@@ -22,5 +22,6 @@ void free_ast(struct ast *ast)
     if (ast->type == u_list)
     {
         free_list(ast->cat.u_list);
+        free(ast);
     }
 }

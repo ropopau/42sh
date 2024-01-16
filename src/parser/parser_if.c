@@ -18,10 +18,16 @@ void free_if(struct pif *pif)
 {
     if (pif == NULL)
         return;
-    free_compound_list(pif->cond->cat.u_co_list);
-    free(pif->cond);
-    free_compound_list(pif->then->cat.u_co_list);
-    free(pif->then);
+    if(pif->cond != NULL)
+    {
+        free_compound_list(pif->cond->cat.u_co_list);
+        free(pif->cond);
+    }
+    if(pif->then != NULL)
+    {
+        free_compound_list(pif->then->cat.u_co_list);
+        free(pif->then);
+    }
     if (pif->elif != NULL)
     {
         if (pif->elif->type == u_co_list)
