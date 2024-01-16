@@ -268,7 +268,7 @@ struct token lexer_peek(struct lexer *lexer)
                    && strncmp(&lexer->input[lexer->pos - 1], "'", 1) != 0)
                 lexer->pos--;
             lexer->pos--;
-            if (strncmp(tmp.value, "", 0) == 0)
+            if (strcmp(tmp.value, "") == 0)
                 lexer->pos++;
         }
         else
