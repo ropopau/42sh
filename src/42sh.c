@@ -2,8 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-
 #include <unistd.h>
 #include "eval/eval.h"
 #include "lexer/lexer.h"
@@ -23,6 +21,7 @@ int launch(int argc, char *argv[], FILE *ok)
     struct lexer *lexer = lexer_new(f);
     struct ast *ast = NULL;
     enum parser_status status = parse(&ast, lexer);
+    int ret = 0;
     if (status == PARSER_UNEXPECTED_TOKEN)
     {
         if(ast != NULL)
@@ -33,10 +32,11 @@ int launch(int argc, char *argv[], FILE *ok)
     }
     while(lexer->current_tok.type != TOKEN_EOF)
     {
+        
         if(ast != NULL)
         {
-        execute_ast(ast);
-        free_ast(ast);
+            ret = execute_ast(ast);
+            free_ast(ast);
         }
         ast = NULL;
         status = parse(&ast, lexer);
@@ -49,14 +49,15 @@ int launch(int argc, char *argv[], FILE *ok)
             return 2;
         }
     }
+
     if (ast != NULL)
     {
-        execute_ast(ast);
+        ret = execute_ast(ast);
         free_ast(ast);
     }
     lexer_free(lexer);
     fclose(f);
-    return 0;
+    return ret;
 }
 
 int main(int argc, char *argv[])
