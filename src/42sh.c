@@ -11,7 +11,7 @@
 #include "usage/usage.h"
 
 int launch(int argc, char *argv[], FILE *ok)
-{   
+{
     FILE *f = NULL;
     if (ok == NULL)
         f = create_input(argc, argv);
@@ -21,17 +21,39 @@ int launch(int argc, char *argv[], FILE *ok)
         return 2;
 
     struct lexer *lexer = lexer_new(f);
-    struct ast *ast;
+    struct ast *ast = NULL;
     enum parser_status status = parse(&ast, lexer);
     if (status == PARSER_UNEXPECTED_TOKEN)
     {
-        free_ast(ast);
+        if(ast != NULL)
+            free_ast(ast);
         lexer_free(lexer);
         fclose(f);
         return 2;
     }
-    execute_ast(ast);
-    free_ast(ast);
+    while(lexer->current_tok.type != TOKEN_EOF)
+    {
+        if(ast != NULL)
+        {
+        execute_ast(ast);
+        free_ast(ast);
+        }
+        ast = NULL;
+        status = parse(&ast, lexer);
+        if (status == PARSER_UNEXPECTED_TOKEN)
+        {
+            if(ast != NULL)
+                free_ast(ast);
+            lexer_free(lexer);
+            fclose(f);
+            return 2;
+        }
+    }
+    if (ast != NULL)
+    {
+        execute_ast(ast);
+        free_ast(ast);
+    }
     lexer_free(lexer);
     fclose(f);
     return 0;

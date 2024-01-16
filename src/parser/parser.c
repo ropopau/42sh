@@ -47,7 +47,6 @@ enum parser_status parse(struct ast **res, struct lexer *lexer)
 enum parser_status parse_list(struct ast **res, struct lexer *lexer)
 {
     struct ast *ltemp = NULL;
-
     if (parse_and_or(&ltemp, lexer) == PARSER_OK)
     {
         *res = ast_new(u_list);
@@ -165,6 +164,8 @@ enum parser_status parse_rule_if(struct ast **res, struct lexer *lexer)
                     }
                 }
             }
+            free_if(new);
+            free(*res);
         }
     }
     return PARSER_UNEXPECTED_TOKEN;
@@ -246,6 +247,7 @@ enum parser_status parse_compound_list(struct ast **res, struct lexer *lexer)
             if (parse_and_or(&rtemp, lexer) == PARSER_OK)
             {
                 co_append_list(new, rtemp);
+                token = lexer_peek(lexer);
             }
             else
                 return PARSER_OK;
