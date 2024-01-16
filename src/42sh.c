@@ -67,10 +67,11 @@ int main(int argc, char *argv[])
     {
         while (1)
         {
-            char *buffer = malloc(1024);
+            char buffer[1024];
+            printf("42sh$ ");
             char *resu = fgets(buffer, 1024, stdin); 
             if (resu == NULL){
-                free(buffer);
+   //             free(buffer);
                 break;
             }
             if (strcmp(buffer, "\n") == 0)
@@ -80,6 +81,7 @@ int main(int argc, char *argv[])
 
             FILE *file = fmemopen(buffer, strlen(buffer) + 1, "r");
             ret = launch(argc, argv, file);
+ //           free(buffer);
         }
         return 2;
     }
