@@ -6,7 +6,8 @@
 
 Test(lexer, lexer_new)
 {
-    FILE *file = fopen("test-lexer/new.txt", "r");
+    char *text = "echo if else";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     size_t act = 0;
     size_t exp = lexer->pos;
@@ -15,7 +16,8 @@ Test(lexer, lexer_new)
 
 Test(parse_input, simple_parse_input)
 {
-    FILE *file = fopen("test-lexer/parse_input_for_tok.txt", "r");
+    char *text = "if then else";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 2;
@@ -31,7 +33,8 @@ Test(parse_input, simple_parse_input)
 
 Test(parse_input, multiple_parse)
 {
-    FILE *file = fopen("test-lexer/parse_input_for_tok.txt", "r");
+    char *text = "if then else";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
 
@@ -81,7 +84,8 @@ Test(parse_input, multiple_parse)
 
 Test(parse_input, pv_just_after_a_word)
 {
-    FILE *file = fopen("test-lexer/pv_just_after_a_word.txt", "r");
+    char *text = "toto; tata";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 4;
@@ -114,7 +118,8 @@ Test(parse_input, pv_just_after_a_word)
 
 Test(parse_input, parse_if)
 {
-    FILE *file = fopen("test-lexer/parse_if.txt", "r");
+    char *text = "if";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 2;
@@ -130,7 +135,8 @@ Test(parse_input, parse_if)
 
 Test(parse_input, parse_then)
 {
-    FILE *file = fopen("test-lexer/parse_then.txt", "r");
+    char *text = "then";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 4;
@@ -146,7 +152,8 @@ Test(parse_input, parse_then)
 
 Test(parse_input, parse_elif)
 {
-    FILE *file = fopen("test-lexer/parse_elif.txt", "r");
+    char *text = "elif";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 4;
@@ -162,7 +169,8 @@ Test(parse_input, parse_elif)
 
 Test(parse_input, parse_else)
 {
-    FILE *file = fopen("test-lexer/parse_else.txt", "r");
+    char *text = "else";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 4;
@@ -178,7 +186,8 @@ Test(parse_input, parse_else)
 
 Test(parse_input, parse_fi)
 {
-    FILE *file = fopen("test-lexer/parse_fi.txt", "r");
+    char *text = "fi";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 2;
@@ -193,7 +202,8 @@ Test(parse_input, parse_fi)
 }
 Test(parse_input, parse_pv)
 {
-    FILE *file = fopen("test-lexer/parse_pv.txt", "r");
+    char *text = ";";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 1;
@@ -209,7 +219,8 @@ Test(parse_input, parse_pv)
 
 Test(parse_input, parse_bn)
 {
-    FILE *file = fopen("test-lexer/parse_bn.txt", "r");
+    char *text = "\n";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 1;
@@ -225,7 +236,8 @@ Test(parse_input, parse_bn)
 
 Test(parse_input, parse_apo)
 {
-    FILE *file = fopen("test-lexer/parse_apo.txt", "r");
+    char *text = "'";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 0;
@@ -242,7 +254,8 @@ Test(parse_input, parse_apo)
 
 Test(parse_input, parse_words)
 {
-    FILE *file = fopen("test-lexer/parse_words.txt", "r");
+    char *text = "totoro";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 6;
@@ -259,7 +272,8 @@ Test(parse_input, parse_words)
 
 Test(parse_input, parse_eof)
 {
-    FILE *file = fopen("test-lexer/parse_eof.txt", "r");
+    char *text = "";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 0;
@@ -290,7 +304,8 @@ act_type, exp_type); lexer_free(lexer);
 
 Test(lexer_peek, first_peek)
 {
-    FILE *file = fopen("test-lexer/first_peek.txt", "r");
+    char *text = "echo";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_peek(lexer);
     size_t act = 0;
@@ -306,7 +321,8 @@ Test(lexer_peek, first_peek)
 
 Test(lexer_peek, peek_then)
 {
-    FILE *file = fopen("test-lexer/parse_then.txt", "r");
+    char *text = "then";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_peek(lexer);
     size_t act = 0;
@@ -323,7 +339,8 @@ Test(lexer_peek, peek_then)
 
 Test(lexer_peek, peek_with_comments)
 {
-    FILE *file = fopen("test-lexer/peek_with_comments.txt", "r");
+    char *text = "#this will not be read\ntoto";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_peek(lexer);
     size_t act = 23;
@@ -340,7 +357,8 @@ Test(lexer_peek, peek_with_comments)
 
 Test(lexer_peek, peek_after_parse)
 {
-    FILE *file = fopen("test-lexer/peek_after_parse.txt", "r");
+    char *text = "echo if";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 4;
@@ -371,7 +389,8 @@ Test(lexer_peek, peek_after_parse)
 
 Test(lexer_peek, peek_multiple_times)
 {
-    FILE *file = fopen("test-lexer/peek_multiple_times.txt", "r");
+    char *text = "echo if";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 4;
@@ -428,7 +447,8 @@ Test(lexer_peek, peek_multiple_times)
 
 Test(lexer_pop, first_pop)
 {
-    FILE *file = fopen("test-lexer/first_pop.txt", "r");
+    char *text = "if toto";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_pop(lexer);
     size_t act = 2;
@@ -446,7 +466,8 @@ Test(lexer_pop, first_pop)
 
 Test(lexer_pop, pop_words)
 {
-    FILE *file = fopen("test-lexer/pop_words.txt", "r");
+    char *text = "echo toto";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     size_t act = 4;
@@ -477,7 +498,8 @@ Test(lexer_pop, pop_words)
 
 Test(lexer_peek, pop_with_comments)
 {
-    FILE *file = fopen("test-lexer/peek_with_comments.txt", "r");
+    char *text = "#this will not be read\ntoto";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_pop(lexer);
     size_t act = 27;
@@ -494,7 +516,8 @@ Test(lexer_peek, pop_with_comments)
 
 Test(lexer_pop, multiple_pop)
 {
-    FILE *file = fopen("test-lexer/multiple_pop.txt", "r");
+    char *text = "if then else";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = lexer_pop(lexer);
     size_t act = 2;
