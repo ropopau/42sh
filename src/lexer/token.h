@@ -19,7 +19,8 @@ enum token_type
     TOKEN_REDIR, // redirections '<'
     TOKEN_PIPE, // pipelines '|'
     TOKEN_NEGA, // negations '!'
-    TOKEN_WU, // while/until
+    TOKEN_WHILE, // while
+    TOKEN_UNTIL, // until
     TOKEN_DO, // do
     TOKEN_DONE, // done
     TOKEN_OP, // and/or
