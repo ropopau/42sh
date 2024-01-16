@@ -1,20 +1,22 @@
 #include "eval.h"
-
-void execute_list(struct list *list)
+#include <stdio.h>
+int execute_list(struct list *list)
 {
+    int ret = 0;
     if (list == NULL || list->head == NULL)
-        return;
+        return -1;
     struct list_item *temp = list->head;
     while (temp != NULL)
     {
         if (temp->item->type == u_simple_command)
         {
-            execute_simple_command(temp->item->cat.u_simple_command);
+            ret = execute_simple_command(temp->item->cat.u_simple_command);
         }
         if (temp->item->type == u_if)
         {
-            execute_if(temp->item->cat.u_if);
+            ret = execute_if(temp->item->cat.u_if);
         }
         temp = temp->next;
     }
+    return ret;
 }

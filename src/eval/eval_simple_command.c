@@ -1,6 +1,11 @@
 #include <stdio.h>
-
+#include <unistd.h>
+#include <sys/types.h>
 #include "eval.h"
+#include <sys/wait.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+
 int execute_simple_command(struct simple_command *com)
 {
     if (com->args[0] != NULL)
@@ -13,9 +18,17 @@ int execute_simple_command(struct simple_command *com)
             return dfalse();
         else
         {
-            fprintf(stderr, "42sh: %s: command not found\n", com->args[0]);
-            return 0;
+            int statval = 0;
+            pid_t pid = fork();
+            if (pid == 0){
+                execvp(com->args[0], com->args);
+                fprintf(stderr, "42sh: %s: command not found\n", com->args[0]);
+            }
+            else{
+                wait(&statval);
+                return statval;
+            }
         }
     }
-    return 0;
+    return 2;
 }
