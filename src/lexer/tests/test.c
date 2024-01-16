@@ -12,6 +12,7 @@ Test(lexer, lexer_new)
     size_t act = 0;
     size_t exp = lexer->pos;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    lexer_free(lexer);
 }
 
 Test(parse_input, simple_parse_input)
@@ -93,6 +94,7 @@ Test(parse_input, pv_just_after_a_word)
 
     size_t act_type = 8;
     size_t exp_type = token.type;
+    free(token.value);
 
     struct token token2 = parse_input_for_tok(lexer);
     size_t act_2 = 5;
@@ -366,6 +368,7 @@ Test(lexer_peek, peek_after_parse)
 
     size_t act_type = 8;
     size_t exp_type = token.type;
+    free(token.value);
 
     struct token token2 = lexer_peek(lexer);
     size_t act_2 = 4;
@@ -398,6 +401,7 @@ Test(lexer_peek, peek_multiple_times)
 
     size_t act_type = 8;
     size_t exp_type = token.type;
+    free(token.value);
 
     struct token token2 = lexer_peek(lexer);
     size_t act_2 = 4;
@@ -475,6 +479,7 @@ Test(lexer_pop, pop_words)
 
     size_t act_type = 8;
     size_t exp_type = token.type;
+    free(token.value);
 
     struct token token2 = lexer_pop(lexer);
     size_t act_2 = 9;
