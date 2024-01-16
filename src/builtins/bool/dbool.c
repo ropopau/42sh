@@ -2,10 +2,10 @@
 
 int dtrue(void)
 {
-    return 1;
+    return 0;
 }
 
 int dfalse(void)
 {
-    return 0;
+    return 1;
 }

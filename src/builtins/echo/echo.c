@@ -29,7 +29,11 @@ int is_option(char *source)
     cp++;
     if (containstr(cp, '-') != -1)
         return 0;
-
+    
+    for (size_t i = 0; i < strlen(cp);i++){
+        if (cp[i] != 'e' && cp[i] != 'E' && cp[i] != 'n')
+            return 0;
+    }
     return 1;
 }
 
@@ -87,7 +91,6 @@ void update_option(char *partstr, int *pt_esc, int *pt_nl)
     *pt_nl = (containstr(partstr, 'n') > -1) ? 0 : 1;
     int small_e_ind = containstr(partstr, 'e');
     int big_e_ind = containstr(partstr, 'E');
-
     if (small_e_ind > big_e_ind)
         *pt_esc = 0;
 }
@@ -142,5 +145,5 @@ int echo(char **args)
     if (is_newline == 1)
         printf("\n");
     fflush(stdout);
-    return 1;
+    return 0;
 }

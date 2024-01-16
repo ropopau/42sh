@@ -2,7 +2,7 @@
 
 int execute_if(struct pif *pif)
 {
-    if (execute_compound_list(pif->cond->cat.u_co_list) == 1)
+    if (execute_compound_list(pif->cond->cat.u_co_list) == 0)
     {
         return execute_compound_list(pif->then->cat.u_co_list);
     }

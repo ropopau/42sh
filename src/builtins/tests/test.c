@@ -16,6 +16,34 @@ Test(Echo, noargs, .init = cr_redirect_stdout)
     cr_assert_stdout_eq_str(expected_str);
 }
 
+Test(Echo, optionandbadoption1, .init = cr_redirect_stdout)
+{
+    char *args[4] = { "echo", "-nE", "-nEx" ,NULL };
+    int a = echo(args);
+    char *expected_str = "-nEx";
+
+    cr_assert_stdout_eq_str(expected_str);
+}
+
+Test(Echo, badoption1, .init = cr_redirect_stdout)
+{
+    char *args[3] = { "echo", "-nEx" ,NULL };
+    int a = echo(args);
+    char *expected_str = "-nEx\n";
+
+    cr_assert_stdout_eq_str(expected_str);
+}
+
+Test(Echo, badoption2, .init = cr_redirect_stdout)
+{
+    char *args[4] = { "echo", "-x", NULL };
+    int a = echo(args);
+    char *expected_str = "-x\n";
+
+    cr_assert_stdout_eq_str(expected_str);
+}
+
+
 Test(Echo, simple, .init = cr_redirect_stdout)
 {
     char *args[4] = { "echo", "pypy", "popo", NULL };
@@ -68,10 +96,10 @@ Test(Echo, last_E, .init = cr_redirect_stdout)
 
 Test(DBOOL, TRUE)
 {
-    cr_assert_eq(dtrue(), 1);
+    cr_assert_eq(dtrue(), 0);
 }
 
 Test(DBOOL, FALSE)
 {
-    cr_assert_eq(dfalse(), 0);
+    cr_assert_eq(dfalse(), 1);
 }
