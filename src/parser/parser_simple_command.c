@@ -14,6 +14,7 @@ void free_simple_command(struct simple_command *res)
     free(res->args);
     free(res);
 }
+
 void append_simple_command(struct simple_command *res, struct lexer *lexer)
 {
     res->args =

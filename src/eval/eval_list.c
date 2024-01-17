@@ -11,6 +11,8 @@ int execute_list(struct list *list)
     {
         if (temp->item->type == u_simple_command)
         {
+            // Verifier si il y a une redirection 
+
             ret = execute_simple_command(temp->item->cat.u_simple_command);
         }
         if (temp->item->type == u_if)

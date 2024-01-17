@@ -20,5 +20,8 @@ enum parser_status parse_element(struct ast **res, struct lexer *lexer)
         append_simple_command((*res)->cat.u_simple_command, lexer);
         return PARSER_OK;
     }
+    if (parse_redirections(res, lexer) == PARSER_OK){
+         return PARSER_OK;
+    }
     return PARSER_UNEXPECTED_TOKEN;
 }

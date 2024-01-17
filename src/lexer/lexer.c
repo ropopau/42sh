@@ -1,5 +1,6 @@
 #include "lexer.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -93,7 +94,9 @@ static void value(struct lexer *lexer, struct token *token)
         while (lexer->input[lexer->pos] != ' '
                && lexer->input[lexer->pos] != '\n'
                && lexer->input[lexer->pos] != '\0'
-               && lexer->input[lexer->pos] != ';')
+               && lexer->input[lexer->pos] != ';'
+               && lexer->input[lexer->pos] != '<'
+               && lexer->input[lexer->pos] != '>')
         {
             lexer->pos++;
             len++;
@@ -332,13 +335,24 @@ struct token lexer_peek(struct lexer *lexer)
             while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
         }
-        else if (tmp.type == TOKEN_WORDS || tmp.type == TOKEN_REDIR)
+        else if (tmp.type == TOKEN_WORDS)
         {
             while (lexer->input[lexer->pos - 1] == ' ' && lexer->pos != 0)
                 lexer->pos--;
             while (lexer->pos != 0 && lexer->input[lexer->pos - 1] != ' '
                    && lexer->input[lexer->pos - 1] != ';'
-                   && lexer->input[lexer->pos - 1] != '\n')
+                   && lexer->input[lexer->pos - 1] != '\n'
+                   && lexer->input[lexer->pos - 1] != '|'
+                   && lexer->input[lexer->pos - 1] != '&'
+                   && lexer->input[lexer->pos - 1] != '>'
+                   && lexer->input[lexer->pos - 1] != '<')
+                lexer->pos--;
+        }
+        else if (tmp.type == TOKEN_REDIR)
+        {
+            lexer->pos--;
+            if (lexer->input[lexer->pos - 1] != '>'
+                || lexer->input[lexer->pos - 1] != '<')
                 lexer->pos--;
         }
         else if (tmp.type == TOKEN_APO)

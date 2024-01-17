@@ -5,10 +5,26 @@
 
 enum ast_type
 {
+    u_redir,
     u_if,
     u_co_list,
     u_list,
     u_simple_command
+};
+
+enum redir_type{
+    simple_right = 0,
+    simple_left,
+    double_right,
+    right_esper,
+    left_esper,
+    right_pipe,
+    both
+};
+
+struct redir{
+    int nb;
+    enum redir_type type;
 };
 
 struct co_list
@@ -56,6 +72,7 @@ struct ast
         struct co_list *u_co_list;
         struct list *u_list;
         struct simple_command *u_simple_command;
+        struct redir *u_redir;
     } cat;
     enum ast_type type;
     struct ast *next;

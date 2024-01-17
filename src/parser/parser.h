@@ -10,6 +10,7 @@ enum parser_status
 };
 
 enum parser_status parse(struct ast **res, struct lexer *);
+enum parser_status parse_prefix(struct ast **res, struct lexer *);
 enum parser_status parse_list(struct ast **, struct lexer *);
 enum parser_status parse_and_or(struct ast **, struct lexer *);
 enum parser_status parse_pipeline(struct ast **, struct lexer *);
@@ -20,6 +21,8 @@ enum parser_status parse_else_clause(struct ast **, struct lexer *);
 enum parser_status parse_compound_list(struct ast **, struct lexer *);
 enum parser_status parse_simple_command(struct ast **, struct lexer *);
 enum parser_status parse_element(struct ast **, struct lexer *);
+enum parser_status parse_redirections(struct ast **res, struct lexer *lexer);
+enum parser_status parse_prefix(struct ast **res, struct lexer *lexer);
 
 struct simple_command *create_simple_command(struct lexer *lexer);
 void append_simple_command(struct simple_command *res, struct lexer *lexer);

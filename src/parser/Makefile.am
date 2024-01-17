@@ -19,7 +19,9 @@ libparser_a_SOURCES =  \
 						parser_parse_rule_if.c \
 						parser_parse_shell_command.c \
 						parser_parse_simple_command.c \
-						parser_parse_simple_command.c
+						parser_parse_redirections.c \
+						parser_parse_element.c \
+						parser_parse_prefix.c
 
 libparser_a_CPPFLAGS = -I$(top_srcdir)/src
 
