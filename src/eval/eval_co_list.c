@@ -16,11 +16,24 @@ int execute_compound_list(struct co_list *list)
         {
             execute_if(temp->item->cat.u_if);
         }
+        if (temp->item->type == u_while)
+        {
+            execute_while(temp->item->cat.u_while);
+        }
+        if (temp->item->type == u_until)
+        {
+            execute_until(temp->item->cat.u_until);
+        }
         temp = temp->next;
     }
     if (temp->item->type == u_simple_command)
         return execute_simple_command(temp->item->cat.u_simple_command);
     else if (temp->item->type == u_if)
-        execute_if(temp->item->cat.u_if);
+        return execute_if(temp->item->cat.u_if);
+    else if (temp->item->type == u_while)
+        return execute_while(temp->item->cat.u_while);
+    else if (temp->item->type == u_until)
+        return execute_until(temp->item->cat.u_until);
+
     return 0;
 }

@@ -1,6 +1,5 @@
-#include <stdio.h>
-
 #include "eval.h"
+#include <stdio.h>
 int execute_list(struct list *list)
 {
     int ret = 0;
@@ -16,6 +15,14 @@ int execute_list(struct list *list)
         if (temp->item->type == u_if)
         {
             ret = execute_if(temp->item->cat.u_if);
+        }
+        if (temp->item->type == u_while)
+        {
+            ret = execute_while(temp->item->cat.u_while);
+        }
+        if (temp->item->type == u_until)
+        {
+            ret = execute_until(temp->item->cat.u_until);
         }
         temp = temp->next;
     }
