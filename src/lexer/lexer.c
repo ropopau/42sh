@@ -157,30 +157,35 @@ static int verif_spe(struct token *token, struct lexer *lexer)
     {
         token->type = TOKEN_THEN;
         lexer->pos += 4;
+        token->value = "then";
         return 1;
     }
     else if (is_spe(lexer, "elif", 4))
     {
         token->type = TOKEN_ELIF;
         lexer->pos += 4;
+        token->value = "elif";
         return 1;
     }
     else if (is_spe(lexer, "else", 4))
     {
         token->type = TOKEN_ELSE;
         lexer->pos += 4;
+        token->value = "else";
         return 1;
     }
     else if (is_spe(lexer, "if", 2))
     {
         token->type = TOKEN_IF;
         lexer->pos += 2;
+        token->value = "if";
         return 1;
     }
     else if (is_spe(lexer, "fi", 2))
     {
         token->type = TOKEN_FI;
         lexer->pos += 2;
+        token->value = "fi";
         return 1;
     }
     else if (is_spe(lexer, "'", 1))
@@ -226,30 +231,35 @@ static int verif_spe2(struct token *token, struct lexer *lexer)
     {
         token->type = TOKEN_WHILE;
         lexer->pos += 5;
+        token->value = "while";
         return 1;
     }
     else if (is_spe(lexer, "until", 5))
     {
         token->type = TOKEN_UNTIL;
         lexer->pos += 5;
+        token->value = "until";
         return 1;
     }
     else if (is_spe(lexer, "do", 2))
     {
         token->type = TOKEN_DO;
         lexer->pos += 2;
+        token->value = "do";
         return 1;
     }
     else if (is_spe(lexer, "done", 4))
     {
         token->type = TOKEN_DONE;
         lexer->pos += 4;
+        token->value = "done";
         return 1;
     }
     else if (is_spe(lexer, "for", 3))
     {
         token->type = TOKEN_FOR;
         lexer->pos += 3;
+        token->value = "for";
         return 1;
     }
     return 0;
@@ -377,12 +387,6 @@ struct token lexer_pop(struct lexer *lexer)
         free(lexer->current_tok.value);
     lexer->current_tok = tmp;
     lexer->current_tok.type = tmp.type;
-    if (lexer->current_tok.type == TOKEN_WORDS
-        || lexer->current_tok.type == TOKEN_APO
-        || lexer->current_tok.type == TOKEN_REDIR
-        || lexer->current_tok.type == TOKEN_OP)
-        lexer->current_tok.value = tmp.value;
-    else
-        lexer->current_tok.value = NULL;
+    lexer->current_tok.value = tmp.value;
     return tmp;
 }
