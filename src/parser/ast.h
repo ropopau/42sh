@@ -8,7 +8,9 @@ enum ast_type
     u_if,
     u_co_list,
     u_list,
-    u_simple_command
+    u_simple_command,
+    u_while,
+    u_until
 };
 
 struct co_list
@@ -28,6 +30,18 @@ struct pif
     struct ast *cond;
     struct ast *then;
     struct ast *elif;
+};
+
+struct pwhile
+{
+    struct ast *cond;
+    struct ast *pdo;
+};
+
+struct puntil
+{
+    struct ast *cond;
+    struct ast *pdo;
 };
 
 struct list
@@ -56,6 +70,8 @@ struct ast
         struct co_list *u_co_list;
         struct list *u_list;
         struct simple_command *u_simple_command;
+        struct pwhile *u_while;
+        struct puntil *u_until;
     } cat;
     enum ast_type type;
     struct ast *next;

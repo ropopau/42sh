@@ -57,6 +57,16 @@ void free_list(struct list *list)
             free_if(temp->item->cat.u_if);
             free(temp->item);
         }
+        else if (temp->item->type == u_while)
+        {
+            free_while(temp->item->cat.u_while);
+            free(temp->item);
+        }
+        else if (temp->item->type == u_until)
+        {
+            free_until(temp->item->cat.u_until);
+            free(temp->item);
+        }
         struct list_item *temp_free = temp->next;
         free(temp);
         temp = temp_free;
