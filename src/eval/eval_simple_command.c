@@ -29,6 +29,8 @@ int execute_simple_command(struct simple_command *com)
             else
             {
                 wait(&statval);
+                if (statval > 0)
+                    statval = 2;
                 return statval;
             }
         }
