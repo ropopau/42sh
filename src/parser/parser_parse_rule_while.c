@@ -38,6 +38,8 @@ enum parser_status parse_rule_while(struct ast **res, struct lexer *lexer)
                     }
                 }
             }
+            free_while(new);
+            free(*res);
         }
     }
     return PARSER_UNEXPECTED_TOKEN;
