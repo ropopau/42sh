@@ -120,8 +120,11 @@ fi
 
 #TEST 11
 echo -e "$BLEU TEST11 $NEUTRE"
-res=$($SRCBIN -c "if echo test;echas ; then echo pas bon ; else echo bon ; fi " 2>&1 >/dev/null)
-expected="test\n42sh: echas: command not found\nbon"
+echo -e "echo toto\necho tata" > script.sh
+chmod 777 script.sh
+
+res=$($SRCBIN script.sh)
+expected="toto"$'\n'"tata"
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 11: Valide $NEUTRE"
 else
@@ -168,3 +171,93 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 15: Non Valide $NEUTRE"
 fi
+
+#TEST 16
+echo -e "$BLEU TEST16 $NEUTRE"
+res=$($SRCBIN -c "if true then echo yes fi")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 16: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 16: Non Valide $NEUTRE"
+fi
+
+#TEST 17
+echo -e "$BLEU TEST17 $NEUTRE"
+res=$($SRCBIN -c "if true ;then echo yes fi")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 17: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 17: Non Valide $NEUTRE"
+fi
+
+#TEST 18
+echo -e "$BLEU TEST18 $NEUTRE"
+res=$($SRCBIN -c "if true ;then echo yes ;fi")
+expected="yes"
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 18: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 18: Non Valide $NEUTRE"
+fi
+
+#TEST 19
+echo -e "$BLEU TEST19 $NEUTRE"
+res=$($SRCBIN -c "while true do echo yes done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 19: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 19: Non Valide $NEUTRE"
+fi
+
+#TEST 20
+echo -e "$BLEU TEST20 $NEUTRE"
+res=$($SRCBIN -c "while true ;do echo yes done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 20: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 20: Non Valide $NEUTRE"
+fi
+
+#TEST 21
+#echo -e "$BLEU TEST21 $NEUTRE"
+#res=$($SRCBIN -c "while true;false;do echo yes ;done")
+#expected="yes"
+#if [ "$res" = "$expected" ]; then
+#    echo -e "$VERT Test 21: Valide $NEUTRE"
+#else
+#    echo -e "$ROUGE Test 21: Non Valide $NEUTRE"
+#fi
+
+#TEST 22
+echo -e "$BLEU TEST22 $NEUTRE"
+res=$($SRCBIN -c "until false do echo yes done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 22: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 22: Non Valide $NEUTRE"
+fi
+
+#TEST 23
+echo -e "$BLEU TEST23 $NEUTRE"
+res=$($SRCBIN -c "until false ;do echo yes done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 23: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 23: Non Valide $NEUTRE"
+fi
+
+#TEST 24
+#echo -e "$BLEU TEST24 $NEUTRE"
+#res=$($SRCBIN -c "until false ;do echo yes ;done")
+#expected="yes"
+#if [ "$res" = "$expected" ]; then
+#    echo -e "$VERT Test 24: Valide $NEUTRE"
+#else
+#    echo -e "$ROUGE Test 24: Non Valide $NEUTRE"
+#fi

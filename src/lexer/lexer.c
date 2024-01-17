@@ -310,38 +310,40 @@ struct token parse_input_for_tok(struct lexer *lexer)
     }
     return token;
 }
-
+static int lexer_peek2(struct lexer *lexer, struct token *tmp)
+{
+    if (tmp->type == TOKEN_IF || tmp->type == TOKEN_FI || tmp->type == TOKEN_DO
+        || tmp->type == TOKEN_OP)
+    {
+        lexer->pos -= 2;
+        return 1;
+    }
+    else if (tmp->type == TOKEN_FOR)
+    {
+        lexer->pos -= 3;
+        return 1;
+    }
+    else if (tmp->type == TOKEN_THEN || tmp->type == TOKEN_ELIF
+             || tmp->type == TOKEN_ELSE || tmp->type == TOKEN_DONE)
+    {
+        lexer->pos -= 4;
+        return 1;
+    }
+    else if (tmp->type == TOKEN_WHILE || tmp->type == TOKEN_UNTIL)
+    {
+        lexer->pos -= 5;
+        return 1;
+    }
+    return 0;
+}
 struct token lexer_peek(struct lexer *lexer)
 {
     struct token tmp = parse_input_for_tok(lexer);
     if (tmp.type != TOKEN_ERROR && tmp.type != TOKEN_EOF)
     {
-        if (tmp.type == TOKEN_IF || tmp.type == TOKEN_FI || tmp.type == TOKEN_DO
-            || tmp.type == TOKEN_OP)
-        {
-            lexer->pos -= 2;
+        if (lexer_peek2(lexer, &tmp) == 1)
             while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
                 lexer->pos--;
-        }
-        else if (tmp.type == TOKEN_FOR)
-        {
-            lexer->pos -= 3;
-            while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
-                lexer->pos--;
-        }
-        else if (tmp.type == TOKEN_THEN || tmp.type == TOKEN_ELIF
-                 || tmp.type == TOKEN_ELSE || tmp.type == TOKEN_DONE)
-        {
-            lexer->pos -= 4;
-            while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
-                lexer->pos--;
-        }
-        else if (tmp.type == TOKEN_WHILE || tmp.type == TOKEN_UNTIL)
-        {
-            lexer->pos -= 5;
-            while (lexer->pos != 0 && lexer->input[lexer->pos - 1] == ' ')
-                lexer->pos--;
-        }
         else if (tmp.type == TOKEN_WORDS || tmp.type == TOKEN_REDIR)
         {
             while (lexer->input[lexer->pos - 1] == ' ' && lexer->pos != 0)
