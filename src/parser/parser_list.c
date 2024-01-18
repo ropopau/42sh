@@ -10,6 +10,7 @@ struct list *create_list(void)
     struct list *new = malloc(sizeof(struct list));
     new->size = 0;
     new->head = NULL;
+    new->neg = NULL;
     return new;
 }
 
@@ -76,5 +77,7 @@ void free_list(struct list *list)
         free(temp);
         temp = temp_free;
     }
+    if (list->neg != NULL)
+        free(list->neg);
     free(list);
 }
