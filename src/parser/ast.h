@@ -10,6 +10,7 @@ enum ast_type
     u_list,
     u_simple_command,
     u_pipe,
+    u_nega,
     u_while,
     u_until
 };
@@ -49,6 +50,7 @@ struct list
 {
     struct list_item *head;
     size_t size;
+    struct ast *neg;
 };
 
 struct list_item

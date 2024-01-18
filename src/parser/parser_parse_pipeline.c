@@ -14,14 +14,22 @@
 enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer)
 {
     struct ast *ltemp = NULL;
+    struct ast *nega = NULL;
+    struct token token = lexer_peek(lexer);
+    if (token.type == TOKEN_NEGA)
+    {
+        lexer_pop(lexer);
+        nega = ast_new(u_nega);
+    }
     if (parse_command(&ltemp, lexer) == PARSER_OK)
     {
         *res = ast_new(u_pipe);
         struct list *new = create_list();
+        new->neg = nega;
         (*res)->cat.u_pipe = new;
         (*res)->type = u_pipe;
         append_list(new, ltemp);
-        struct token token = lexer_peek(lexer);
+        token = lexer_peek(lexer);
         while (token.type == TOKEN_PIPE)
         {
             lexer_pop(lexer);

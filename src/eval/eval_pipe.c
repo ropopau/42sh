@@ -32,6 +32,8 @@ int execute_pipe(struct list *list)
     }
     else
         ret = exec_pipe(list);
+    if (list->neg != NULL)
+        return !ret;
     return ret;
 }
 
