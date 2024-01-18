@@ -24,10 +24,17 @@ int execute_compound_list(struct co_list *list)
         {
             execute_until(temp->item->cat.u_until);
         }
+        if (temp->item->type == u_pipe)
+        {
+            execute_pipe(temp->item->cat.u_pipe);
+        }
         temp = temp->next;
     }
     if (temp->item->type == u_simple_command)
         return execute_simple_command(temp->item->cat.u_simple_command);
+    else if (temp->item->type == u_pipe)
+        return execute_pipe(temp->item->cat.u_pipe);
+
     else if (temp->item->type == u_if)
         return execute_if(temp->item->cat.u_if);
     else if (temp->item->type == u_while)

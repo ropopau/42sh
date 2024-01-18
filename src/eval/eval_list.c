@@ -25,6 +25,10 @@ int execute_list(struct list *list)
         {
             ret = execute_until(temp->item->cat.u_until);
         }
+        if (temp->item->type == u_pipe)
+        {
+            ret = execute_pipe(temp->item->cat.u_pipe);
+        }
         temp = temp->next;
     }
     return ret;

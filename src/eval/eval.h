@@ -13,4 +13,6 @@ int execute_if(struct pif *pif);
 int execute_while(struct pwhile *pwhile);
 int execute_until(struct puntil *puntil);
 int execute_compound_list(struct co_list *list);
+int execute_pipe(struct list *list);
+
 #endif // EVAL_H
