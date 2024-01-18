@@ -302,6 +302,7 @@ struct token parse_input_for_tok(struct lexer *lexer)
     {
         token.type = TOKEN_NEGA;
         lexer->pos++;
+        token.value = "!";
     }
     else
     {
