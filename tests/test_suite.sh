@@ -261,3 +261,33 @@ fi
 #else
 #    echo -e "$ROUGE Test 24: Non Valide $NEUTRE"
 #fi
+
+#TEST 25
+echo -e "$BLEU TEST25 $NEUTRE"
+res=$($SRCBIN -c "echo Hallo | tr a e")
+expected="Hello"
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 25: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 25: Non Valide $NEUTRE"
+fi
+
+#TEST 26
+echo -e "$BLEU TEST26 $NEUTRE"
+res=$($SRCBIN -c "echo Hallo | tr a e | tr l f")
+expected="Heffo"
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 26: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 26: Non Valide $NEUTRE"
+fi
+
+#TEST 27
+echo -e "$BLEU TEST27 $NEUTRE"
+res=$($SRCBIN -c "echo Hallo | tr a e | tr l f | tr o i")
+expected="Heffi"
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 27: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 27: Non Valide $NEUTRE"
+fi
