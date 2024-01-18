@@ -50,10 +50,10 @@ void free_compound_list(struct co_list *list)
         if (temp->item->type == u_simple_command)
         {
             free_simple_command(temp->item->cat.u_simple_command);
-        }
-        if (temp->item->type == u_if)
+        } 
+        if (temp->item->type == u_pipe)
         {
-            free_if(temp->item->cat.u_if);
+            free_list(temp->item->cat.u_pipe);
         }
         if (temp->item->type == u_while)
         {

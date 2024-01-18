@@ -9,6 +9,7 @@ enum ast_type
     u_co_list,
     u_list,
     u_simple_command,
+    u_pipe,
     u_while,
     u_until
 };
@@ -70,6 +71,7 @@ struct ast
         struct co_list *u_co_list;
         struct list *u_list;
         struct simple_command *u_simple_command;
+        struct list *u_pipe;
         struct pwhile *u_while;
         struct puntil *u_until;
     } cat;

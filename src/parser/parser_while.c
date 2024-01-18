@@ -17,12 +17,12 @@ void free_while(struct pwhile *pwhile)
 {
     if (pwhile == NULL)
         return;
-    if(pwhile->cond != NULL)
+    if (pwhile->cond != NULL)
     {
         free_compound_list(pwhile->cond->cat.u_co_list);
         free(pwhile->cond);
     }
-    if(pwhile->pdo != NULL)
+    if (pwhile->pdo != NULL)
     {
         free_compound_list(pwhile->pdo->cat.u_co_list);
         free(pwhile->pdo);

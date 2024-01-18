@@ -17,12 +17,12 @@ void free_until(struct puntil *puntil)
 {
     if (puntil == NULL)
         return;
-    if(puntil->cond != NULL)
+    if (puntil->cond != NULL)
     {
         free_compound_list(puntil->cond->cat.u_co_list);
         free(puntil->cond);
     }
-    if(puntil->pdo != NULL)
+    if (puntil->pdo != NULL)
     {
         free_compound_list(puntil->pdo->cat.u_co_list);
         free(puntil->pdo);
