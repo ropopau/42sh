@@ -13,8 +13,33 @@
 
 enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer)
 {
-    if (parse_command(res, lexer) == PARSER_OK)
+    struct ast *ltemp = NULL;
+    if (parse_command(&ltemp, lexer) == PARSER_OK)
     {
+        *res = ast_new(u_pipe);
+        struct list *new = create_list();
+        (*res)->cat.u_pipe = new;
+        (*res)->type = u_pipe;
+        append_list(new, ltemp);
+        struct token token = lexer_peek(lexer);
+        while (token.type == TOKEN_PIPE)
+        {
+            lexer_pop(lexer);
+            token = lexer_peek(lexer);
+            while (token.type == TOKEN_BN)
+            {
+                lexer_pop(lexer);
+                token = lexer_peek(lexer);
+            }
+            struct ast *rtemp = NULL;
+            if (parse_command(&rtemp, lexer) == PARSER_OK)
+            {
+                append_list(new, rtemp);
+                token = lexer_peek(lexer);
+            }
+            else
+                return PARSER_UNEXPECTED_TOKEN;
+        }
         return PARSER_OK;
     }
     return PARSER_UNEXPECTED_TOKEN;

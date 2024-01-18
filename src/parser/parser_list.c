@@ -52,6 +52,11 @@ void free_list(struct list *list)
             free_simple_command(temp->item->cat.u_simple_command);
             free(temp->item);
         }
+        else if (temp->item->type == u_pipe)
+        {
+            free_list(temp->item->cat.u_pipe);
+            free(temp->item);
+        }
         else if (temp->item->type == u_if)
         {
             free_if(temp->item->cat.u_if);
