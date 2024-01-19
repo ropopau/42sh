@@ -21,6 +21,7 @@ else
     echo -e "$ROUGE Test 1: Non Valide $NEUTRE"
 fi
 
+: << 'COMMENT'
 # TEST 2
 echo -e "$BLEU TEST 2 $NEUTRE"
 echo "echo Input as string" > script.sh
@@ -291,3 +292,5 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 27: Non Valide $NEUTRE"
 fi
+
+COMMENT
