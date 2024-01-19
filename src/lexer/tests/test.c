@@ -449,6 +449,7 @@ Test(parse_input, parse_and)
     size_t exp = lexer->pos;
     size_t act_type = 18;
     size_t exp_type = token.type;
+    free(token.value);
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
     lexer_free(lexer);
@@ -465,6 +466,7 @@ Test(parse_input, parse_or)
     size_t exp = lexer->pos;
     size_t act_type = 18;
     size_t exp_type = token.type;
+    free(token.value);
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
     lexer_free(lexer);
