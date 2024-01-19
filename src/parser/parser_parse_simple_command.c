@@ -14,7 +14,7 @@
 enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
 {
     struct token token = lexer_peek(lexer);
-    if (token.type == TOKEN_WORDS || token.type == TOKEN_APO)
+    if (token.type == TOKEN_WORDS)
     {
         token = lexer_pop(lexer);
         struct ast *temp = ast_new(u_simple_command);
