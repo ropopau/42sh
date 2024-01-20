@@ -60,6 +60,11 @@ void free_list(struct list *list)
             free_list(temp->item->cat.u_pipe);
             free(temp->item);
         }
+        else if (temp->item->type == u_and_or)
+        {
+            free_and_or(temp->item->cat.u_and_or);
+            free(temp->item);
+        }
         else if (temp->item->type == u_if)
         {
             free_if(temp->item->cat.u_if);

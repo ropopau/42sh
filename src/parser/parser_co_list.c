@@ -55,6 +55,10 @@ void free_compound_list(struct co_list *list)
         {
             free_list(temp->item->cat.u_pipe);
         }
+        if (temp->item->type == u_and_or)
+        {
+            free_and_or(temp->item->cat.u_and_or);
+        }
         if (temp->item->type == u_while)
         {
             free_while(temp->item->cat.u_while);

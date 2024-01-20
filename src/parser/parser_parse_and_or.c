@@ -14,8 +14,39 @@
 
 enum parser_status parse_and_or(struct ast **res, struct lexer *lexer)
 {
-    if (parse_pipeline(res, lexer) == PARSER_OK)
+    struct ast *ltemp = NULL;
+    int ope = 0;
+    struct token token = lexer_peek(lexer);
+    if (parse_pipeline(&ltemp, lexer) == PARSER_OK)
     {
+        *res = ast_new(u_and_or);
+        struct and_or *new = create_and_or();
+        (*res)->cat.u_and_or = new;
+        (*res)->type = u_and_or;
+        append_and_or(new, ltemp, ope);
+        token = lexer_peek(lexer);
+        while (token.type == TOKEN_OP)
+        {
+            if (strcmp(token.value, "&&") == 0)
+                ope = 1;
+            else
+                ope = 0;
+            lexer_pop(lexer);
+            token = lexer_peek(lexer);
+            while (token.type == TOKEN_BN)
+            {
+                lexer_pop(lexer);
+                token = lexer_peek(lexer);
+            }
+            struct ast *rtemp = NULL;
+            if (parse_pipeline(&rtemp, lexer) == PARSER_OK)
+            {
+                append_and_or(new, rtemp, ope);
+                token = lexer_peek(lexer);
+            }
+            else
+                return PARSER_UNEXPECTED_TOKEN;
+        }
         return PARSER_OK;
     }
     return PARSER_UNEXPECTED_TOKEN;

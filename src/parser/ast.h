@@ -13,7 +13,8 @@ enum ast_type
     u_pipe,
     u_nega,
     u_while,
-    u_until
+    u_until,
+    u_and_or
 };
 
 
@@ -70,6 +71,19 @@ struct list_item
     struct ast *item;
 };
 
+struct and_or
+{
+    struct and_or_item *head;
+    size_t size;
+};
+
+struct and_or_item
+{
+    struct and_or_item *next;
+    struct ast *item;
+    int op;
+};
+
 struct simple_command
 {
     char **args;
@@ -89,6 +103,7 @@ struct ast
         struct list *u_pipe;
         struct pwhile *u_while;
         struct puntil *u_until;
+        struct and_or *u_and_or;
     } cat;
     enum ast_type type;
     struct ast *next;

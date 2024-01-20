@@ -9,6 +9,10 @@ int execute_list(struct list *list)
     struct list_item *temp = list->head;
     while (temp != NULL)
     {
+        if (temp->item->type == u_and_or)
+        {
+            ret = execute_and_or(temp->item->cat.u_and_or);
+        }
         if (temp->item->type == u_simple_command)
         {
             ret = execute_simple_command(temp->item->cat.u_simple_command);

@@ -9,7 +9,8 @@ libeval_a_SOURCES =  \
 					   eval_if.c \
 					   eval_while.c \
 					   eval_until.c \
-					   eval_pipe.c
+					   eval_pipe.c \
+					   eval_and_or.c
 libeval_a_CPPFLAGS = -I$(top_srcdir)/src
 
 libeval_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic

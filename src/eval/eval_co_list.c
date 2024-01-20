@@ -8,6 +8,10 @@ int execute_compound_list(struct co_list *list)
     struct co_list_item *temp = list->head;
     while (temp->next != NULL)
     {
+        if (temp->item->type == u_and_or)
+        {
+            execute_and_or(temp->item->cat.u_and_or);
+        }
         if (temp->item->type == u_simple_command)
         {
             execute_simple_command(temp->item->cat.u_simple_command);
@@ -34,6 +38,9 @@ int execute_compound_list(struct co_list *list)
         return execute_simple_command(temp->item->cat.u_simple_command);
     else if (temp->item->type == u_pipe)
         return execute_pipe(temp->item->cat.u_pipe);
+    else if (temp->item->type == u_and_or)
+        return execute_and_or(temp->item->cat.u_and_or);
+
 
     else if (temp->item->type == u_if)
         return execute_if(temp->item->cat.u_if);
