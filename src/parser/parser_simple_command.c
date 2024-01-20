@@ -11,6 +11,7 @@ void free_simple_command(struct simple_command *res)
         free(res->args[i]);
         i += 1;
     }
+    free_list(res->redir_list);
     free(res->args);
     free(res);
 }
@@ -35,5 +36,6 @@ struct simple_command *create_simple_command(struct lexer *lexer)
     str[1] = NULL;
     new->taille = 2;
     new->args = str;
+    new->redir_list = create_list(); 
     return new;
 }

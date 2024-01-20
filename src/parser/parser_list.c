@@ -22,6 +22,7 @@ void append_list(struct list *list, struct ast *ast)
         new->item = ast;
         new->next = NULL;
         list->head = new;
+        list->size +=1;
         return;
     }
     struct list_item *new = malloc(sizeof(struct list_item));
@@ -33,6 +34,7 @@ void append_list(struct list *list, struct ast *ast)
         temp = temp->next;
     }
     temp->next = new;
+    list->size +=1;
     return;
 }
 
@@ -71,6 +73,11 @@ void free_list(struct list *list)
         else if (temp->item->type == u_until)
         {
             free_until(temp->item->cat.u_until);
+            free(temp->item);
+        }
+        else if (temp->item->type == u_redir)
+        {
+            free_redir(temp->item->cat.u_redir);
             free(temp->item);
         }
         struct list_item *temp_free = temp->next;

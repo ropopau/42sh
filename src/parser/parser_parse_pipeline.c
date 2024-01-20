@@ -46,7 +46,11 @@ enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer)
                 token = lexer_peek(lexer);
             }
             else
+            {
+                free_list(new);
+                free(*res);
                 return PARSER_UNEXPECTED_TOKEN;
+            }
         }
         return PARSER_OK;
     }

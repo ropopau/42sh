@@ -14,6 +14,14 @@
 enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
 {
     struct token token = lexer_peek(lexer);
+    if (parse_prefix(res,lexer) == PARSER_OK)
+    {
+      lexer_pop(lexer);
+    }
+    while (parse_prefix(res,lexer) == PARSER_OK)
+    {
+      lexer_pop(lexer);
+    }
     if (token.type == TOKEN_WORDS)
     {
         token = lexer_pop(lexer);
@@ -26,5 +34,6 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
         {}
         return PARSER_OK;
     }
-    return PARSER_UNEXPECTED_TOKEN;
+    return PARSER_OK;
+   // return PARSER_UNEXPECTED_TOKEN;
 }

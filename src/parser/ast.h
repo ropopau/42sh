@@ -5,6 +5,7 @@
 
 enum ast_type
 {
+    u_redir,
     u_if,
     u_co_list,
     u_list,
@@ -13,6 +14,16 @@ enum ast_type
     u_nega,
     u_while,
     u_until
+};
+
+
+
+struct redir
+{
+    int ionumber;
+    char * file;
+    char * value;
+
 };
 
 struct co_list
@@ -63,12 +74,14 @@ struct simple_command
 {
     char **args;
     size_t taille;
+    struct list * redir_list;
 };
 
 struct ast
 {
     union u_ast
     {
+        struct redir *u_redir;
         struct pif *u_if;
         struct co_list *u_co_list;
         struct list *u_list;

@@ -23,7 +23,9 @@ libparser_a_SOURCES =  \
 						parser_parse_rule_until.c \
 						parser_parse_shell_command.c \
 						parser_parse_simple_command.c \
-						parser_parse_simple_command.c
+						parser_parse_simple_command.c \
+						parser_parse_redirection.c \
+						parser_parse_prefix.c 
 
 libparser_a_CPPFLAGS = -I$(top_srcdir)/src
 

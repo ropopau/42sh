@@ -14,6 +14,8 @@ enum parser_status parse_list(struct ast **, struct lexer *);
 enum parser_status parse_and_or(struct ast **, struct lexer *);
 enum parser_status parse_pipeline(struct ast **, struct lexer *);
 enum parser_status parse_command(struct ast **, struct lexer *);
+enum parser_status parse_prefix(struct ast **, struct lexer *);
+enum parser_status parse_redirection(struct ast **, struct lexer *);
 enum parser_status parse_shell_command(struct ast **, struct lexer *);
 enum parser_status parse_rule_if(struct ast **, struct lexer *);
 enum parser_status parse_rule_while(struct ast **, struct lexer *);
@@ -37,5 +39,6 @@ void free_compound_list(struct co_list *list);
 void free_if(struct pif *pif);
 void free_while(struct pwhile *pwhile);
 void free_until(struct puntil *puntil);
+void free_redir(struct redir *redir);
 
 #endif // PARSER_H
