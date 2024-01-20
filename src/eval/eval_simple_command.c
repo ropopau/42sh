@@ -17,7 +17,7 @@ int  execute_redir(struct simple_command *com)
   struct list_item * temp = list->head;
   for (size_t i = 0; i < list->size;i++)
   {
-    int file_fd;
+    int file_fd = -1;
     if(strcmp(temp->item->cat.u_redir->value,">") == 0) 
       file_fd = open(temp->item->cat.u_redir->file,O_CREAT | O_TRUNC | O_WRONLY, 0755);
     if(strcmp(temp->item->cat.u_redir->value,">>") == 0) 
