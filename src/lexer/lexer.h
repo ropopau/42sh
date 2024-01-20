@@ -2,7 +2,6 @@
 #define LEXER_H
 
 #include <stdio.h>
-
 #include "token.h"
 /**
  * \page Lexer
@@ -19,11 +18,21 @@
  *   - TOKEN_NUMBER { .value = 3 }
  */
 
+struct free_list{
+    struct token actu;
+    struct free_list *next;
+};
+
 struct lexer
 {
     char *input; // The input data
+    int is_quoted_simple;
+    int is_quoted_double;
+    int is_backslashed;
+    struct free_list *free_list;
     size_t pos; // The current offset inside the input data
     struct token current_tok; // The next token, if processed
+    struct token temp_tok; // The next next token, if processed
 };
 
 /**
@@ -56,5 +65,4 @@ struct token lexer_peek(struct lexer *lexer);
  *   calling lexer_pop in a loop will iterate over all tokens until EOF.
  */
 struct token lexer_pop(struct lexer *lexer);
-
 #endif /* !LEXER_H */
