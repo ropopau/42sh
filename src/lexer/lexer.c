@@ -215,7 +215,7 @@ static void skip_blank(struct lexer *lexer){
 
 // Ignore les commentaires
 static void skip_comment(struct lexer *lexer){
-    while (lexer->input[lexer->pos] != '\n'){
+    while (lexer->input[lexer->pos] != '\0' && lexer->input[lexer->pos] != '\n'){
         lexer->pos++;
     }
 }
