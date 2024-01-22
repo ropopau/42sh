@@ -31,9 +31,12 @@ enum parser_status parse_list(struct ast **res, struct lexer *lexer)
             {
                 append_list(list, rtemp);
             }
+            else
+                return PARSER_OK;
             token = lexer_peek(lexer);
         }
         return PARSER_OK;
     }
+    fprintf(stderr,"42sh: empty command\n");
     return PARSER_UNEXPECTED_TOKEN;
 }
