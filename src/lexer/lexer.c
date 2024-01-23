@@ -39,7 +39,10 @@ struct lexer *lexer_new(FILE *input)
     char *buf = calloc(10001, 1);
     size_t r = fread(buf, sizeof(char), 10001, input);
     if (r == 0)
+    {
+        free(buf);
         return NULL;
+    }
     struct lexer *new = malloc(sizeof(struct lexer));
     if (!new)
         return NULL;
