@@ -14,6 +14,30 @@
             ;
 */
 
+
+void print_error(struct token token)
+{
+  if(token.type == TOKEN_PV)
+  {
+    fprintf(stderr,"42sh: Unexpected token ';' \n");
+  }
+  else if(token.type == TOKEN_IF)
+  {
+    fprintf(stderr,"42sh: Unexpected IF \n");
+  }
+  else if(token.type == TOKEN_EOF)
+  {
+    fprintf(stderr,"42sh: Unexpected EOF \n");
+  }
+  else if(token.type == TOKEN_FI)
+  {
+    fprintf(stderr,"42sh: Unexpected FI \n");
+  }
+  else if(token.type == TOKEN_NEGA)
+  {
+    fprintf(stderr,"42sh: Unexpected ! \n");
+  }
+}
 enum parser_status parse(struct ast **res, struct lexer *lexer)
 {
     struct token token = lexer_peek(lexer);
@@ -35,5 +59,7 @@ enum parser_status parse(struct ast **res, struct lexer *lexer)
     {
         fprintf(stderr, "%s", token.value);
     }
+    token = lexer_peek(lexer);
+    print_error(token);   
     return PARSER_UNEXPECTED_TOKEN;
 }

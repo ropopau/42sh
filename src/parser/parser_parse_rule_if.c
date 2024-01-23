@@ -40,7 +40,6 @@ enum parser_status parse_rule_if(struct ast **res, struct lexer *lexer)
                     }
                 }
             }
-            fprintf(stderr,"42sh : Unexpected EOF in if\n");
             free_if(new);
             free(*res);
         }

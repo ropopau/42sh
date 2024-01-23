@@ -280,3 +280,120 @@ else
     echo "$ROUGE Test 27: Non Valide $NEUTRE"
 fi
 
+#TEST 28 
+echo "$BLEU TEST28 $NEUTRE // Empty command 1"
+res=$($SRCBIN -c ";")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 28: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 28: Non Valide $NEUTRE"
+fi
+
+
+#TEST 29 
+echo "$BLEU TEST29 $NEUTRE // Empty command 2"
+res=$($SRCBIN -c "echo toto 1 ;; echo toto2")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 29: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 29: Non Valide $NEUTRE"
+fi
+
+
+
+
+#TEST 30 
+echo "$BLEU TEST30 $NEUTRE // inline_comment"
+res=$($SRCBIN -c "echo my name #is toto")
+expected=$(bash --posix -c "echo my name #is toto")
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 30: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 30: Non Valide $NEUTRE"
+fi
+
+#TEST 31 
+echo "$BLEU TEST31 $NEUTRE // just_a_comment"
+res=$($SRCBIN -c "#echo my name is toto")
+expected=$(bash --posix -c "#echo my name is toto")
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 31: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 31: Non Valide $NEUTRE"
+fi
+
+
+#TEST 32
+echo "$BLEU TEST32 $NEUTRE // bad_if1"
+res=$($SRCBIN -c "if true")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 32: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 32: Non Valide $NEUTRE"
+fi
+
+#TEST 33
+echo "$BLEU TEST32 $NEUTRE // bad_if2"
+res=$($SRCBIN -c "if true then echo yes")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 33: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 33: Non Valide $NEUTRE"
+fi
+
+
+#TEST 33
+echo "$BLEU TEST33 $NEUTRE // bad_if3"
+res=$($SRCBIN -c "if true then echo yes else echo no")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 33: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 33: Non Valide $NEUTRE"
+fi
+
+
+#TEST 34
+echo "$BLEU TEST34 $NEUTRE // bad_if4"
+res=$($SRCBIN -c "if true then echo yes else echo no fi")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 34: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 34: Non Valide $NEUTRE"
+fi
+
+
+#TEST 35
+echo "$BLEU TEST35 $NEUTRE // bad_if5"
+res=$($SRCBIN -c "if true ;then fi")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 35: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 35: Non Valide $NEUTRE"
+fi
+
+#TEST 36
+echo "$BLEU TEST36 $NEUTRE // return value unknown command"
+res=$($($SRCBIN -c "echa"); echo $?)
+expected="127"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 36: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 36: Non Valide $NEUTRE"
+fi
+
+#TEST 37
+echo "$BLEU TEST37 $NEUTRE // return value bad if"
+res=$($($SRCBIN -c "if true "); echo $?)
+expected="2"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 37: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 37: Non Valide $NEUTRE"
+fi
