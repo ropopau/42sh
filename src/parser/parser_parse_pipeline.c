@@ -54,5 +54,9 @@ enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer)
         }
         return PARSER_OK;
     }
+    if(nega != NULL)
+    {
+      free(nega);
+    }
     return PARSER_UNEXPECTED_TOKEN;
 }
