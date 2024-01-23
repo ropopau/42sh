@@ -1,4 +1,4 @@
-SUBDIRS = tests
+SUBDIRS = . tests
 lib_LIBRARIES = liblexer.a
 
 liblexer_a_SOURCES =  \
