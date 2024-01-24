@@ -22,7 +22,7 @@ void append_list(struct list *list, struct ast *ast)
         new->item = ast;
         new->next = NULL;
         list->head = new;
-        list->size +=1;
+        list->size += 1;
         return;
     }
     struct list_item *new = malloc(sizeof(struct list_item));
@@ -34,7 +34,7 @@ void append_list(struct list *list, struct ast *ast)
         temp = temp->next;
     }
     temp->next = new;
-    list->size +=1;
+    list->size += 1;
     return;
 }
 

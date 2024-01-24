@@ -14,13 +14,13 @@
 enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
 {
     struct token token = lexer_peek(lexer);
-    if (parse_prefix(res,lexer) == PARSER_OK)
+    if (parse_prefix(res, lexer) == PARSER_OK)
     {
-      lexer_pop(lexer);
+        lexer_pop(lexer);
     }
-    while (parse_prefix(res,lexer) == PARSER_OK)
+    while (parse_prefix(res, lexer) == PARSER_OK)
     {
-      lexer_pop(lexer);
+        lexer_pop(lexer);
     }
     if (token.type == TOKEN_WORDS || token.type == TOKEN_NEGA)
     {

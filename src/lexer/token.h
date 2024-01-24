@@ -6,7 +6,7 @@
 enum token_type
 {
 
-    TOKEN_BN=0, // '\n' JSP
+    TOKEN_BN = 0, // '\n' JSP
     TOKEN_WORDS, // words OK
     TOKEN_EOF, // end of file OK
     TOKEN_ERROR, // it is not a real token, it is returned in case of invalid
@@ -16,7 +16,7 @@ enum token_type
     TOKEN_PIPE, // pipelines '|'
     TOKEN_NEGA, // negations '!'
     TOKEN_PV, // ';'
-    
+
     TOKEN_IF, // if
     TOKEN_THEN, // then
     TOKEN_ELIF, // elif
@@ -27,7 +27,7 @@ enum token_type
     TOKEN_DO, // do
     TOKEN_DONE, // done
     TOKEN_FOR // for
-    
+
 };
 
 struct token

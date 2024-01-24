@@ -17,14 +17,11 @@ enum ast_type
     u_and_or
 };
 
-
-
 struct redir
 {
     int ionumber;
-    char * file;
-    char * value;
-
+    char *file;
+    char *value;
 };
 
 struct co_list
@@ -88,7 +85,7 @@ struct simple_command
 {
     char **args;
     size_t taille;
-    struct list * redir_list;
+    struct list *redir_list;
 };
 
 struct ast

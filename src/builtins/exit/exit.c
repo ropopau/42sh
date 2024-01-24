@@ -1,14 +1,16 @@
-#include "../../lexer/lexer.h"
 #include "exit.h"
+
 #include <stdlib.h>
+
+#include "../../lexer/lexer.h"
 #include "../../parser/parser.h"
 
-void dexit (char *s)
+void dexit(char *s)
 {
     if (s)
     {
         int n = atoi(s);
-        if (n >255)
+        if (n > 255)
         {
             n %= 256;
         }

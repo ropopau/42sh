@@ -1,7 +1,8 @@
+#include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
 #include "eval.h"
-#include <stdlib.h>
 
 int exec_pipe(struct list *list);
 
@@ -39,13 +40,12 @@ int execute_pipe(struct list *list)
 
 int exec_pipe(struct list *list)
 {
-
-    int prev_pipe[2] = {-1,-1};
+    int prev_pipe[2] = { -1, -1 };
     int new_pipe[2];
     int status = 0;
-    for(struct list_item * temp = list->head; temp != NULL; temp = temp->next)
+    for (struct list_item *temp = list->head; temp != NULL; temp = temp->next)
     {
-        if(pipe(new_pipe) == -1)
+        if (pipe(new_pipe) == -1)
         {
             exit(2);
         }
@@ -61,13 +61,13 @@ int exec_pipe(struct list *list)
             close(prev_pipe[1]);
             if (temp != list->head)
             {
-                dup2(prev_pipe[0],STDIN_FILENO);
+                dup2(prev_pipe[0], STDIN_FILENO);
                 close(prev_pipe[0]);
             }
             close(new_pipe[0]);
-            if(temp->next != NULL)
+            if (temp->next != NULL)
             {
-                dup2(new_pipe[1],STDOUT_FILENO);
+                dup2(new_pipe[1], STDOUT_FILENO);
             }
             close(new_pipe[1]);
 
@@ -93,7 +93,7 @@ int exec_pipe(struct list *list)
         else
         {
             close(prev_pipe[0]);
-            if(temp != list->head)
+            if (temp != list->head)
             {
                 close(prev_pipe[1]);
             }
@@ -106,8 +106,7 @@ int exec_pipe(struct list *list)
     close(prev_pipe[0]);
     close(prev_pipe[1]);
 
-
-    for(struct list_item * temp = list->head; temp != NULL; temp = temp->next)
+    for (struct list_item *temp = list->head; temp != NULL; temp = temp->next)
     {
         wait(&status);
     }

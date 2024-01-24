@@ -41,7 +41,6 @@ int execute_compound_list(struct co_list *list)
     else if (temp->item->type == u_and_or)
         return execute_and_or(temp->item->cat.u_and_or);
 
-
     else if (temp->item->type == u_if)
         return execute_if(temp->item->cat.u_if);
     else if (temp->item->type == u_while)

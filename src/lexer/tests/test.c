@@ -23,13 +23,13 @@ Test(parse_input, simple_parse_input)
     struct token token = parse_input_for_tok(lexer);
     size_t act = 3;
     size_t exp = lexer->pos;
-    
+
     size_t act_type = TOKEN_IF;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
-                    act_type, exp_type);
-    
+                 act_type, exp_type);
+
     lexer_free(lexer);
 }
 Test(parse_input, multiple_parse)
@@ -409,7 +409,7 @@ Test(lexer_peek, peek_after_parse)
     size_t act_2 = 5;
     size_t exp_2 = lexer->pos;
 
-    size_t act_type_2 = TOKEN_IF ;
+    size_t act_type_2 = TOKEN_IF;
     size_t exp_type_2 = token2.type;
     cr_expect_eq(act, exp, "Expected at 1st parse pos %zu. Got %zu.\n", act,
                  exp);
@@ -482,7 +482,6 @@ Test(lexer_peek, peek_multiple_times)
                  exp_type_4);
     lexer_free(lexer);
 }
-
 
 Test(lexer_pop, first_pop)
 {
@@ -598,7 +597,6 @@ Test(lexer_pop, multiple_pop)
     lexer_free(lexer);
 }
 
-
 Test(parse_input, parse_pipe)
 {
     char *text = "|command2";
@@ -643,7 +641,8 @@ Test(parse_input, parse_while)
     size_t act_type = TOKEN_WHILE;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_until)
@@ -657,7 +656,8 @@ Test(parse_input, parse_until)
     size_t act_type = TOKEN_UNTIL;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_do)
@@ -671,7 +671,8 @@ Test(parse_input, parse_do)
     size_t act_type = TOKEN_DO;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_done)
@@ -685,7 +686,8 @@ Test(parse_input, parse_done)
     size_t act_type = TOKEN_DONE;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_and)
@@ -699,7 +701,8 @@ Test(parse_input, parse_and)
     size_t act_type = TOKEN_OP;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 
@@ -714,7 +717,8 @@ Test(parse_input, parse_or)
     size_t act_type = TOKEN_OP;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_double_quote)
@@ -728,7 +732,8 @@ Test(parse_input, parse_double_quote)
     size_t act_type = TOKEN_ERROR;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_escape)
@@ -742,7 +747,8 @@ Test(parse_input, parse_escape)
     size_t act_type = TOKEN_ERROR;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_variable)
@@ -756,7 +762,8 @@ Test(parse_input, parse_variable)
     size_t act_type = TOKEN_WORDS;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }
 Test(parse_input, parse_for)
@@ -770,6 +777,7 @@ Test(parse_input, parse_for)
     size_t act_type = TOKEN_FOR;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
-    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n", act_type, exp_type);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
     lexer_free(lexer);
 }

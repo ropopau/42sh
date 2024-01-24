@@ -10,11 +10,11 @@ int execute_and_or(struct and_or *list)
     while (temp != NULL)
     {
         if (temp->op == 1)
-        {    
+        {
             if (ret == 0)
                 ret = execute_pipe(temp->item->cat.u_list);
         }
-        else    
+        else
         {
             if (ret == 1)
                 ret = execute_pipe(temp->item->cat.u_list);

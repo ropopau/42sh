@@ -20,9 +20,9 @@ int launch(int argc, char *argv[], FILE *ok)
         return 2;
 
     struct lexer *lexer = lexer_new(f);
-    if(lexer == NULL)
+    if (lexer == NULL)
     {
-      return 0;
+        return 0;
     }
     struct ast *ast = NULL;
     enum parser_status status = parse(&ast, lexer);

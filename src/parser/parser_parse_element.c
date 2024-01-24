@@ -22,12 +22,11 @@ enum parser_status parse_element(struct ast **res, struct lexer *lexer)
         append_simple_command((*res)->cat.u_simple_command, lexer);
         return PARSER_OK;
     }
-    struct ast * temp = NULL;
-    if (parse_redirection(&temp,lexer) == PARSER_OK)
+    struct ast *temp = NULL;
+    if (parse_redirection(&temp, lexer) == PARSER_OK)
     {
-      append_list((*res)->cat.u_simple_command->redir_list,temp);
-      return PARSER_OK;
-  
+        append_list((*res)->cat.u_simple_command->redir_list, temp);
+        return PARSER_OK;
     }
     return PARSER_UNEXPECTED_TOKEN;
 }

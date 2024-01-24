@@ -2,6 +2,7 @@
 #define LEXER_H
 
 #include <stdio.h>
+
 #include "token.h"
 /**
  * \page Lexer
@@ -18,7 +19,8 @@
  *   - TOKEN_NUMBER { .value = 3 }
  */
 
-struct free_list{
+struct free_list
+{
     struct token actu;
     struct free_list *next;
 };
