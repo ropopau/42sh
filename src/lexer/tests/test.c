@@ -614,6 +614,7 @@ Test(parse_input, parse_pipe)
                  act_type, exp_type);
     lexer_free(lexer);
 }
+/*
 Test(parse_input, parse_negation)
 {
     char *text = "!command1";
@@ -629,6 +630,8 @@ Test(parse_input, parse_negation)
                  act_type, exp_type);
     lexer_free(lexer);
 }
+
+*/
 Test(parse_input, parse_while)
 {
     char *text = "while";

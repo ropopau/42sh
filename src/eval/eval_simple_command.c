@@ -97,13 +97,57 @@ int execute_redir(struct simple_command *com) {
 }
 
 int execute_simple_command(struct simple_command *com) {
-  if (com->args[0] != NULL) {
+    if (com->args[0] != NULL) {
+        int i = 0;
+        while (com->args[i] != NULL){
+            char *toadd = calloc(128, 1);
+            char *new = toadd;
 
+            char *old = com->args[i];
+
+            while (*old != '\0'){
+                // si on lit un simple quote
+                if (*old == '\''){
+                    old++;
+                    while (1){
+                        if (*old == '\''){
+                            old++;
+                            break;
+                        }
+                        *new = *old;
+                        old++;
+                        new++;
+                    }
+                }
+                // Si on lit un double quote
+                else if (*old == '\"'){
+                    old++;
+                    while (1){
+                        if (*old == '\"'){
+                            old++;
+                            break;
+                        }
+                        *new = *old;
+                        old++;
+                        new++;
+                    }
+                }
+                else{
+                    *new = *old;
+                    old++;
+                    new++;
+                }
+            }
+            // On swap
+            free(com->args[i]);
+            com->args[i] = toadd;
+            i++;
+        }
     if (com->redir_list->head != NULL) 
     {
-      return execute_redir(com);
+        return execute_redir(com);
     }
-  return execute_command(com);
-}
-  return 2;
+    return execute_command(com);
+    }
+    return 2;
 }

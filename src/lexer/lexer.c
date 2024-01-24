@@ -90,10 +90,8 @@ static struct token new_tok(enum token_type type, char *value){
 
 // Verifie si la concatenation du mot actuel et le nouveau caractere forme aussi un operateur/redirection
 static int verif_opredr(struct lexer *lexer, enum token_type tok, char actu){
-    char temp[16];
-    for (int i = 0; i < 16; i++){
-        temp[i] = '\0';
-    }
+    char *cpy = calloc(128, sizeof(char));
+    char *temp = cpy;
     strcpy(temp, lexer->current_tok.value);
     int taille = strlen(lexer->current_tok.value);
     temp[taille] = actu;
@@ -103,12 +101,31 @@ static int verif_opredr(struct lexer *lexer, enum token_type tok, char actu){
                 strcmp(temp, "|") == 0 ||
                 strcmp(temp, "!") == 0 ||
                 strcmp(temp, "&") == 0){
+            free(cpy);
             lexer->current_tok.value[taille] = actu;
             lexer->pos++;
             return 1;
         }
     }
     if (tok == TOKEN_REDIR){
+        while (*temp >= '0' && *temp <= '9'){
+            temp++;
+        }
+
+        if (lexer->input[lexer->pos] == '\0' || isblank(*temp)){
+            free(cpy);
+            //lexer->current_tok.value[taille] = actu;
+            lexer->current_tok.type = TOKEN_WORDS;
+            lexer->pos++;
+            return 0;
+        }
+
+        if (*temp == '\0'){
+            free(cpy);
+            lexer->current_tok.value[taille] = actu;
+            lexer->pos++;
+            return 2;
+        }
         if (strcmp(temp, ">") == 0 ||
                 strcmp(temp, "<") == 0 ||
                 strcmp(temp, ">>") == 0 ||
@@ -116,11 +133,13 @@ static int verif_opredr(struct lexer *lexer, enum token_type tok, char actu){
                 strcmp(temp, "<&") == 0 ||
                 strcmp(temp, "<>") == 0 ||
                 strcmp(temp, ">&") == 0 ){
+            free(cpy);
             lexer->current_tok.value[taille] = actu;
             lexer->pos++;
             return 2;
         }
     }
+    free(cpy);
     if (strcmp(lexer->current_tok.value, "|") == 0 ||
             strcmp(lexer->current_tok.value, "!") == 0){
         lexer->current_tok.type = (lexer->current_tok.value[0] == '!') ? TOKEN_NEGA : TOKEN_PIPE;
@@ -194,7 +213,7 @@ static int is_first_opredir(struct lexer *lexer, char actu){
     int ret = 0;
     if (actu == '|' || actu == '&' || actu == '!')
         ret = 1;
-    if (actu == '>' || actu == '<')
+    if (actu == '>' || actu == '<' || (actu >= '0' && actu <= '9'))
         ret = 2;
     if (ret != 0){ 
         int typez = (ret == 1) ? TOKEN_OP : TOKEN_REDIR;
@@ -227,6 +246,10 @@ static void skip_comment(struct lexer *lexer){
 
 static int if_temp_empty(struct lexer *lexer){
     if (lexer->temp_tok.type == TOKEN_OP || lexer->temp_tok.type == TOKEN_REDIR){
+
+        if (strcmp(lexer->temp_tok.value, "!") == 0)
+            lexer->temp_tok.type = TOKEN_NEGA;
+
         lexer->current_tok = lexer->temp_tok;
         lexer->temp_tok = new_tok(TOKEN_EMPTY, NULL);
         return 1; 
@@ -276,107 +299,6 @@ static void quoting_stats(struct lexer *lexer, int is_quoted){
     }
 }
 
-static int part1(struct lexer *lexer){
-    // Surement ok
-    char actu = lexer->input[lexer->pos];
-    if (actu == '\\' || actu == '\'' || actu == '\"'){
-        quoting_stats(lexer, 1);
-        return -1;
-    }
-    
-    // Surement ok
-    if (lexer->current_tok.type == TOKEN_WORDS){
-        lexer->current_tok.value[strlen(lexer->current_tok.value)] = actu;
-        lexer->pos++;
-        return -1;
-    }
-    if (actu == '#'){
-        skip_comment(lexer);
-        if (lexer->current_tok.type == TOKEN_EMPTY)
-            return -1;
-        is_spe(lexer);
-        return 2;
-    }
-    return -2;
-}
-
-
-static int is_quoted(struct lexer *lexer){
-    char actu = lexer->input[lexer->pos];
-    if (actu == '\n' || actu == ';'){ 
-        enum token_type types = (actu == '\n') ? TOKEN_BN : TOKEN_PV;
-        struct token bs = new_tok(types, NULL);
-        lexer->temp_tok = bs;
-        if (lexer->current_tok.type == TOKEN_EMPTY)
-            return -1;
-        is_spe(lexer);
-        return 2;
-    }
-    if (lexer->current_tok.type == TOKEN_OP || lexer->current_tok.type == TOKEN_REDIR){
-        int v1 = verif_opredr(lexer, lexer->current_tok.type, actu);
-        if (v1 == 0){
-            return 2;
-        }
-        return -1;
-    }
-    if (actu == '\\' || actu == '\'' || actu == '\"'){
-        quoting_stats(lexer, 0);
-        return -1;
-    }
-    if (actu == '$'){
-        if (endofexp(lexer))
-            return -1;
-        else
-            return 1;
-    }
-    int v2 = is_first_opredir(lexer, actu);
-    if (v2 > 0){
-        if (lexer->current_tok.type == TOKEN_EMPTY)
-            return -1;
-        is_spe(lexer);
-        return 2;
-    }
-    if (isblank(actu)){
-        skip_blank(lexer);
-        if (lexer->current_tok.type == TOKEN_EMPTY)
-            return -1;
-        is_spe(lexer);
-        return 2;
-    }
-    return -2;
-}
-
-
-static int start_part(struct lexer *lexer, int *new_word){
-    char actu = lexer->input[lexer->pos];
-    if (*new_word == 1){
-        lexer->current_tok = new_tok(TOKEN_EMPTY, NULL);
-        *new_word = 0;
-    }
-    if (lexer->temp_tok.type != TOKEN_EMPTY){
-        if (!if_temp_empty(lexer))
-            return 2;
-    }      
-    if (actu == '\0'){
-        if (lexer->is_backslashed || lexer->is_quoted_simple || lexer->is_quoted_double)
-            return 1;
-        if (lexer->current_tok.type == TOKEN_EMPTY){
-            return 0;
-        }
-        is_spe(lexer);
-        return 2;
-    }
-    return -2;
-}
-
-static void endpart(struct lexer *lexer){
-    char *val = calloc(10001, 1);
-    val[0] = lexer->input[lexer->pos];
-    struct token new2 = new_tok(TOKEN_WORDS, val);
-    addfront_free(lexer, new2);
-    lexer->current_tok = new2;
-    lexer->pos++;
-}
 // ========= FIN FONCTION ANNEXES =========
 
 // Lis le prochain token et deplace le curseur apres
@@ -390,43 +312,97 @@ struct token parse_input_for_tok(struct lexer *lexer)
     int new_word = 1;    
     while (1){
         
-        int ressp = start_part(lexer, &new_word);
-        switch (ressp){
-            case 2:
+        char actu = lexer->input[lexer->pos];
+        if (new_word == 1){
+            lexer->current_tok = new_tok(TOKEN_EMPTY, NULL);
+            new_word = 0;
+        }
+        if (lexer->temp_tok.type != TOKEN_EMPTY){
+            if (!if_temp_empty(lexer))
                 return lexer->current_tok;
-            case 1:
+        }      
+        if (actu == '\0'){
+            if (lexer->is_backslashed || lexer->is_quoted_simple || lexer->is_quoted_double)
                 return tokerr;
-            case 0:
+            if (lexer->current_tok.type == TOKEN_EMPTY){
                 lexer->current_tok = end;
                 return end;
-            default:
-                break;
+            }
+            is_spe(lexer);
+            return lexer->current_tok;
         }
+
+
         if (!lexer->is_backslashed && !lexer->is_quoted_simple && !lexer->is_quoted_double)
         {
-            int resq = is_quoted(lexer);
-            switch (resq){
-                case 2:
-                    return lexer->current_tok;
-                case 1:
-                    return tokerr;
-                case -1:
+            if (actu == '\n' || actu == ';'){ 
+                enum token_type types = (actu == '\n') ? TOKEN_BN : TOKEN_PV;
+                struct token bs = new_tok(types, NULL);
+                lexer->temp_tok = bs;
+                if (lexer->current_tok.type == TOKEN_EMPTY)
                     continue;
-                default:
-                    break;
+                is_spe(lexer);
+                return lexer->current_tok;
+            }
+            if (lexer->current_tok.type == TOKEN_OP || lexer->current_tok.type == TOKEN_REDIR){
+                // Verifie si le token actuelle est tjrs probablement un redir/operateur
+                // Sinon, on renvoie le token
+                int v1 = verif_opredr(lexer, lexer->current_tok.type, actu);
+                if (v1 == 0){
+                    return lexer->current_tok;
+                }
+                continue;
+            }
+            if (actu == '\\' || actu == '\'' || actu == '\"'){
+                quoting_stats(lexer, 0);
+                continue;
+            }
+            if (actu == '$'){
+                if (endofexp(lexer))
+                    continue;
+                else
+                    return tokerr;
+            }
+            int v2 = is_first_opredir(lexer, actu);
+            if (v2 > 0){
+                if (lexer->current_tok.type == TOKEN_EMPTY)
+                    continue;
+                is_spe(lexer);
+                return lexer->current_tok;
+            }
+            if (isblank(actu)){
+                skip_blank(lexer);
+                if (lexer->current_tok.type == TOKEN_EMPTY)
+                    continue;
+                is_spe(lexer);
+                return lexer->current_tok;
             }
         }
         
-        int res1 = part1(lexer);
-        switch (res1){
-            case 2:
-                return lexer->current_tok;
-            case -1:
-                continue;
-            default:
-                break;
+        if (actu == '\\' || actu == '\'' || actu == '\"'){
+            quoting_stats(lexer, 1);
+            continue;
         }
-        endpart(lexer); 
+        
+        if (lexer->current_tok.type == TOKEN_WORDS){
+            lexer->current_tok.value[strlen(lexer->current_tok.value)] = actu;
+            lexer->pos++;
+            continue;
+        }
+
+        if (actu == '#'){
+            skip_comment(lexer);
+            if (lexer->current_tok.type == TOKEN_EMPTY)
+                continue;
+            is_spe(lexer);
+            return lexer->current_tok;
+        }
+        char *val = calloc(10001, 1);
+        val[0] = lexer->input[lexer->pos];
+        struct token new2 = new_tok(TOKEN_WORDS, val);
+        addfront_free(lexer, new2);
+        lexer->current_tok = new2;
+        lexer->pos++;
     }
 }
 
