@@ -23,7 +23,11 @@ void print_error(struct token token)
   }
   else if(token.type == TOKEN_IF)
   {
-    fprintf(stderr,"42sh: Unexpected IF \n");
+    fprintf(stderr,"42sh: Unexpected 'IF' \n");
+  }
+  else if(token.type == TOKEN_THEN)
+  {
+    fprintf(stderr,"42sh: Unexpected 'THEN' \n");
   }
   else if(token.type == TOKEN_EOF)
   {
@@ -31,11 +35,35 @@ void print_error(struct token token)
   }
   else if(token.type == TOKEN_FI)
   {
-    fprintf(stderr,"42sh: Unexpected FI \n");
+    fprintf(stderr,"42sh: Unexpected 'FI' \n");
   }
   else if(token.type == TOKEN_NEGA)
   {
-    fprintf(stderr,"42sh: Unexpected ! \n");
+    fprintf(stderr,"42sh: Unexpected '!' \n");
+  }
+  else if(token.type == TOKEN_OP)
+  {
+    fprintf(stderr,"42sh: Unexpected '&&' or '||' \n");
+  }
+  else if(token.type == TOKEN_PIPE)
+  {
+    fprintf(stderr,"42sh: Unexpected '|' \n");
+  }
+  else if(token.type == TOKEN_WHILE)
+  {
+    fprintf(stderr,"42sh: Unexpected 'WHILE' \n");
+  }
+  else if(token.type == TOKEN_UNTIL)
+  {
+    fprintf(stderr,"42sh: Unexpected 'UNTIL' \n");
+  }
+  else if(token.type == TOKEN_DONE)
+  {
+    fprintf(stderr,"42sh: Unexpected 'DONE' \n");
+  }
+  else if(token.type == TOKEN_DO)
+  {
+    fprintf(stderr,"42sh: Unexpected 'DO' \n");
   }
 }
 enum parser_status parse(struct ast **res, struct lexer *lexer)

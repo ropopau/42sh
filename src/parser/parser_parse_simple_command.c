@@ -22,7 +22,7 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
     {
       lexer_pop(lexer);
     }
-    if (token.type == TOKEN_WORDS)
+    if (token.type == TOKEN_WORDS || token.type == TOKEN_NEGA)
     {
         token = lexer_pop(lexer);
         struct ast *temp = ast_new(u_simple_command);

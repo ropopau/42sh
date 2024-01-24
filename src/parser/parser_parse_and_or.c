@@ -45,7 +45,11 @@ enum parser_status parse_and_or(struct ast **res, struct lexer *lexer)
                 token = lexer_peek(lexer);
             }
             else
+            {
+                free_and_or(new);
+                free(*res);
                 return PARSER_UNEXPECTED_TOKEN;
+            }
         }
         return PARSER_OK;
     }

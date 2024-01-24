@@ -397,3 +397,316 @@ if [ "$res" = "$expected" ]; then
 else
     echo "$ROUGE Test 37: Non Valide $NEUTRE"
 fi
+
+
+
+#TEST 38
+echo "$BLEU TEST38 $NEUTRE // and 1"
+res=$( $SRCBIN -c "echo toto && echo tata")
+expected=$(echo toto && echo tata)
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 38: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 38: Non Valide $NEUTRE"
+fi
+
+
+#TEST 39
+echo "$BLEU TEST39 $NEUTRE // and 2"
+res=$( $SRCBIN -c "false && echo tata")
+expected=$(false && echo tata)
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 39: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 39: Non Valide $NEUTRE"
+fi
+
+
+#TEST 40
+echo "$BLEU TEST40 $NEUTRE // and 3"
+res=$( $SRCBIN -c "echa && echo tata")
+expected=$(echa && echo tata)
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 40: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 40: Non Valide $NEUTRE"
+fi
+
+
+
+#TEST 41
+echo "$BLEU TEST41 $NEUTRE // or 1"
+res=$( $SRCBIN -c "echo toto || echo tata")
+expected=$(echo toto || echo tata)
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 41: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 41: Non Valide $NEUTRE"
+fi
+
+
+#TEST 42
+echo "$BLEU TEST42 $NEUTRE // or 2"
+res=$( $SRCBIN -c "false || echo tata")
+expected=$(false || echo tata)
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 42: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 42: Non Valide $NEUTRE"
+fi
+
+
+#TEST 43
+echo "$BLEU TEST43 $NEUTRE // or 3"
+res=$( $SRCBIN -c "echa || echo tata")
+expected=$(echa || echo tata)
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 43: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 43: Non Valide $NEUTRE"
+fi
+
+
+#TEST 44
+echo "$BLEU TEST44 $NEUTRE // bad and and"
+res=$( $SRCBIN -c "echo toto && && echo tata ")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 44: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 44: Non Valide $NEUTRE"
+fi
+
+
+#TEST 45
+echo "$BLEU TEST45 $NEUTRE // bad begin and"
+res=$( $SRCBIN -c " && echo tata ")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 45: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 45: Non Valide $NEUTRE"
+fi
+
+
+#TEST 46
+echo "$BLEU TEST46 $NEUTRE // bad end and"
+res=$( $SRCBIN -c " echo toto &&  ")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 46: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 46: Non Valide $NEUTRE"
+fi
+
+
+
+#TEST 47
+echo "$BLEU TEST47 $NEUTRE // bad or or"
+res=$( $SRCBIN -c "echo toto || || echo tata ")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 47: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 47: Non Valide $NEUTRE"
+fi
+
+
+#TEST 48
+echo "$BLEU TEST48 $NEUTRE // bad begin or"
+res=$( $SRCBIN -c " || echo tata ")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 48: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 48: Non Valide $NEUTRE"
+fi
+
+
+#TEST 49
+echo "$BLEU TEST49 $NEUTRE // bad end or"
+res=$( $SRCBIN -c " echo toto ||  ")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 49: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 49: Non Valide $NEUTRE"
+fi
+
+
+#TEST 50
+echo "$BLEU TEST50 $NEUTRE // bad or pipe"
+res=$( $SRCBIN -c " echo toto ||  | echo tata")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 50: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 50: Non Valide $NEUTRE"
+fi
+
+#TEST 51
+echo "$BLEU TEST51 $NEUTRE // bad or semi colomn"
+res=$( $SRCBIN -c " echo toto || ; echo tata")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 51: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 51: Non Valide $NEUTRE"
+fi
+
+
+#test 52
+echo "$bleu test52 $neutre // bad begin pipe"
+res=$( $SRCBIN -c " | cat")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$vert test 52: valide $neutre"
+else
+    echo "$rouge test 52: non valide $neutre"
+fi
+
+#TEST 53
+echo "$BLEU TEST53 $NEUTRE // bad end pipe"
+res=$( $SRCBIN -c " echo toto |")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 53: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 53: Non Valide $NEUTRE"
+fi
+
+#TEST 54
+echo "$BLEU TEST54 $NEUTRE // bad triple pipe"
+res=$( $SRCBIN -c " echo toto | | | cat")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 54: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 54: Non Valide $NEUTRE"
+fi
+
+
+#TEST 55
+echo "$BLEU TEST55 $NEUTRE // bad_until_no_body"
+res=$( $SRCBIN -c " until true ; do ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 55: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 55: Non Valide $NEUTRE"
+fi
+
+#TEST 56
+echo "$BLEU TEST56 $NEUTRE // bad_until_no_condition"
+res=$( $SRCBIN -c " until ; do echo yes ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 56: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 56: Non Valide $NEUTRE"
+fi
+
+
+#TEST 57
+echo "$BLEU TEST57 $NEUTRE // bad_until_no_do"
+res=$( $SRCBIN -c " until ;  echo yes ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 57: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 57: Non Valide $NEUTRE"
+fi
+
+#TEST 58
+echo "$BLEU TEST58 $NEUTRE // bad_until_no_done"
+res=$( $SRCBIN -c " until ; do echo yes ;")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 58: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 58: Non Valide $NEUTRE"
+fi
+
+#TEST 59
+echo "$BLEU TEST59 $NEUTRE // bad_until_no_second_separator"
+res=$( $SRCBIN -c " until ; do echo yes  done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 59: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 59: Non Valide $NEUTRE"
+fi
+
+
+#TEST 60
+echo "$BLEU TEST60 $NEUTRE // bad_until_no_separator"
+res=$( $SRCBIN -c " until do echo yes ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 60: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 60: Non Valide $NEUTRE"
+fi
+
+#TEST 61
+echo "$BLEU TEST61 $NEUTRE // bad_while_no_body"
+res=$( $SRCBIN -c " while true ; do ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 61: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 61: Non Valide $NEUTRE"
+fi
+
+#TEST 62
+echo "$BLEU TEST62 $NEUTRE // bad_while_no_condition"
+res=$( $SRCBIN -c " while ; do echo yes ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 62: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 62: Non Valide $NEUTRE"
+fi
+
+
+#TEST 63
+echo "$BLEU TEST63 $NEUTRE // bad_while_no_do"
+res=$( $SRCBIN -c " while ;  echo yes ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 63: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 63: Non Valide $NEUTRE"
+fi
+
+#TEST 64
+echo "$BLEU TEST64 $NEUTRE // bad_while_no_done"
+res=$( $SRCBIN -c " while ; do echo yes ;")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 64: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 64: Non Valide $NEUTRE"
+fi
+
+#TEST 65
+echo "$BLEU TEST65 $NEUTRE // bad_while_no_second_separator"
+res=$( $SRCBIN -c " while ; do echo yes  done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 65: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 65: Non Valide $NEUTRE"
+fi
+
+
+#TEST 66
+echo "$BLEU TEST66 $NEUTRE // bad_while_no_separator"
+res=$( $SRCBIN -c " while do echo yes ; done")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 66: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 66: Non Valide $NEUTRE"
+fi
+
