@@ -710,3 +710,23 @@ else
     echo "$ROUGE Test 66: Non Valide $NEUTRE"
 fi
 
+#TEST 67
+echo "$BLEU TEST67 $NEUTRE // quoted"
+res=$( $SRCBIN -c " echo 'yes'")
+expected="yes"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 67: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 67: Non Valide $NEUTRE"
+fi
+
+
+#TEST 68
+echo "$BLEU TEST68 $NEUTRE // quoted_2"
+res=$( $SRCBIN -c " 'echo' 'yes'")
+expected="yes"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 68: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 68: Non Valide $NEUTRE"
+fi
