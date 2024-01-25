@@ -116,7 +116,6 @@ Test(parse_input, pv_just_after_a_word)
                  exp_type_2);
     lexer_free(lexer);
 }
-
 Test(parse_input, parse_if)
 {
     char *text = "if";
@@ -612,7 +611,6 @@ Test(parse_input, parse_pipe)
                  act_type, exp_type);
     lexer_free(lexer);
 }
-/*
 Test(parse_input, parse_negation)
 {
     char *text = "!command1";
@@ -629,7 +627,6 @@ Test(parse_input, parse_negation)
     lexer_free(lexer);
 }
 
-*/
 Test(parse_input, parse_while)
 {
     char *text = "while";
@@ -766,6 +763,7 @@ Test(parse_input, parse_variable)
                  act_type, exp_type);
     lexer_free(lexer);
 }
+
 Test(parse_input, parse_for)
 {
     char *text = "for";
@@ -781,3 +779,171 @@ Test(parse_input, parse_for)
                  act_type, exp_type);
     lexer_free(lexer);
 }
+
+Test(parse_input, parse_redir1)
+{
+    char *text = "echo 1234>file.txt";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+    
+
+    size_t act = 10;
+    size_t exp = lexer->pos;
+    size_t act_type = TOKEN_REDIR;
+    size_t exp_type = token2.type;
+
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
+    lexer_free(lexer);
+}
+
+Test(parse_input, parse_redir2)
+{
+    char *text = "echo 1234 >file.txt";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+
+    size_t act2 = 10;
+    size_t exp2 = lexer->pos;
+    size_t act_type2 = TOKEN_WORDS;
+    size_t exp_type2 = token2.type;
+
+    struct token token3 = parse_input_for_tok(lexer);
+
+    size_t act3 = 11;
+    size_t exp3 = lexer->pos;
+    size_t act_type3 = TOKEN_REDIR;
+    size_t exp_type3 = token3.type;
+
+    cr_expect_eq(act2, exp2, "Expected pos %zu. Got %zu.\n", act2, exp2);
+    cr_expect_eq(act_type2, exp_type2, "Expected type %zu. Got type %zu.\n",
+                 act_type2, exp_type2);
+    cr_expect_eq(act3, exp3, "Expected pos %zu. Got %zu.\n", act3, exp3);
+    cr_expect_eq(act_type3, exp_type3, "Expected type %zu. Got type %zu.\n",
+                 act_type3, exp_type3);
+    lexer_free(lexer);
+}
+
+Test(parse_input, parse_redir3)
+{
+    char *text = "echo 1234>";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+    size_t act = 10;
+    size_t exp = lexer->pos;
+    size_t act_type = TOKEN_REDIR;
+    size_t exp_type = token2.type;
+
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
+    lexer_free(lexer);
+}
+
+
+Test(parse_input, parse_simple_nb)
+{
+    char *text = "echo 1234";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+    size_t act = 9;
+    size_t exp = lexer->pos;
+    size_t act_type = TOKEN_WORDS;
+    size_t exp_type = token2.type;
+
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
+    lexer_free(lexer);
+}
+
+Test(parse_input, parse_char_and_nb_after)
+{
+    char *text = "echo 1234qwer";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+    size_t act = 13;
+    size_t exp = lexer->pos;
+    size_t act_type = TOKEN_WORDS;
+    size_t exp_type = token2.type;
+
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
+    lexer_free(lexer);
+}
+
+Test(parse_input, parse_char_and_nb_before)
+{
+    char *text = "echo qwer1234";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+    size_t act = 13;
+    size_t exp = lexer->pos;
+    size_t act_type = TOKEN_WORDS;
+    size_t exp_type = token2.type;
+
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
+    lexer_free(lexer);
+}
+
+Test(parse_input, parse_char_and_nb_mid)
+{
+    char *text = "echo qw1234er";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+    size_t act = 13;
+    size_t exp = lexer->pos;
+    size_t act_type = TOKEN_WORDS;
+    size_t exp_type = token2.type;
+
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
+    lexer_free(lexer);
+}
+
+Test(parse_input, parse_redir5)
+{
+    char *text = "echo >1234";
+    FILE *file = fmemopen(text, strlen(text) + 1, "r");
+    struct lexer *lexer = lexer_new(file);
+    struct token token = parse_input_for_tok(lexer);
+    struct token token2 = parse_input_for_tok(lexer);
+    size_t act = 6;
+    size_t exp = lexer->pos;
+    size_t act_type = TOKEN_REDIR;
+    size_t exp_type = token2.type;
+
+    struct token token3 = parse_input_for_tok(lexer);
+    size_t act3 = 10;
+    size_t exp3 = lexer->pos;
+    size_t act_type3 = TOKEN_WORDS;
+    size_t exp_type3 = token3.type;
+    
+    cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
+    cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
+                 act_type, exp_type);
+    cr_expect_eq(act3, exp3, "Expected pos %zu. Got %zu.\n", act3, exp3);
+    cr_expect_eq(act_type3, exp_type3, "Expected type %zu. Got type %zu.\n",
+                 act_type3, exp_type3);
+    lexer_free(lexer);
+}
+
