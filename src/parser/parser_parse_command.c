@@ -9,7 +9,7 @@
 /*
 
     command -> simple_command
-             | shell command ;
+             | shell command { redirection } ;
 
 */
 

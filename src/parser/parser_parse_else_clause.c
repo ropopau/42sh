@@ -5,6 +5,23 @@
 #include "ast.h"
 #include "parser.h"
 
+
+
+/*
+
+    else_clause = 'else' compound_list
+                | 'elif' compound_list 'then' compound_list [else_clause]
+
+*/
+
+
+
+
+
+
+
+
+
 enum parser_status parse_else_clause(struct ast **res, struct lexer *lexer)
 {
     struct token token = lexer_peek(lexer);

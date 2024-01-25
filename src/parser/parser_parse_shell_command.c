@@ -5,6 +5,19 @@
 #include "ast.h"
 #include "parser.h"
 
+
+
+/*
+
+
+        shell_command = rule_if
+                      | rule_while
+                      | rule_until
+                      ;
+
+
+*/
+
 enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer)
 {
     if (parse_rule_if(res, lexer) == PARSER_OK)

@@ -6,6 +6,8 @@
 
 #include "ast.h"
 
+void print_error(struct token token);
+
 /*
     input   -> list '\n'
             |  list EOF
@@ -15,6 +17,32 @@
 */
 
 
+
+enum parser_status parse(struct ast **res, struct lexer *lexer)
+{
+    struct token token = lexer_peek(lexer);
+    if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
+    {
+        lexer_pop(lexer);
+        return PARSER_OK;
+    }
+    if (parse_list(res, lexer) == PARSER_OK)
+    {
+        token = lexer_peek(lexer);
+        if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
+        {
+            lexer_pop(lexer);
+            return PARSER_OK;
+        }
+    }
+    if (token.type == TOKEN_ERROR)
+    {
+        fprintf(stderr, "%s", token.value);
+    }
+    token = lexer_peek(lexer);
+    print_error(token);
+    return PARSER_UNEXPECTED_TOKEN;
+}
 void print_error(struct token token)
 {
   if(token.type == TOKEN_PV)
@@ -28,6 +56,14 @@ void print_error(struct token token)
   else if(token.type == TOKEN_THEN)
   {
     fprintf(stderr,"42sh: Unexpected 'THEN' \n");
+  }
+  else if(token.type == TOKEN_ELSE)
+  {
+    fprintf(stderr,"42sh: Unexpected 'ELSE' \n");
+  }
+  else if(token.type == TOKEN_ELIF)
+  {
+    fprintf(stderr,"42sh: Unexpected 'ELIF' \n");
   }
   else if(token.type == TOKEN_EOF)
   {
@@ -66,28 +102,4 @@ void print_error(struct token token)
     fprintf(stderr,"42sh: Unexpected 'DO' \n");
   }
 }
-enum parser_status parse(struct ast **res, struct lexer *lexer)
-{
-    struct token token = lexer_peek(lexer);
-    if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
-    {
-        lexer_pop(lexer);
-        return PARSER_OK;
-    }
-    if (parse_list(res, lexer) == PARSER_OK)
-    {
-        token = lexer_peek(lexer);
-        if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
-        {
-            lexer_pop(lexer);
-            return PARSER_OK;
-        }
-    }
-    if (token.type == TOKEN_ERROR)
-    {
-        fprintf(stderr, "%s", token.value);
-    }
-    token = lexer_peek(lexer);
-    print_error(token);   
-    return PARSER_UNEXPECTED_TOKEN;
 }

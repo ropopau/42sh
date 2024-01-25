@@ -7,7 +7,8 @@
 
 /*
 
-    simple_command  -> WORD { element } ;
+    simple_command  = prefix { prefix }
+                    | { prefix }WORD { element } ;
 
 */
 

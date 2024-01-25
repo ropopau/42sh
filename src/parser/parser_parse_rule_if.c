@@ -5,6 +5,19 @@
 #include "ast.h"
 #include "parser.h"
 
+
+
+/*
+
+
+    rule_if = 'if' compound_list 'then' compound_list [else_clause] 'fi' ;
+
+
+*/
+
+
+
+
 enum parser_status parse_rule_if(struct ast **res, struct lexer *lexer)
 {
     struct ast *ltemp = NULL;

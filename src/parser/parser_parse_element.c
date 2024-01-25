@@ -7,7 +7,9 @@
 
 /*
 
-    element  -> WORD ;
+    element  = WORD
+             | redirection
+             ;
 
 */
 
@@ -16,7 +18,8 @@ enum parser_status parse_element(struct ast **res, struct lexer *lexer)
     struct token token = lexer_peek(lexer);
     if (token.type != TOKEN_OP && token.type != TOKEN_PIPE
         && token.type != TOKEN_BN && token.type != TOKEN_PV
-        && token.type != TOKEN_REDIR && token.type != TOKEN_EOF)
+        && token.type != TOKEN_REDIR && token.type != TOKEN_EOF
+        && token.type != TOKEN_ERROR)
     {
         token = lexer_pop(lexer);
         append_simple_command((*res)->cat.u_simple_command, lexer);

@@ -8,7 +8,7 @@
 
 /*
 
-    and_or -> pipeline;
+    and_or -> pipeline { ('&&' | '||' ) {'\n'} pipeline} ;
 
 */
 

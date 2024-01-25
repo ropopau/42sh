@@ -6,6 +6,13 @@
 #include "parser.h"
 
 
+/*
+
+    prefix = redirection;
+
+*/
+
+
 enum parser_status parse_prefix(struct ast **res, struct lexer *lexer)
 {
     if (parse_redirection(res,lexer) == PARSER_OK)
