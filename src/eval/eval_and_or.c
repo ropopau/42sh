@@ -7,19 +7,22 @@ int execute_and_or(struct and_or *list)
         return -1;
     struct and_or_item *temp = list->head;
     ret = execute_pipe(temp->item->cat.u_pipe);
+    temp = temp->next;
     while (temp != NULL)
     {
-        if (temp->op == 1)
-        {
+        if (temp->op == 1) // and
+        {    
             if (ret == 0)
                 ret = execute_pipe(temp->item->cat.u_list);
         }
-        else
+        else    // or
         {
-            if (ret == 1)
+            if (ret > 0)
                 ret = execute_pipe(temp->item->cat.u_list);
         }
+
         temp = temp->next;
+
     }
     return ret;
 }

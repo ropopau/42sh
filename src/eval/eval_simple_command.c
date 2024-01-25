@@ -42,16 +42,17 @@ int execute_command(struct simple_command *com)
     return 2;
 }
 
-int execute_redir(struct simple_command *com)
+
+int * create_tableau_pid(struct simple_command * com)
 {
-    int ret = -1;
     struct list *list = com->redir_list;
     int *tableau_pid = malloc(list->size * sizeof(int));
     struct list_item *temp = list->head;
     for (size_t i = 0; i < list->size; i++)
     {
         int file_fd = -1;
-        if (strcmp(temp->item->cat.u_redir->value, ">") == 0)
+        if (strcmp(temp->item->cat.u_redir->value, ">") == 0 
+                || strcmp(temp->item->cat.u_redir->value, ">|") == 0)
             file_fd = open(temp->item->cat.u_redir->file,
                            O_CREAT | O_TRUNC | O_WRONLY, 0755);
         if (strcmp(temp->item->cat.u_redir->value, ">>") == 0)
@@ -60,49 +61,89 @@ int execute_redir(struct simple_command *com)
 
         if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
         {
-            if ((file_fd = open(temp->item->cat.u_redir->file, O_RDONLY)) == -1)
+            if((file_fd = open(temp->item->cat.u_redir->file, O_RDONLY)) == -1)
             {
-                return 2;
+                fprintf(stderr,"42sh: Error %s exists\n",temp->item->cat.u_redir->file);
+                free(tableau_pid);
+                return NULL;
             }
         }
-
+        if(file_fd == -1)
+        {
+            fprintf(stderr,"42sh: Error can't open %s\n",temp->item->cat.u_redir->file);
+            free(tableau_pid);
+            return NULL;
+        }
         tableau_pid[i] = file_fd;
         temp = temp->next;
     }
-    temp = list->head;
+    return tableau_pid;
+}
+
+
+int * create_tableau_save(struct simple_command * com,int * tableau_pid)
+{
+    struct list *list = com->redir_list;
     int *tableau_save = malloc(list->size * sizeof(int));
-    int stdout_dup = dup(STDOUT_FILENO);
-    int stdin_dup = dup(STDIN_FILENO);
     for (size_t i = 0; i < list->size; i++)
     {
         int dupli = dup(tableau_pid[i]);
         tableau_save[i] = dupli;
     }
-    temp = list->head;
+
+    return tableau_save;
+}
+
+int * create_tableau_pid_ionumber(struct simple_command * com)
+{
+    struct list *list = com->redir_list;
+    int *tableau_pid_ionumber = malloc(list->size * sizeof(int));
+    struct list_item * temp = list->head;
+    for (size_t i = 0; i < list->size; i++)
+    {
+        tableau_pid_ionumber[i] = temp->item->cat.u_redir->ionumber;
+    }
+    return tableau_pid_ionumber;
+}
+
+
+int execute_redir(struct simple_command *com)
+{
+    struct list *list = com->redir_list;
+    int * tableau_pid = create_tableau_pid(com); // tableau des pids des fichiers
+    if(tableau_pid == NULL)
+    {
+        return 1;
+    }
+    int * tableau_pid_ionumber = create_tableau_pid_ionumber(com); // tableau des pids des io
+    int * tableau_save = create_tableau_save(com,tableau_pid_ionumber); // tableau pour save pid des io
+    struct list_item * temp = list->head;
     for (size_t i = 0; i < list->size; i++)
     {
         if (strcmp(temp->item->cat.u_redir->value, ">") == 0
             || strcmp(temp->item->cat.u_redir->value, ">>") == 0)
         {
-            dup2(tableau_pid[i], 1);
+            dup2(tableau_pid[i], tableau_pid_ionumber[i]);
         }
         if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
         {
-            dup2(tableau_pid[i], 0);
+            dup2(tableau_pid[i], temp->item->cat.u_redir->ionumber);
+        }
+        if (strcmp(temp->item->cat.u_redir->value, ">&") == 0)
+        {
+            dup2(atoi(temp->item->cat.u_redir->file), temp->item->cat.u_redir->ionumber);
         }
         temp = temp->next;
     }
-    ret = execute_command(com);
-    temp = list->head;
+    int ret = execute_command(com);
     for (size_t i = 0; i < list->size; i++)
     {
-        dup2(tableau_save[i], tableau_pid[i]);
+        dup2(tableau_save[i], tableau_pid_ionumber[i]);
         close(tableau_save[i]);
         close(tableau_pid[i]);
     }
-    dup2(stdout_dup, STDOUT_FILENO);
-    dup2(stdin_dup, STDIN_FILENO);
     free(tableau_save);
+    free(tableau_pid_ionumber);
     free(tableau_pid);
     return ret;
 }

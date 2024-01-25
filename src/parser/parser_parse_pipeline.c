@@ -7,7 +7,7 @@
 
 /*
 
-    pipeline -> command;
+    pipeline = [ '!' ] command { '|' {'\n'}  command } ;
 
 */
 
