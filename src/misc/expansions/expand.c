@@ -49,6 +49,7 @@ char *expand(char *oldstr, struct hash_map *vars){
                 new_a++;
                 oldstr++;
             }
+            oldstr++;
             continue;
         }
         // Sinon si double quote, on expand les variables
