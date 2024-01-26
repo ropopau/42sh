@@ -12,12 +12,11 @@
 
 */
 
-enum parser_status parse_and_or(struct ast **res, struct lexer *lexer)
-{
+enum parser_status parse_and_or(struct ast **res, struct lexer *lexer, struct hash_map *vars){
     struct ast *ltemp = NULL;
     int ope = 0;
     struct token token = lexer_peek(lexer);
-    if (parse_pipeline(&ltemp, lexer) == PARSER_OK)
+    if (parse_pipeline(&ltemp, lexer, vars) == PARSER_OK)
     {
         *res = ast_new(u_and_or);
         struct and_or *new = create_and_or();
@@ -39,7 +38,7 @@ enum parser_status parse_and_or(struct ast **res, struct lexer *lexer)
                 token = lexer_peek(lexer);
             }
             struct ast *rtemp = NULL;
-            if (parse_pipeline(&rtemp, lexer) == PARSER_OK)
+            if (parse_pipeline(&rtemp, lexer, vars) == PARSER_OK)
             {
                 append_and_or(new, rtemp, ope);
                 token = lexer_peek(lexer);

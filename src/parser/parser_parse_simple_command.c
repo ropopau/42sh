@@ -1,7 +1,8 @@
+#define _POSIX_C_SOURCE 200112L
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include <stdbool.h>
 #include "ast.h"
 #include "parser.h"
 
@@ -12,19 +13,40 @@
 
 */
 
-enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
-{
+void set_to_env(struct varlist *varlist){
+    struct varlist_item *actu = varlist->head;
+    while (actu != NULL){
+        setenv(actu->key, actu->value, 1);
+        actu = actu->next;
+    }
+}
+
+
+void set_to_hash(struct varlist *varlist, struct hash_map *vars){
+
+    struct varlist_item *actu = varlist->head;
+    while (actu != NULL){
+        bool updated;
+        hash_map_insert(vars, actu->key, actu->value, &updated);
+        actu = actu->next;
+    }
+}
+
+enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer, struct hash_map *vars){
     struct token token = lexer_peek(lexer);
-    if (parse_prefix(res, lexer) == PARSER_OK)
+    struct varlist *varlist = create_varlist();
+
+    if (parse_prefix(res, lexer, varlist) == PARSER_OK)
     {
-        lexer_pop(lexer);
     }
-    while (parse_prefix(res, lexer) == PARSER_OK)
+    while (parse_prefix(res, lexer, varlist) == PARSER_OK)
     {
-        lexer_pop(lexer);
     }
+    token = lexer_peek(lexer);
     if (token.type == TOKEN_WORDS || token.type == TOKEN_NEGA)
     {
+        set_to_env(varlist);
+        free_varlist(varlist, 0);
         token = lexer_pop(lexer);
         struct ast *temp = ast_new(u_simple_command);
         *res = temp;
@@ -35,5 +57,8 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
         {}
         return PARSER_OK;
     }
+    *res = ast_new(u_assign);
+    set_to_hash(varlist, vars);
+    free_varlist(varlist, 1);
     return PARSER_OK;
 }

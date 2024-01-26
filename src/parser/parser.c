@@ -18,7 +18,7 @@ void print_error(struct token token);
 
 
 
-enum parser_status parse(struct ast **res, struct lexer *lexer)
+enum parser_status parse(struct ast **res, struct lexer *lexer, struct hash_map *vars)
 {
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
@@ -26,7 +26,7 @@ enum parser_status parse(struct ast **res, struct lexer *lexer)
         lexer_pop(lexer);
         return PARSER_OK;
     }
-    if (parse_list(res, lexer) == PARSER_OK)
+    if (parse_list(res, lexer, vars) == PARSER_OK)
     {
         token = lexer_peek(lexer);
         if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
@@ -37,7 +37,7 @@ enum parser_status parse(struct ast **res, struct lexer *lexer)
     }
     if (token.type == TOKEN_ERROR)
     {
-        fprintf(stderr, "%s", token.value);
+        fprintf(stderr, "42sh: error while parsing\n");
     }
     token = lexer_peek(lexer);
     print_error(token);

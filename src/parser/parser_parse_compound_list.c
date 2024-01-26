@@ -15,8 +15,7 @@
 
 
 
-enum parser_status parse_compound_list(struct ast **res, struct lexer *lexer)
-{
+enum parser_status parse_compound_list(struct ast **res, struct lexer *lexer, struct hash_map *vars){
     struct token token = lexer_peek(lexer);
     while (token.type == TOKEN_BN)
     {
@@ -25,7 +24,7 @@ enum parser_status parse_compound_list(struct ast **res, struct lexer *lexer)
     }
 
     struct ast *ltemp = NULL;
-    if (parse_and_or(&ltemp, lexer) == PARSER_OK)
+    if (parse_and_or(&ltemp, lexer, vars) == PARSER_OK)
     {
         *res = ast_new(u_co_list);
         struct co_list *new = create_co_list();
@@ -44,7 +43,7 @@ enum parser_status parse_compound_list(struct ast **res, struct lexer *lexer)
                 token = lexer_peek(lexer);
             }
             struct ast *rtemp = NULL;
-            if (parse_and_or(&rtemp, lexer) == PARSER_OK)
+            if (parse_and_or(&rtemp, lexer, vars) == PARSER_OK)
             {
                 co_append_list(new, rtemp);
                 token = lexer_peek(lexer);

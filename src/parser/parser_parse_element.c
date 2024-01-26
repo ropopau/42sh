@@ -19,12 +19,13 @@ enum parser_status parse_element(struct ast **res, struct lexer *lexer)
     if (token.type != TOKEN_OP && token.type != TOKEN_PIPE
         && token.type != TOKEN_BN && token.type != TOKEN_PV
         && token.type != TOKEN_REDIR && token.type != TOKEN_EOF
-        && token.type != TOKEN_ERROR)
+        && token.type != TOKEN_ERROR && token.type != TOKEN_ASS_WORDS)
     {
         token = lexer_pop(lexer);
         append_simple_command((*res)->cat.u_simple_command, lexer);
         return PARSER_OK;
     }
+
     struct ast *temp = NULL;
     if (parse_redirection(&temp, lexer) == PARSER_OK)
     {

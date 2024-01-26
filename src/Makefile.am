@@ -4,7 +4,8 @@ SUBDIRS = lexer \
       parser \
 	  builtins \
 	  eval \
-	  usage
+	  usage \
+	  misc
 
 bin_PROGRAMS = 42sh
 
@@ -19,5 +20,7 @@ bin_PROGRAMS = 42sh
 	   eval/libeval.a \
        lexer/liblexer.a \
        parser/libparser.a \
+	   misc/hash_map/libhashmap.a \
+	   misc/expansions/libexpand.a \
 	   builtins/echo/libecho.a \
-	   builtins/bool/libdbool.a 
+	   builtins/bool/libdbool.a

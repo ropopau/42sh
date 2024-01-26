@@ -18,17 +18,17 @@
 
 */
 
-enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer)
+enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer, struct hash_map *vars)
 {
-    if (parse_rule_if(res, lexer) == PARSER_OK)
+    if (parse_rule_if(res, lexer, vars) == PARSER_OK)
     {
         return PARSER_OK;
     }
-    if (parse_rule_while(res, lexer) == PARSER_OK)
+    if (parse_rule_while(res, lexer, vars) == PARSER_OK)
     {
         return PARSER_OK;
     }
-    if (parse_rule_until(res, lexer) == PARSER_OK)
+    if (parse_rule_until(res, lexer, vars) == PARSER_OK)
     {
         return PARSER_OK;
     }

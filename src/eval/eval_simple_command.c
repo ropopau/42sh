@@ -7,6 +7,7 @@
 #include <unistd.h>
 
 #include "eval.h"
+#include "../misc/expansions/expand.h"
 
 int execute_command(struct simple_command *com)
 {
@@ -148,59 +149,15 @@ int execute_redir(struct simple_command *com)
     return ret;
 }
 
-int execute_simple_command(struct simple_command *com)
+
+int execute_simple_command(struct simple_command *com, struct hash_map *vars)
 {
     if (com->args[0] != NULL)
     {
         int i = 0;
         while (com->args[i] != NULL)
         {
-            char *toadd = calloc(128, 1);
-            char *new = toadd;
-
-            char *old = com->args[i];
-
-            while (*old != '\0')
-            {
-                // si on lit un simple quote
-                if (*old == '\'')
-                {
-                    old++;
-                    while (1)
-                    {
-                        if (*old == '\'')
-                        {
-                            old++;
-                            break;
-                        }
-                        *new = *old;
-                        old++;
-                        new ++;
-                    }
-                }
-                // Si on lit un double quote
-                else if (*old == '\"')
-                {
-                    old++;
-                    while (1)
-                    {
-                        if (*old == '\"')
-                        {
-                            old++;
-                            break;
-                        }
-                        *new = *old;
-                        old++;
-                        new ++;
-                    }
-                }
-                else
-                {
-                    *new = *old;
-                    old++;
-                    new ++;
-                }
-            }
+            char *toadd = expand(com->args[i], vars);
             // On swap
             free(com->args[i]);
             com->args[i] = toadd;

@@ -4,41 +4,41 @@
 
 #include "eval.h"
 
-int exec_pipe(struct list *list);
+int exec_pipe(struct list *list, struct hash_map *vars);
 
-int execute_pipe(struct list *list)
+int execute_pipe(struct list *list, struct hash_map *vars)
 {
     int ret = 0;
     if (list == NULL || list->head == NULL)
         return -1;
     struct list_item *temp = list->head;
-    if (temp->next == NULL)
+    if (temp->next == NULL && temp->item != NULL)
     {
         if (temp->item->type == u_simple_command)
         {
-            ret = execute_simple_command(temp->item->cat.u_simple_command);
+            ret = execute_simple_command(temp->item->cat.u_simple_command, vars);
         }
         if (temp->item->type == u_if)
         {
-            ret = execute_if(temp->item->cat.u_if);
+            ret = execute_if(temp->item->cat.u_if, vars);
         }
         if (temp->item->type == u_while)
         {
-            ret = execute_while(temp->item->cat.u_while);
+            ret = execute_while(temp->item->cat.u_while, vars);
         }
         if (temp->item->type == u_until)
         {
-            ret = execute_until(temp->item->cat.u_until);
+            ret = execute_until(temp->item->cat.u_until, vars);
         }
     }
     else
-        ret = exec_pipe(list);
+        ret = exec_pipe(list, vars);
     if (list->neg != NULL)
         return !ret;
     return ret;
 }
 
-int exec_pipe(struct list *list)
+int exec_pipe(struct list *list, struct hash_map *vars)
 {
     int prev_pipe[2] = { -1, -1 };
     int new_pipe[2];
@@ -73,19 +73,19 @@ int exec_pipe(struct list *list)
 
             if (temp->item->type == u_simple_command)
             {
-                ret = execute_simple_command(temp->item->cat.u_simple_command);
+                ret = execute_simple_command(temp->item->cat.u_simple_command, vars);
             }
             if (temp->item->type == u_if)
             {
-                ret = execute_if(temp->item->cat.u_if);
+                ret = execute_if(temp->item->cat.u_if, vars);
             }
             if (temp->item->type == u_while)
             {
-                ret = execute_while(temp->item->cat.u_while);
+                ret = execute_while(temp->item->cat.u_while, vars);
             }
             if (temp->item->type == u_until)
             {
-                ret = execute_until(temp->item->cat.u_until);
+                ret = execute_until(temp->item->cat.u_until, vars);
             }
 
             return ret;

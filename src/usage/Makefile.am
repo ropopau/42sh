@@ -1,4 +1,3 @@
-SUBDIRS = tests
 lib_LIBRARIES = libusage.a
 
 libusage_a_SOURCES =  \

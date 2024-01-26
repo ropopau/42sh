@@ -3,17 +3,19 @@
 
 #include <string.h>
 
+#include "misc/hash_map/hash_map.h"
 #include "builtins/bool/dbool.h"
 #include "builtins/echo/echo.h"
 #include "parser/ast.h"
-int execute_list(struct list *list);
-int execute_simple_command(struct simple_command *com);
-int execute_ast(struct ast *ast);
-int execute_if(struct pif *pif);
-int execute_while(struct pwhile *pwhile);
-int execute_until(struct puntil *puntil);
-int execute_compound_list(struct co_list *list);
-int execute_pipe(struct list *list);
-int execute_and_or(struct and_or *and_or);
+
+int execute_list(struct list *list, struct hash_map *vars);
+int execute_simple_command(struct simple_command *com, struct hash_map *vars);
+int execute_ast(struct ast *ast, struct hash_map *vars);
+int execute_if(struct pif *pif, struct hash_map *vars);
+int execute_while(struct pwhile *pwhile, struct hash_map *vars);
+int execute_until(struct puntil *puntil, struct hash_map *vars);
+int execute_compound_list(struct co_list *list, struct hash_map *vars);
+int execute_pipe(struct list *list, struct hash_map *vars);
+int execute_and_or(struct and_or *and_or, struct hash_map *vars);
 
 #endif // EVAL_H

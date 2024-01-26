@@ -3,6 +3,19 @@
 
 #include <unistd.h>
 
+struct varlist
+{
+    struct varlist_item *head;
+    size_t size;
+};
+
+struct varlist_item
+{
+    struct varlist_item *next;
+    char *key;
+    char *value;
+};
+
 enum ast_type
 {
     u_redir,
@@ -14,7 +27,8 @@ enum ast_type
     u_nega,
     u_while,
     u_until,
-    u_and_or
+    u_and_or,
+    u_assign
 };
 
 struct redir
@@ -103,7 +117,6 @@ struct ast
         struct and_or *u_and_or;
     } cat;
     enum ast_type type;
-    struct ast *next;
 };
 
 struct ast *ast_new(enum ast_type);

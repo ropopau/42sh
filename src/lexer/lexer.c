@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include "token.h"
 
 /* Nous avons decide de rajouter une free list a la structure lexer afin de

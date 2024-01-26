@@ -16,7 +16,7 @@ enum token_type
     TOKEN_PIPE, // pipelines '|'
     TOKEN_NEGA, // negations '!'
     TOKEN_PV, // ';'
-
+    TOKEN_ASS_WORDS, // assignment
     TOKEN_IF, // if
     TOKEN_THEN, // then
     TOKEN_ELIF, // elif

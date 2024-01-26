@@ -5,6 +5,60 @@
 #include "ast.h"
 #include "parser.h"
 
+struct varlist *create_varlist(void)
+{
+    struct varlist *new = malloc(sizeof(struct varlist));
+    new->size = 0;
+    new->head = NULL;
+    return new;
+}
+
+void append_varlist(struct varlist *varlist, char *key, char *value)
+{
+    if (varlist->head == NULL)
+    {
+        struct varlist_item *new = malloc(sizeof(struct varlist_item));
+
+        new->key = key;
+        new->value = value;
+        new->next = NULL;
+        varlist->head = new;
+        varlist->size += 1;
+        return;
+    }
+
+    struct varlist_item *new = malloc(sizeof(struct varlist_item));
+    new->key = key;
+    new->value = value;
+    new->next = NULL;
+    struct varlist_item *temp = varlist->head;
+    while (temp->next != NULL)
+    {
+        temp = temp->next;
+    }
+    temp->next = new;
+    varlist->size += 1;
+    return;
+}
+
+void rec_free(struct varlist_item *items, int only_struct){
+    if (items == NULL)
+        return;
+    rec_free(items->next, only_struct);
+    if (!only_struct){
+        free(items->key);
+        free(items->value);
+    }
+    free(items);
+    return;
+}
+
+void free_varlist(struct varlist *varlist, int only_struct)
+{
+    rec_free(varlist->head, only_struct);
+    free(varlist);
+}
+
 struct list *create_list(void)
 {
     struct list *new = malloc(sizeof(struct list));
@@ -85,6 +139,11 @@ void free_list(struct list *list)
             free_redir(temp->item->cat.u_redir);
             free(temp->item);
         }
+        else if (temp->item->type == u_assign)
+        {
+            free(temp->item);
+        }
+
         struct list_item *temp_free = temp->next;
         free(temp);
         temp = temp_free;

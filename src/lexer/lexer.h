@@ -67,4 +67,5 @@ struct token lexer_peek(struct lexer *lexer);
  *   calling lexer_pop in a loop will iterate over all tokens until EOF.
  */
 struct token lexer_pop(struct lexer *lexer);
+
 #endif /* !LEXER_H */
