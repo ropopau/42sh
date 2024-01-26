@@ -21,7 +21,7 @@ void set_to_env(struct varlist *varlist){
     }
 }
 
-
+// a=2 --> a=3
 void set_to_hash(struct varlist *varlist, struct hash_map *vars){
 
     struct varlist_item *actu = varlist->head;

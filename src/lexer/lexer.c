@@ -370,8 +370,14 @@ struct token parse_input_for_tok(struct lexer *lexer)
         if (actu == '\0')
         {
             if (lexer->is_backslashed || lexer->is_quoted_simple
-                || lexer->is_quoted_double)
-                return tokerr;
+                || lexer->is_quoted_double){
+                lexer->is_backslashed = 0;
+                lexer->is_quoted_simple = 0;
+                lexer->is_quoted_double = 0;
+                lexer->current_tok = tokerr;
+                lexer->temp_tok = new_tok(TOKEN_EOF, NULL);
+                return lexer->current_tok;
+            }
             if (lexer->current_tok.type == TOKEN_EMPTY)
             {
                 lexer->current_tok = end;
@@ -533,6 +539,12 @@ struct token lexer_pop(struct lexer *lexer)
 {
     if (lexer->current_tok.type == TOKEN_EOF)
     {
+        return lexer->current_tok;
+    }
+    if (lexer->temp_tok.type == TOKEN_EOF)
+    {
+        lexer->current_tok = lexer->temp_tok;
+        lexer->temp_tok = new_tok(TOKEN_EOF, NULL);
         return lexer->current_tok;
     }
     struct token tmp = parse_input_for_tok(lexer);

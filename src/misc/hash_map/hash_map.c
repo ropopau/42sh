@@ -67,6 +67,9 @@ bool hash_map_insert(struct hash_map *hash_map,char *key, char *value,
     {
         if (strcmp(actu->key, key) == 0)
         {
+            free(actu->value);
+            free(key);
+            key = actu->key;
             actu->value = value;
             *updated = true;
             break;
