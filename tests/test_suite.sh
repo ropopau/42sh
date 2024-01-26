@@ -730,3 +730,166 @@ if [ "$res" = "$expected" ]; then
 else
     echo "$ROUGE Test 68: Non Valide $NEUTRE"
 fi
+
+#TEST 69
+echo "$BLEU TEST69 $NEUTRE // single_quote_in_double_quote"
+res=$( $SRCBIN -c "echo "'t'oto"")
+expected="toto"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 69: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 69: Non Valide $NEUTRE"
+fi
+
+#TEST 70
+echo "$BLEU TEST70 $NEUTRE // multiple_backslash"
+res=$( $SRCBIN -c "echo "\toto\ttatat\\\\\eee"")
+expected='totottatat\eee'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 70: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 70: Non Valide $NEUTRE"
+fi
+
+
+#TEST 71
+echo "$BLEU TEST71 $NEUTRE // quote_variable"
+res=$( $SRCBIN -c 'a=2 ;echo ''$a''')
+expected="2"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 71: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 71: Non Valide $NEUTRE"
+fi
+
+#TEST 72
+echo "$BLEU TEST72 $NEUTRE // quote_variable_2"
+res=$( $SRCBIN -c echo '$a')
+expected="$a"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 72: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 72: Non Valide $NEUTRE"
+fi
+
+#TEST 73
+echo "$BLEU TEST73 $NEUTRE // double_quote_variable"
+res=$( $SRCBIN -c 'a=2; echo "$a"')
+expected="2"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 73: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 73: Non Valide $NEUTRE"
+fi
+
+
+#TEST 74
+echo "$BLEU TEST75 $NEUTRE // double_quote_with_backslash_variable"
+res=$( $SRCBIN -c 'a=2; echo "$a\n"')
+expected="2\\n"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 74: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 74: Non Valide $NEUTRE"
+fi
+
+#TEST 75
+echo "$BLEU TEST75 $NEUTRE // backslash_variable"
+res=$( $SRCBIN -c 'a=2; echo $a\n')
+expected="2n"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 75: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 75: Non Valide $NEUTRE"
+fi
+
+#TEST 76
+echo "$BLEU TEST76 $NEUTRE // quote_backslash_variable"
+res=$( $SRCBIN -c 'a=2; echo '$a\n'')
+expected='n'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 76: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 76: Non Valide $NEUTRE"
+fi
+
+
+#TEST 77
+echo "$BLEU TEST77 $NEUTRE // complex_echo_variable"
+res=$( $SRCBIN -c 'a="2 foo"; echo $a\n')
+expected='2 foon'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 77: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 77: Non Valide $NEUTRE"
+fi
+
+#TEST 78
+echo "$BLEU TEST78 $NEUTRE // complex_echo_variable_2"
+res=$( $SRCBIN -c 'a="2 \nf\too"; echo "$a\""\n')
+expected='2 \nf\too"n'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 78: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 78: Non Valide $NEUTRE"
+fi
+
+#TEST 79
+echo "$BLEU TEST79 $NEUTRE // complex_echo_variable_3"
+res=$( $SRCBIN -c 'a="2 \nf\too"; echo "\$a\""\n')
+expected='$a"n'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 79: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 79: Non Valide $NEUTRE"
+fi
+
+#TEST 80
+echo "$BLEU TEST80 $NEUTRE // simple_embrace_variable"
+res=$( $SRCBIN -c 'a=2; echo "${a}"')
+expected='2'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 80: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 80: Non Valide $NEUTRE"
+fi
+
+#TEST 81
+echo "$BLEU TEST81 $NEUTRE // embrace_variable_with_multiple_change"
+res=$( $SRCBIN -c 'a=2;a=4;a=8; echo "${a}"')
+expected='8'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 81: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 81: Non Valide $NEUTRE"
+fi
+
+#TEST 82
+echo "$BLEU TEST82 $NEUTRE // complex_embrace_variable_with_multiple_change"
+res=$( $SRCBIN -c 'a="toto tata"; a="4";a='\n'; echo "${a}"')
+expected='n'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 82: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 82: Non Valide $NEUTRE"
+fi
+
+#TEST 83
+echo "$BLEU TEST83 $NEUTRE // multiple_embrace_variable"
+res=$( $SRCBIN -c 'a="toto"; b="454";echo "${a}${b}"')
+expected='toto454'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 83: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 83: Non Valide $NEUTRE"
+fi
+
+#TEST 84
+echo "$BLEU TEST84 $NEUTRE // set_variable_in_another_variable"
+res=$( $SRCBIN -c 'a="123 toto"; b="$a";echo "$b"')
+expected='123 toto'
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 84: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 84: Non Valide $NEUTRE"
+fi
