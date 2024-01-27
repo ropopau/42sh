@@ -4,8 +4,9 @@
 
 #include "../../lexer/lexer.h"
 #include "../../parser/parser.h"
+#include "../../misc/hash_map/hash_map.h"
 
-void dexit(char *s)
+void dexit(char *s, struct hash_map *vars)
 {
     if (s)
     {
@@ -16,6 +17,9 @@ void dexit(char *s)
         }
         exit(n);
     }
-    extern int glob;
-    exit(glob);
+    char *ret = calloc(6, sizeof(char));
+    hash_map_get(vars, "?");
+    int n = atoi(ret);
+    free(ret);
+    exit(n);
 }

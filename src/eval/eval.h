@@ -6,6 +6,13 @@
 #include "misc/hash_map/hash_map.h"
 #include "builtins/bool/dbool.h"
 #include "builtins/echo/echo.h"
+#include "builtins/cd/cd.h"
+#include "builtins/dot/dot.h"
+#include "builtins/exit/exit.h"
+#include "builtins/export/export.h"
+#include "builtins/unset/unset.h"
+
+
 #include "parser/ast.h"
 
 int execute_list(struct list *list, struct hash_map *vars);

@@ -43,14 +43,9 @@ int execute_command(struct simple_command *com)
     return 2;
 }
 
-
-int * create_tableau_pid(struct simple_command * com)
+int create_pid(struct list_item *temp)
 {
-    struct list *list = com->redir_list;
-    int *tableau_pid = malloc(list->size * sizeof(int));
-    struct list_item *temp = list->head;
-    for (size_t i = 0; i < list->size; i++)
-    {
+
         int file_fd = -1;
         if (strcmp(temp->item->cat.u_redir->value, ">") == 0)
         {
@@ -70,8 +65,20 @@ int * create_tableau_pid(struct simple_command * com)
         else if (strcmp(temp->item->cat.u_redir->value, ">>") == 0)
             file_fd = open(temp->item->cat.u_redir->file,
                            O_CREAT | O_APPEND | O_WRONLY, 0755);
+        return file_fd;
 
-        else if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
+}
+
+
+int * create_tableau_pid(struct simple_command * com)
+{
+    struct list *list = com->redir_list;
+    int *tableau_pid = malloc(list->size * sizeof(int));
+    struct list_item *temp = list->head;
+    for (size_t i = 0; i < list->size; i++)
+    {
+        int file_fd = create_pid(temp);
+        if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
         {
             if((file_fd = open(temp->item->cat.u_redir->file, O_RDONLY)) == -1)
             {
@@ -80,7 +87,6 @@ int * create_tableau_pid(struct simple_command * com)
                 return NULL;
             }
         }
-
         else if (strcmp(temp->item->cat.u_redir->value, ">&") == 0
                 ||strcmp(temp->item->cat.u_redir->value, "<&") == 0)
         {
@@ -104,12 +110,6 @@ int * create_tableau_pid(struct simple_command * com)
                 return NULL;
             }
         }
-
-
-
-
-
-
         if(file_fd == -1)
         {
             fprintf(stderr,"42sh: Error can't open %s\n",temp->item->cat.u_redir->file);
@@ -167,10 +167,13 @@ int execute_redir(struct simple_command *com)
             || strcmp(temp->item->cat.u_redir->value, ">|") == 0
             || strcmp(temp->item->cat.u_redir->value, ">>") == 0
             || strcmp(temp->item->cat.u_redir->value, "<") == 0
-            || strcmp(temp->item->cat.u_redir->value, ">&") == 0
-            || strcmp(temp->item->cat.u_redir->value, "<&") == 0)
+            || strcmp(temp->item->cat.u_redir->value, ">&") == 0)
         {
             dup2(tableau_pid[i], tableau_pid_ionumber[i]);
+        }
+        if (strcmp(temp->item->cat.u_redir->value, "<&") == 0)
+        {
+            dup2(tableau_pid_ionumber[i],tableau_pid[i]);
         }
         temp = temp->next;
     }

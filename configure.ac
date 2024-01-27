@@ -34,6 +34,11 @@ AC_CONFIG_FILES([
                     src/builtins/tests/Makefile
                     src/builtins/echo/Makefile
                     src/builtins/bool/Makefile
+                    src/builtins/exit/Makefile
+                    src/builtins/dot/Makefile
+                    src/builtins/export/Makefile
+                    src/builtins/unset/Makefile
+                    src/builtins/cd/Makefile
                     src/usage/Makefile
                     src/eval/Makefile
                 ])

@@ -96,27 +96,35 @@ char *expand_var(char **oldstr, struct hash_map *vars){
 }
 
 
+void check_whitespace(char **oldstr, char **new_a){
+    switch (**(oldstr+1)) {
+        case 'n': 
+            **new_a = '\n';
+            break;
+        case 't': 
+            **new_a = '\t'; 
+            break;
+        default: 
+            break;
+    }
+}
+
 char *expand(char *oldstr, struct hash_map *vars){
     char *toadd = calloc(128, 1);
     char *new_a = toadd;
     int quotings = 0; 
     int escaped = 0;
     while (*oldstr != '\0'){
-        
-       // Si on rencontre single quote et sans etre en etat escaped, on passe letat en quotings = 1 et on passe la prochaine lettre
-       // sinon on ecrit  
         if (*oldstr == '\'' && escaped == 0 && quotings != 2){
             quotings = (quotings == 0) ? 1 : 0;
             oldstr++;
             continue;
-        }
-        
+        } 
         if (*oldstr == '\"' && escaped == 0 && quotings != 1){
             quotings = (quotings == 0) ? 2 : 0;
             oldstr++;
             continue;
         }
-        
         if (*oldstr == '\\' && escaped == 0 && quotings != 1){
             if (quotings == 2){
                 switch (*(oldstr+1)){
@@ -139,7 +147,6 @@ char *expand(char *oldstr, struct hash_map *vars){
             oldstr++;
             continue;
         }
-        
         if (*oldstr == '$' && escaped == 0 && quotings != 1){
             oldstr++;
             char *expanded_var = expand_var(&oldstr, vars);
@@ -170,4 +177,3 @@ char *expand(char *oldstr, struct hash_map *vars){
     }
     return toadd;
 }
-

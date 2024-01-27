@@ -23,4 +23,9 @@ bin_PROGRAMS = 42sh
 	   misc/hash_map/libhashmap.a \
 	   misc/expansions/libexpand.a \
 	   builtins/echo/libecho.a \
-	   builtins/bool/libdbool.a
+	   builtins/bool/libdbool.a \
+	   builtins/cd/libcd.a \
+	   builtins/exit/libexit.a \
+	   builtins/export/libexport.a \
+	   builtins/unset/libunset.a \
+	   builtins/dot/libdot.a 

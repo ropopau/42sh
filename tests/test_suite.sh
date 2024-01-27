@@ -916,3 +916,254 @@ else
     echo -e "$ROUGE Test 86: Non Valide $NEUTRE"
 fi
 
+#TEST 87
+echo -e "$BLEU TEST87 $NEUTRE // redir end fail > "
+res=$( $SRCBIN -c "echo toto >")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 87: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 87: Non Valide $NEUTRE"
+fi
+
+#TEST 88
+echo -e "$BLEU TEST88 $NEUTRE // redir end fail >| "
+res=$( $SRCBIN -c "echo toto >|")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 88: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 88: Non Valide $NEUTRE"
+fi
+#TEST 89
+echo -e "$BLEU TEST89 $NEUTRE // redir end fail >> "
+res=$( $SRCBIN -c "echo toto >>")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 89: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 89: Non Valide $NEUTRE"
+fi
+
+
+#TEST 90
+echo -e "$BLEU TEST90 $NEUTRE // redir end fail >& "
+res=$( $SRCBIN -c "echo toto >&")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 90: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 90: Non Valide $NEUTRE"
+fi
+
+
+#TEST 91
+echo -e "$BLEU TEST91 $NEUTRE // redir end fail <& "
+res=$( $SRCBIN -c "echo toto <&")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 91: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 91: Non Valide $NEUTRE"
+fi
+
+#TEST 92
+echo -e "$BLEU TEST92 $NEUTRE // redir end fail <> "
+res=$( $SRCBIN -c "echo toto <>")
+expected=""
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 92: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 92: Non Valide $NEUTRE"
+fi
+
+# TEST 93
+echo -e "$BLEU TEST 93 $NEUTRE // simple redir stdout  >"
+echo toto > ref
+$SRCBIN -c "echo toto > res"
+
+res=$(cat res)
+expected=$(cat ref)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 93: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 93: Non Valide $NEUTRE"
+fi
+
+# TEST 94
+echo -e "$BLEU TEST 94 $NEUTRE // simple redir stderr  >"
+echa toto > ref
+$SRCBIN -c "echa toto > res"
+
+res=$(cat res)
+expected=$(cat ref)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 94: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 94: Non Valide $NEUTRE"
+fi
+
+# TEST 95
+echo -e "$BLEU TEST 94 $NEUTRE // simple redir file <"
+echo toto tata > ref
+
+res=$($SRCBIN -c "cat < ref")
+expected=$(cat ref)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 95: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 95: Non Valide $NEUTRE"
+fi
+
+
+# TEST 96
+echo -e "$BLEU TEST 96 $NEUTRE // multiple redir stdout  >"
+echo toto > ref1 > ref2 > ref3
+$SRCBIN -c "echo toto > res1 > res2 > res3"
+
+res=$(cat res1; cat res2 ; cat res3)
+expected=$(cat ref1;cat ref2;cat ref3)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 96: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 96: Non Valide $NEUTRE"
+fi
+
+
+# TEST 97
+echo -e "$BLEU TEST 97 $NEUTRE // redir mix > and < "
+echo toto > input
+
+res=$($SRCBIN -c "cat > res < input")
+expected=$(cat > ref < input)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 97: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 97: Non Valide $NEUTRE"
+fi
+
+
+# TEST 98
+echo -e "$BLEU TEST 98 $NEUTRE // redir simple >& "
+
+res=$($SRCBIN -c "k 2>&1")
+expected=$(echo 42sh: k: command not found)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 98: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 98: Non Valide $NEUTRE"
+fi
+
+
+# TEST 99
+echo -e "$BLEU TEST 99 $NEUTRE // redir simple <& "
+
+res=$($SRCBIN -c "k 1<&2")
+expected=$(echo 42sh: k: command not found)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 99: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 99: Non Valide $NEUTRE"
+fi
+
+# TEST 100
+echo -e "$BLEU TEST 100 $NEUTRE // redir simple <> "
+
+
+res=$($SRCBIN -c "echo toto <> res;cat res")
+expected=$(echo toto <> ref;cat ref)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 100: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 100: Non Valide $NEUTRE"
+fi
+
+# TEST 101
+echo -e "$BLEU TEST 101 $NEUTRE // script loger "
+
+echo echa > script
+echo echo toto > script
+echo echa > script
+res=$($SRCBIN script)
+expected=$(bash --posix script)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 101: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 101: Non Valide $NEUTRE"
+fi
+
+#TEST 85
+echo -e "$BLEU Test 85 $NEUTRE // successed_exit"
+res=$($SRCBIN -c "echo toto; exit")
+expected=$( bash --posix -c "echo toto;exit")
+if [ "$res" -eq "$expected" ]; then
+    echo "$VERT Test 85: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 85: Non Valide $NEUTRE"
+fi
+
+#TEST 86
+echo -e "$BLEU Test 86 $NEUTRE // failed_exit"
+res=$($SRCBIN -c "echskd; exit")
+expected=$( bash --posix -c "echskd;exit")
+if [ "$res" -eq "$expected" ]; then
+    echo "$VERT Test 86: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 86: Non Valide $NEUTRE"
+fi
+
+#TEST 87
+echo -e "$BLEU Test 87 $NEUTRE // exit_with_arguments"
+res=$($SRCBIN -c "echo toto; exit 7")
+expected=$( bash --posix -c "echo toto;exit 7")
+if [ "$res" -eq "$expected" ]; then
+    echo "$VERT Test 87: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 87: Non Valide $NEUTRE"
+fi
+
+#TEST 88
+echo -e "$BLEU Test 88 $NEUTRE // cd"
+res=$($SRCBIN -c "cd; echo $PWD; echo $OLDPWD")
+expected=$( bash --posix -c "cd; echo $PWD; echo $OLDPWD")
+if [ "$res" -eq "$expected" ]; then
+    echo "$VERT Test 88: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 88: Non Valide $NEUTRE"
+fi
+
+#TEST 89
+echo -e "$BLEU Test 89 $NEUTRE // cd_-"
+mkdir toto
+res=$($SRCBIN -c "cd toto; cd -;echo $PWD; echo $OLDPWD")
+expected=$( bash --posix -c "cd toto; cd -; echo $PWD; echo $OLDPWD")
+if [ "$res" -eq "$expected" ]; then
+    echo "$VERT Test 89: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 89: Non Valide $NEUTRE"
+fi
+
+# TEST 90
+echo "$BLEU TEST 90 $NEUTRE // dot"
+echo toto > file.txt
+chmod 777 file.txt
+
+res=$($SRCBIN -c ". file.txt" )
+expected=$( bash --posix -c ". file.txt")
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 90: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 90: Non Valide $NEUTRE"
+fi
+
+#TEST 91
+echo -e "$BLEU Test 91 $NEUTRE // unset"
+res=$($SRCBIN -c "a=2; unset a")
+expected=$( bash --posix -c "a=2; unset a")
+if [ "$res" -eq "$expected" ]; then
+    echo "$VERT Test 91: Valide $NEUTRE"
+else
+    echo "$ROUGE Test 91: Non Valide $NEUTRE"
+fi
+
+
