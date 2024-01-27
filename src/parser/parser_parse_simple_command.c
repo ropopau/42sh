@@ -55,6 +55,13 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer, s
         (*res)->type = u_simple_command;
         while (parse_element(res, lexer) == PARSER_OK)
         {}
+        if(lexer->current_tok.type == TOKEN_REDIR)
+        {
+            free_simple_command(new);
+            free(*res);
+            return PARSER_UNEXPECTED_TOKEN;
+
+        }
         return PARSER_OK;
     }
     *res = ast_new(u_assign);

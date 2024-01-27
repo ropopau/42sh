@@ -26,7 +26,7 @@ int execute_command(struct simple_command *com)
         {
             execvp(com->args[0], com->args);
             fprintf(stderr, "42sh: %s: command not found\n", com->args[0]);
-            return 127;
+            exit(127);
         }
         else
         {
@@ -52,15 +52,26 @@ int * create_tableau_pid(struct simple_command * com)
     for (size_t i = 0; i < list->size; i++)
     {
         int file_fd = -1;
-        if (strcmp(temp->item->cat.u_redir->value, ">") == 0 
-                || strcmp(temp->item->cat.u_redir->value, ">|") == 0)
+        if (strcmp(temp->item->cat.u_redir->value, ">") == 0)
+        {
             file_fd = open(temp->item->cat.u_redir->file,
-                           O_CREAT | O_TRUNC | O_WRONLY, 0755);
-        if (strcmp(temp->item->cat.u_redir->value, ">>") == 0)
+                O_CREAT | O_TRUNC | O_WRONLY, 0755);
+        }
+        else if (strcmp(temp->item->cat.u_redir->value, ">|") == 0)
+        {
+            file_fd = open(temp->item->cat.u_redir->file,
+                O_CREAT | O_TRUNC | O_WRONLY, 0755);
+        }
+        else if (strcmp(temp->item->cat.u_redir->value, "<>") == 0)
+        {
+            file_fd = open(temp->item->cat.u_redir->file,
+                O_CREAT | O_WRONLY, 0755);
+        }
+        else if (strcmp(temp->item->cat.u_redir->value, ">>") == 0)
             file_fd = open(temp->item->cat.u_redir->file,
                            O_CREAT | O_APPEND | O_WRONLY, 0755);
 
-        if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
+        else if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
         {
             if((file_fd = open(temp->item->cat.u_redir->file, O_RDONLY)) == -1)
             {
@@ -69,6 +80,36 @@ int * create_tableau_pid(struct simple_command * com)
                 return NULL;
             }
         }
+
+        else if (strcmp(temp->item->cat.u_redir->value, ">&") == 0
+                ||strcmp(temp->item->cat.u_redir->value, "<&") == 0)
+        {
+            if(atoi(temp->item->cat.u_redir->file) != 0 || 
+                    strcmp(temp->item->cat.u_redir->file,"0") == 0)
+            {
+                file_fd = atoi(temp->item->cat.u_redir->file);
+                if(fcntl(file_fd, F_GETFD) < 0)
+                {
+                    fprintf(stderr,"42sh: Bad fd %s \n",temp->item->cat.u_redir->file);
+                    free(tableau_pid);
+                    return NULL;
+
+                }
+            }
+            else
+            {
+
+                fprintf(stderr,"42sh: %s ambiguous redirect \n",temp->item->cat.u_redir->file);
+                free(tableau_pid);
+                return NULL;
+            }
+        }
+
+
+
+
+
+
         if(file_fd == -1)
         {
             fprintf(stderr,"42sh: Error can't open %s\n",temp->item->cat.u_redir->file);
@@ -103,6 +144,7 @@ int * create_tableau_pid_ionumber(struct simple_command * com)
     for (size_t i = 0; i < list->size; i++)
     {
         tableau_pid_ionumber[i] = temp->item->cat.u_redir->ionumber;
+        temp = temp->next;
     }
     return tableau_pid_ionumber;
 }
@@ -122,26 +164,21 @@ int execute_redir(struct simple_command *com)
     for (size_t i = 0; i < list->size; i++)
     {
         if (strcmp(temp->item->cat.u_redir->value, ">") == 0
-            || strcmp(temp->item->cat.u_redir->value, ">>") == 0)
+            || strcmp(temp->item->cat.u_redir->value, ">|") == 0
+            || strcmp(temp->item->cat.u_redir->value, ">>") == 0
+            || strcmp(temp->item->cat.u_redir->value, "<") == 0
+            || strcmp(temp->item->cat.u_redir->value, ">&") == 0
+            || strcmp(temp->item->cat.u_redir->value, "<&") == 0)
         {
             dup2(tableau_pid[i], tableau_pid_ionumber[i]);
-        }
-        if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
-        {
-            dup2(tableau_pid[i], temp->item->cat.u_redir->ionumber);
-        }
-        if (strcmp(temp->item->cat.u_redir->value, ">&") == 0)
-        {
-            dup2(atoi(temp->item->cat.u_redir->file), temp->item->cat.u_redir->ionumber);
         }
         temp = temp->next;
     }
     int ret = execute_command(com);
     for (size_t i = 0; i < list->size; i++)
     {
-        dup2(tableau_save[i], tableau_pid_ionumber[i]);
-        close(tableau_save[i]);
-        close(tableau_pid[i]);
+        dup2(tableau_save[list->size -1 -i], tableau_pid_ionumber[list->size -1 -i]);
+        close(tableau_save[list->size - 1 -i]);
     }
     free(tableau_save);
     free(tableau_pid_ionumber);
