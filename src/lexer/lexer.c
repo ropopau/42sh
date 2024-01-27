@@ -292,25 +292,27 @@ static int if_temp_empty(struct lexer *lexer)
     }
 }
 
+
+/*
+ *  Si quoted, et backslash, on ecrit 
+ *
+ *
+ *
+ *
+ *
+ *
+ */
 static void quoting_stats(struct lexer *lexer, int is_quoted)
 {
     char actu = lexer->input[lexer->pos];
     if (is_quoted)
-    {
+    {   
         if (actu == '\\')
-        {
-            lexer->is_backslashed = 0;
-        }
+            lexer->is_backslashed = 1;
         else if (actu == '\'')
-        {
             lexer->is_quoted_simple = 0;
-        }
         else if (actu == '\"')
-        {
-            lexer->is_quoted_double = 0;
-        }
-        lexer->current_tok.value[strlen(lexer->current_tok.value)] = actu;
-        lexer->pos++;
+            lexer->is_quoted_double = 0;    
     }
     else
     {
@@ -327,10 +329,9 @@ static void quoting_stats(struct lexer *lexer, int is_quoted)
             lexer->current_tok = new_tok(TOKEN_WORDS, valempt);
             addfront_free(lexer, lexer->current_tok);
         }
-
-        lexer->current_tok.value[strlen(lexer->current_tok.value)] = actu;
-        lexer->pos++;
     }
+    lexer->current_tok.value[strlen(lexer->current_tok.value)] = actu;
+    lexer->pos++;
 }
 
 static int is_nb(char *str){
@@ -486,8 +487,14 @@ struct token parse_input_for_tok(struct lexer *lexer)
                 return lexer->current_tok;
             }
         }
+        if (lexer->is_backslashed){
+            lexer->is_backslashed = 0;
+            lexer->current_tok.value[strlen(lexer->current_tok.value)] = actu;
+            lexer->pos++;
+            continue;
 
-        if (actu == '\\' || actu == '\'' || actu == '\"')
+        }
+        if (actu == '\'' || actu == '\"' || actu == '\\')
         {
             quoting_stats(lexer, 1);
             continue;

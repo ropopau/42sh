@@ -763,8 +763,8 @@ fi
 
 #TEST 72
 echo -e "$BLEU TEST72 $NEUTRE // quote_variable_2"
-res=$( $SRCBIN -c echo '$a')
-expected='$a'
+res=$( $SRCBIN -c "echo '$a'")
+expected=$( bash --posix -c "echo '$a'")
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 72: Valide $NEUTRE"
 else
@@ -843,6 +843,9 @@ else
     echo -e "$ROUGE Test 79: Non Valide $NEUTRE"
 fi
 
+
+
+
 #TEST 80
 echo -e "$BLEU TEST80 $NEUTRE // simple_embrace_variable"
 res=$( $SRCBIN -c 'a=2; echo -e "${a}"')
@@ -892,3 +895,24 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 84: Non Valide $NEUTRE"
 fi
+
+#TEST 85
+echo -e "$BLEU TEST85 $NEUTRE // expansion_error1"
+res=$( $SRCBIN -c 'echo -e "$="')
+expected=$( bash --posix -c 'echo -e "$="')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 85: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 85: Non Valide $NEUTRE"
+fi
+
+#TEST 86
+echo -e "$BLEU TEST86 $NEUTRE // expansion_error2"
+res=$( $SRCBIN -c 'echo -e "${we^}"')
+expected=$( bash --posix -c 'echo -e "${we^}"')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 86: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 86: Non Valide $NEUTRE"
+fi
+
