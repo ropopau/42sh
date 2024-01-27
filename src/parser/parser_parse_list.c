@@ -12,7 +12,8 @@
 
 */
 
-enum parser_status parse_list(struct ast **res, struct lexer *lexer, struct hash_map *vars)
+enum parser_status parse_list(struct ast **res, struct lexer *lexer,
+                              struct hash_map *vars)
 {
     struct ast *ltemp = NULL;
     if (parse_and_or(&ltemp, lexer, vars) == PARSER_OK)

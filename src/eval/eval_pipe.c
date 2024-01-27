@@ -15,7 +15,8 @@ int execute_pipe(struct list *list, struct hash_map *vars)
     if (temp->next == NULL && temp->item != NULL)
     {
         if (temp->item->type == u_simple_command)
-            ret = execute_simple_command(temp->item->cat.u_simple_command, vars);
+            ret =
+                execute_simple_command(temp->item->cat.u_simple_command, vars);
         if (temp->item->type == u_if)
             ret = execute_if(temp->item->cat.u_if, vars);
         if (temp->item->type == u_while)
@@ -30,7 +31,8 @@ int execute_pipe(struct list *list, struct hash_map *vars)
     return ret;
 }
 
-static int execute_by_type(struct list_item *temp, struct hash_map *vars){
+static int execute_by_type(struct list_item *temp, struct hash_map *vars)
+{
     int ret = 0;
     if (temp->item->type == u_simple_command)
         ret = execute_simple_command(temp->item->cat.u_simple_command, vars);
@@ -59,7 +61,8 @@ int exec_pipe(struct list *list, struct hash_map *vars)
         {
             int ret = 0;
             close(prev_pipe[1]);
-            if (temp != list->head){
+            if (temp != list->head)
+            {
                 dup2(prev_pipe[0], STDIN_FILENO);
                 close(prev_pipe[0]);
             }

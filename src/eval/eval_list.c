@@ -15,7 +15,8 @@ int execute_list(struct list *list, struct hash_map *vars)
         }
         if (temp->item->type == u_simple_command)
         {
-            ret = execute_simple_command(temp->item->cat.u_simple_command, vars);
+            ret =
+                execute_simple_command(temp->item->cat.u_simple_command, vars);
         }
         if (temp->item->type == u_if)
         {

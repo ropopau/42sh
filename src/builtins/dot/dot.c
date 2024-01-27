@@ -1,9 +1,9 @@
+#include "dot.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "dot.h"
-
 
 int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
@@ -12,7 +12,8 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         f = create_input(argc, argv);
     else
         f = ok;
-    if (f == NULL){
+    if (f == NULL)
+    {
         hash_map_free(vars);
         return 2;
     }
@@ -68,7 +69,9 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 int dot(char *file, struct hash_map *vars)
 {
     if (!file)
-        errx(1, "42sh: filename argument required\n42sh: usage: . filename [arguments]\n");
+        errx(1,
+             "42sh: filename argument required\n42sh: usage: . filename "
+             "[arguments]\n");
     char *str[2];
     str[1] = file;
     return launch2(2, str, NULL, vars);

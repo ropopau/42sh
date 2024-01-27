@@ -7,7 +7,6 @@
 
 #include "../../misc/hash_map/hash_map.h"
 
-
 int unset(struct hash_map *vars, char **args);
 
 #endif /* ! UNSET_H */

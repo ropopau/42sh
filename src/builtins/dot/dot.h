@@ -2,10 +2,9 @@
 #define DOT_H
 #include "../../eval/eval.h"
 #include "../../lexer/lexer.h"
+#include "../../misc/hash_map/hash_map.h"
 #include "../../parser/parser.h"
 #include "../../usage/usage.h"
-
-#include "../../misc/hash_map/hash_map.h"
 
 int dot(char *file, struct hash_map *vars);
 

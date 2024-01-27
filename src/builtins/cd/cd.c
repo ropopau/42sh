@@ -32,14 +32,14 @@ int my_cd(char **argv, struct hash_map *vars)
     {
         char *pwd = calloc(128, 1);
         pwd = getcwd(pwd, 128);
-        //Update OLDPWD and PWD variable in the hash map
+        // Update OLDPWD and PWD variable in the hash map
         bool updated;
         hash_map_remove(vars, "OLDPWD");
         hash_map_remove(vars, "PWD");
 
         hash_map_insert(vars, var_old, old_pwd, &updated);
         hash_map_insert(vars, var_cur, pwd, &updated);
-        
+
         setenv("PWD", pwd, 1);
         if (is_t)
             printf("%s\n", pwd);

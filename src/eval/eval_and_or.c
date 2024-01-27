@@ -11,11 +11,11 @@ int execute_and_or(struct and_or *list, struct hash_map *vars)
     while (temp != NULL)
     {
         if (temp->op == 1) // and
-        {    
+        {
             if (ret == 0)
                 ret = execute_pipe(temp->item->cat.u_list, vars);
         }
-        else    // or
+        else // or
         {
             if (ret > 0)
                 ret = execute_pipe(temp->item->cat.u_list, vars);

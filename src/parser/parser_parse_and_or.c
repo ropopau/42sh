@@ -12,7 +12,9 @@
 
 */
 
-enum parser_status parse_and_or(struct ast **res, struct lexer *lexer, struct hash_map *vars){
+enum parser_status parse_and_or(struct ast **res, struct lexer *lexer,
+                                struct hash_map *vars)
+{
     struct ast *ltemp = NULL;
     int ope = 0;
     struct token token = lexer_peek(lexer);

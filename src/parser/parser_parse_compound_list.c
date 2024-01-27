@@ -5,7 +5,6 @@
 #include "ast.h"
 #include "parser.h"
 
-
 /*
 
     compound_list =
@@ -13,9 +12,9 @@
 
 */
 
-
-
-enum parser_status parse_compound_list(struct ast **res, struct lexer *lexer, struct hash_map *vars){
+enum parser_status parse_compound_list(struct ast **res, struct lexer *lexer,
+                                       struct hash_map *vars)
+{
     struct token token = lexer_peek(lexer);
     while (token.type == TOKEN_BN)
     {

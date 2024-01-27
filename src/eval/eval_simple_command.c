@@ -6,8 +6,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "eval.h"
 #include "../misc/expansions/expand.h"
+#include "eval.h"
 
 int execute_command(struct simple_command *com)
 {
@@ -45,32 +45,28 @@ int execute_command(struct simple_command *com)
 
 int create_pid(struct list_item *temp)
 {
-
-        int file_fd = -1;
-        if (strcmp(temp->item->cat.u_redir->value, ">") == 0)
-        {
-            file_fd = open(temp->item->cat.u_redir->file,
-                O_CREAT | O_TRUNC | O_WRONLY, 0755);
-        }
-        else if (strcmp(temp->item->cat.u_redir->value, ">|") == 0)
-        {
-            file_fd = open(temp->item->cat.u_redir->file,
-                O_CREAT | O_TRUNC | O_WRONLY, 0755);
-        }
-        else if (strcmp(temp->item->cat.u_redir->value, "<>") == 0)
-        {
-            file_fd = open(temp->item->cat.u_redir->file,
-                O_CREAT | O_WRONLY, 0755);
-        }
-        else if (strcmp(temp->item->cat.u_redir->value, ">>") == 0)
-            file_fd = open(temp->item->cat.u_redir->file,
-                           O_CREAT | O_APPEND | O_WRONLY, 0755);
-        return file_fd;
-
+    int file_fd = -1;
+    if (strcmp(temp->item->cat.u_redir->value, ">") == 0)
+    {
+        file_fd = open(temp->item->cat.u_redir->file,
+                       O_CREAT | O_TRUNC | O_WRONLY, 0755);
+    }
+    else if (strcmp(temp->item->cat.u_redir->value, ">|") == 0)
+    {
+        file_fd = open(temp->item->cat.u_redir->file,
+                       O_CREAT | O_TRUNC | O_WRONLY, 0755);
+    }
+    else if (strcmp(temp->item->cat.u_redir->value, "<>") == 0)
+    {
+        file_fd = open(temp->item->cat.u_redir->file, O_CREAT | O_WRONLY, 0755);
+    }
+    else if (strcmp(temp->item->cat.u_redir->value, ">>") == 0)
+        file_fd = open(temp->item->cat.u_redir->file,
+                       O_CREAT | O_APPEND | O_WRONLY, 0755);
+    return file_fd;
 }
 
-
-int * create_tableau_pid(struct simple_command * com)
+int *create_tableau_pid(struct simple_command *com)
 {
     struct list *list = com->redir_list;
     int *tableau_pid = malloc(list->size * sizeof(int));
@@ -80,39 +76,41 @@ int * create_tableau_pid(struct simple_command * com)
         int file_fd = create_pid(temp);
         if (strcmp(temp->item->cat.u_redir->value, "<") == 0)
         {
-            if((file_fd = open(temp->item->cat.u_redir->file, O_RDONLY)) == -1)
+            if ((file_fd = open(temp->item->cat.u_redir->file, O_RDONLY)) == -1)
             {
-                fprintf(stderr,"42sh: Error %s exists\n",temp->item->cat.u_redir->file);
+                fprintf(stderr, "42sh: Error %s exists\n",
+                        temp->item->cat.u_redir->file);
                 free(tableau_pid);
                 return NULL;
             }
         }
         else if (strcmp(temp->item->cat.u_redir->value, ">&") == 0
-                ||strcmp(temp->item->cat.u_redir->value, "<&") == 0)
+                 || strcmp(temp->item->cat.u_redir->value, "<&") == 0)
         {
-            if(atoi(temp->item->cat.u_redir->file) != 0 || 
-                    strcmp(temp->item->cat.u_redir->file,"0") == 0)
+            if (atoi(temp->item->cat.u_redir->file) != 0
+                || strcmp(temp->item->cat.u_redir->file, "0") == 0)
             {
                 file_fd = atoi(temp->item->cat.u_redir->file);
-                if(fcntl(file_fd, F_GETFD) < 0)
+                if (fcntl(file_fd, F_GETFD) < 0)
                 {
-                    fprintf(stderr,"42sh: Bad fd %s \n",temp->item->cat.u_redir->file);
+                    fprintf(stderr, "42sh: Bad fd %s \n",
+                            temp->item->cat.u_redir->file);
                     free(tableau_pid);
                     return NULL;
-
                 }
             }
             else
             {
-
-                fprintf(stderr,"42sh: %s ambiguous redirect \n",temp->item->cat.u_redir->file);
+                fprintf(stderr, "42sh: %s ambiguous redirect \n",
+                        temp->item->cat.u_redir->file);
                 free(tableau_pid);
                 return NULL;
             }
         }
-        if(file_fd == -1)
+        if (file_fd == -1)
         {
-            fprintf(stderr,"42sh: Error can't open %s\n",temp->item->cat.u_redir->file);
+            fprintf(stderr, "42sh: Error can't open %s\n",
+                    temp->item->cat.u_redir->file);
             free(tableau_pid);
             return NULL;
         }
@@ -122,8 +120,7 @@ int * create_tableau_pid(struct simple_command * com)
     return tableau_pid;
 }
 
-
-int * create_tableau_save(struct simple_command * com,int * tableau_pid)
+int *create_tableau_save(struct simple_command *com, int *tableau_pid)
 {
     struct list *list = com->redir_list;
     int *tableau_save = malloc(list->size * sizeof(int));
@@ -136,11 +133,11 @@ int * create_tableau_save(struct simple_command * com,int * tableau_pid)
     return tableau_save;
 }
 
-int * create_tableau_pid_ionumber(struct simple_command * com)
+int *create_tableau_pid_ionumber(struct simple_command *com)
 {
     struct list *list = com->redir_list;
     int *tableau_pid_ionumber = malloc(list->size * sizeof(int));
-    struct list_item * temp = list->head;
+    struct list_item *temp = list->head;
     for (size_t i = 0; i < list->size; i++)
     {
         tableau_pid_ionumber[i] = temp->item->cat.u_redir->ionumber;
@@ -149,18 +146,19 @@ int * create_tableau_pid_ionumber(struct simple_command * com)
     return tableau_pid_ionumber;
 }
 
-
 int execute_redir(struct simple_command *com)
 {
     struct list *list = com->redir_list;
-    int * tableau_pid = create_tableau_pid(com); // tableau des pids des fichiers
-    if(tableau_pid == NULL)
+    int *tableau_pid = create_tableau_pid(com); // tableau des pids des fichiers
+    if (tableau_pid == NULL)
     {
         return 1;
     }
-    int * tableau_pid_ionumber = create_tableau_pid_ionumber(com); // tableau des pids des io
-    int * tableau_save = create_tableau_save(com,tableau_pid_ionumber); // tableau pour save pid des io
-    struct list_item * temp = list->head;
+    int *tableau_pid_ionumber =
+        create_tableau_pid_ionumber(com); // tableau des pids des io
+    int *tableau_save = create_tableau_save(
+        com, tableau_pid_ionumber); // tableau pour save pid des io
+    struct list_item *temp = list->head;
     for (size_t i = 0; i < list->size; i++)
     {
         if (strcmp(temp->item->cat.u_redir->value, ">") == 0
@@ -173,22 +171,22 @@ int execute_redir(struct simple_command *com)
         }
         if (strcmp(temp->item->cat.u_redir->value, "<&") == 0)
         {
-            dup2(tableau_pid_ionumber[i],tableau_pid[i]);
+            dup2(tableau_pid_ionumber[i], tableau_pid[i]);
         }
         temp = temp->next;
     }
     int ret = execute_command(com);
     for (size_t i = 0; i < list->size; i++)
     {
-        dup2(tableau_save[list->size -1 -i], tableau_pid_ionumber[list->size -1 -i]);
-        close(tableau_save[list->size - 1 -i]);
+        dup2(tableau_save[list->size - 1 - i],
+             tableau_pid_ionumber[list->size - 1 - i]);
+        close(tableau_save[list->size - 1 - i]);
     }
     free(tableau_save);
     free(tableau_pid_ionumber);
     free(tableau_pid);
     return ret;
 }
-
 
 int execute_simple_command(struct simple_command *com, struct hash_map *vars)
 {

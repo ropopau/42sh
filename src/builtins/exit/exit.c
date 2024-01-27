@@ -3,8 +3,8 @@
 #include <stdlib.h>
 
 #include "../../lexer/lexer.h"
-#include "../../parser/parser.h"
 #include "../../misc/hash_map/hash_map.h"
+#include "../../parser/parser.h"
 
 void dexit(char *s, struct hash_map *vars)
 {

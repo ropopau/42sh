@@ -6,37 +6,37 @@
 #include "parser.h"
 
 /*
-    
+
     prefix = ASSIGNMENT_WORDS
         | redirection;
 
 */
-int is_valid_name(char *str){
+int is_valid_name(char *str)
+{
     char *cpy = str;
 
     // Si le debut n'est pas un _ ni alphabet
-    if (*cpy != '_' &&
-            !(*cpy >= 'a' && *cpy <= 'z') &&
-            !(*cpy >= 'A' && *cpy <= 'Z'))
+    if (*cpy != '_' && !(*cpy >= 'a' && *cpy <= 'z')
+        && !(*cpy >= 'A' && *cpy <= 'Z'))
         return 0;
     cpy++;
-    while (*cpy != '\0'){
-        if (*cpy != '_' &&
-                !(*cpy >= 'a' && *cpy <= 'z') &&
-                !(*cpy >= 'A' && *cpy <= 'Z') &&
-                !(*cpy >= '0' && *cpy <= '9'))
+    while (*cpy != '\0')
+    {
+        if (*cpy != '_' && !(*cpy >= 'a' && *cpy <= 'z')
+            && !(*cpy >= 'A' && *cpy <= 'Z') && !(*cpy >= '0' && *cpy <= '9'))
             return 0;
         cpy++;
     }
 
-
     return 1;
 }
 
-int verifassign(char *str, struct varlist *varlist){
+int verifassign(char *str, struct varlist *varlist)
+{
     char *temp = calloc(128, 1);
     int tempi = 0;
-    while (str[tempi] != '\0'){
+    while (str[tempi] != '\0')
+    {
         temp[tempi] = str[tempi];
         tempi++;
     }
@@ -45,13 +45,16 @@ int verifassign(char *str, struct varlist *varlist){
     char *verif = calloc(128, sizeof(char));
     int ind = 0;
 
-    while (1){
-        if (*cpy == '\0'){
+    while (1)
+    {
+        if (*cpy == '\0')
+        {
             free(temp);
             free(verif);
             return 0;
         }
-        if (*cpy == '='){
+        if (*cpy == '=')
+        {
             verif[ind] = '\0';
             break;
         }
@@ -60,7 +63,8 @@ int verifassign(char *str, struct varlist *varlist){
         cpy++;
     }
     cpy++;
-    if (is_valid_name(verif)){
+    if (is_valid_name(verif))
+    {
         char *value = calloc(128, 1);
         strcpy(value, cpy);
         free(temp);
@@ -73,9 +77,12 @@ int verifassign(char *str, struct varlist *varlist){
     return 0;
 }
 
-enum parser_status parse_prefix(struct ast **res, struct lexer *lexer, struct varlist *varlist){
+enum parser_status parse_prefix(struct ast **res, struct lexer *lexer,
+                                struct varlist *varlist)
+{
     struct token token = lexer_peek(lexer);
-    if (token.type == TOKEN_WORDS){
+    if (token.type == TOKEN_WORDS)
+    {
         if (verifassign(token.value, varlist))
         {
             token.type = TOKEN_ASS_WORDS;
