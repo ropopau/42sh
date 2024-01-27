@@ -1166,4 +1166,4 @@ else
     echo "$ROUGE Test 91: Non Valide $NEUTRE"
 fi
 
-
+rm -fr file.txt ref1 ref3 res1 res3 script.sh toto input ref ref2 res res2 script

@@ -9,7 +9,7 @@
 #include "../misc/expansions/expand.h"
 #include "eval.h"
 
-int execute_command(struct simple_command *com)
+int execute_command(struct simple_command *com, struct hash_map *vars)
 {
     int ret = -1;
     if (strcmp(com->args[0], "echo") == 0)
@@ -18,6 +18,16 @@ int execute_command(struct simple_command *com)
         ret = dtrue();
     else if (strcmp(com->args[0], "false") == 0)
         ret = dfalse();
+    else if (strcmp(com->args[0], "cd") == 0)
+        ret = my_cd(com->args, vars);
+    else if (strcmp(com->args[0], "dot") == 0)
+        ret = dot(com->args[1], vars);
+    else if (strcmp(com->args[0], "exit") == 0)
+        dexit(com->args[1], vars);
+    else if (strcmp(com->args[0], "export") == 0)
+        ret = pexport(com->args[1], vars);
+    else if (strcmp(com->args[0], "unset") == 0)
+        ret = unset(vars, com->args);
     else
     {
         int statval = 0;
@@ -146,7 +156,7 @@ int *create_tableau_pid_ionumber(struct simple_command *com)
     return tableau_pid_ionumber;
 }
 
-int execute_redir(struct simple_command *com)
+int execute_redir(struct simple_command *com, struct hash_map *vars)
 {
     struct list *list = com->redir_list;
     int *tableau_pid = create_tableau_pid(com); // tableau des pids des fichiers
@@ -175,7 +185,7 @@ int execute_redir(struct simple_command *com)
         }
         temp = temp->next;
     }
-    int ret = execute_command(com);
+    int ret = execute_command(com, vars);
     for (size_t i = 0; i < list->size; i++)
     {
         dup2(tableau_save[list->size - 1 - i],
@@ -203,9 +213,9 @@ int execute_simple_command(struct simple_command *com, struct hash_map *vars)
         }
         if (com->redir_list->head != NULL)
         {
-            return execute_redir(com);
+            return execute_redir(com, vars);
         }
-        return execute_command(com);
+        return execute_command(com, vars);
     }
     return 2;
 }
