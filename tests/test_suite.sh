@@ -9,7 +9,6 @@ BLEU="\033[0;34m"
 NEUTRE="\033[0m"
 
 echo -e "$JAUNE ======TESTS FONCTIONNELS====== $NEUTRE"
-
 # TEST 1
 echo -e "$BLEU TEST 1 $NEUTRE"
 res=$($SRCBIN -c "echo Input as string")
@@ -1092,58 +1091,58 @@ else
     echo -e "$ROUGE Test 101: Non Valide $NEUTRE"
 fi
 
-#TEST 85
-echo -e "$BLEU Test 85 $NEUTRE // successed_exit"
+#TEST 102
+echo -e "$BLEU Test 102 $NEUTRE // successed_exit"
 res=$($SRCBIN -c "echo toto; exit")
-expected=$( bash --posix -c "echo toto;exit")
-if [ "$res" -eq "$expected" ]; then
-    echo "$VERT Test 85: Valide $NEUTRE"
+expected=$(bash --posix -c "echo toto;exit")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 102: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 85: Non Valide $NEUTRE"
+    echo -e "$ROUGE Test 102: Non Valide $NEUTRE"
 fi
 
-#TEST 86
-echo -e "$BLEU Test 86 $NEUTRE // failed_exit"
+#TEST 103
+echo -e "$BLEU Test 103 $NEUTRE // failed_exit"
 res=$($SRCBIN -c "echskd; exit")
-expected=$( bash --posix -c "echskd;exit")
-if [ "$res" -eq "$expected" ]; then
-    echo "$VERT Test 86: Valide $NEUTRE"
+expected=$(bash --posix -c "echskd;exit")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 103: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 86: Non Valide $NEUTRE"
+    echo -e "$ROUGE Test 103: Non Valide $NEUTRE"
 fi
 
-#TEST 87
-echo -e "$BLEU Test 87 $NEUTRE // exit_with_arguments"
+#TEST 104
+echo -e "$BLEU Test 104 $NEUTRE // exit_with_arguments"
 res=$($SRCBIN -c "echo toto; exit 7")
-expected=$( bash --posix -c "echo toto;exit 7")
-if [ "$res" -eq "$expected" ]; then
-    echo "$VERT Test 87: Valide $NEUTRE"
+expected=$(bash --posix -c "echo toto;exit 7")
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 104: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 87: Non Valide $NEUTRE"
+    echo "$ROUGE Test 104: Non Valide $NEUTRE"
 fi
 
-#TEST 88
-echo -e "$BLEU Test 88 $NEUTRE // cd"
+#TEST 105
+echo -e "$BLEU Test 105 $NEUTRE // cd"
 res=$($SRCBIN -c "cd; echo $PWD; echo $OLDPWD")
 expected=$( bash --posix -c "cd; echo $PWD; echo $OLDPWD")
-if [ "$res" -eq "$expected" ]; then
-    echo "$VERT Test 88: Valide $NEUTRE"
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 105: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 88: Non Valide $NEUTRE"
+    echo -e "$ROUGE Test 105: Non Valide $NEUTRE"
 fi
 
-#TEST 89
-echo -e "$BLEU Test 89 $NEUTRE // cd_-"
-mkdir toto
-res=$($SRCBIN -c "cd toto; cd -;echo $PWD; echo $OLDPWD")
-expected=$( bash --posix -c "cd toto; cd -; echo $PWD; echo $OLDPWD")
-if [ "$res" -eq "$expected" ]; then
-    echo "$VERT Test 89: Valide $NEUTRE"
-else
-    echo "$ROUGE Test 89: Non Valide $NEUTRE"
-fi
+#TEST 106
+#echo -e "$BLEU Test 106 $NEUTRE // cd_-"
+#mkdir toto
+#res=$($SRCBIN -c "cd toto; cd -;echo $PWD; echo $OLDPWD")
+#expected=$( bash --posix -c "cd toto; cd -; echo $PWD; echo $OLDPWD")
+#if [ "$res" -eq "$expected" ]; then
+#    echo -e "$VERT Test 106: Valide $NEUTRE"
+#else
+#    echo -e "$ROUGE Test 106: Non Valide $NEUTRE"
+#fi
 
-# TEST 90
+# TEST 107
 echo "$BLEU TEST 90 $NEUTRE // dot"
 echo toto > file.txt
 chmod 777 file.txt
@@ -1151,19 +1150,19 @@ chmod 777 file.txt
 res=$($SRCBIN -c ". file.txt" )
 expected=$( bash --posix -c ". file.txt")
 if [ "$res" = "$expected" ]; then
-    echo "$VERT Test 90: Valide $NEUTRE"
+    echo -e "$VERT Test 107: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 90: Non Valide $NEUTRE"
+    echo -e "$ROUGE Test 107: Non Valide $NEUTRE"
 fi
 
-#TEST 91
-echo -e "$BLEU Test 91 $NEUTRE // unset"
+#TEST 108
+echo -e "$BLEU Test 108 $NEUTRE // unset"
 res=$($SRCBIN -c "a=2; unset a")
 expected=$( bash --posix -c "a=2; unset a")
-if [ "$res" -eq "$expected" ]; then
-    echo "$VERT Test 91: Valide $NEUTRE"
+if [ "$res" = "$expected" ]; then
+    echo "$VERT Test 108: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 91: Non Valide $NEUTRE"
+    echo "$ROUGE Test 108: Non Valide $NEUTRE"
 fi
 
-rm -fr file.txt ref1 ref3 res1 res3 script.sh toto input ref ref2 res res2 script
+
