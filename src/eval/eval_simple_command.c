@@ -20,7 +20,7 @@ int execute_command(struct simple_command *com, struct hash_map *vars)
         ret = dfalse();
     else if (strcmp(com->args[0], "cd") == 0)
         ret = my_cd(com->args, vars);
-    else if (strcmp(com->args[0], "dot") == 0)
+    else if (strcmp(com->args[0], ".") == 0)
         ret = dot(com->args[1], vars);
     else if (strcmp(com->args[0], "exit") == 0)
         dexit(com->args[1], vars);
