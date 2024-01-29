@@ -5,6 +5,12 @@
 #include <string.h>
 #include <unistd.h>
 
+static void free_launch(struct lexer *lexer, FILE *f)
+{
+    lexer_free(lexer);
+    fclose(f);
+}
+
 int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
     FILE *f = NULL;
@@ -12,8 +18,7 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         f = create_input(argc, argv);
     else
         f = ok;
-    if (f == NULL)
-    {
+    if (f == NULL){
         hash_map_free(vars);
         return 2;
     }
@@ -30,9 +35,7 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     {
         if (ast != NULL)
             free_ast(ast);
-        lexer_free(lexer);
-        fclose(f);
-        hash_map_free(vars);
+        free_launch(lexer, f);
         return 2;
     }
     while (lexer->current_tok.type != TOKEN_EOF)
@@ -48,9 +51,7 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         {
             if (ast != NULL)
                 free_ast(ast);
-            hash_map_free(vars);
-            lexer_free(lexer);
-            fclose(f);
+            free_launch(lexer, f);
             return 2;
         }
     }
@@ -58,11 +59,9 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     if (ast != NULL)
     {
         ret = execute_ast(ast, vars);
-        free_ast(ast);
+        free_ast(ast);    
     }
-    lexer_free(lexer);
-    hash_map_free(vars);
-    fclose(f);
+    free_launch(lexer, f);
     return ret;
 }
 

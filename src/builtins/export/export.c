@@ -10,8 +10,9 @@ int pexport(char *s, struct hash_map *vars)
     size_t i = 0;
     while (s[i] != '=' && s[i] != '\0')
         i++;
-    char *name = malloc(sizeof(char) * (i));
+    char *name = malloc(sizeof(char) * (i) + 1);
     strncpy(name, s, i);
+    name[i] = '\0';
     char *value = malloc(sizeof(char) * (strlen(s) - i));
     i++;
     int c = 0;
@@ -51,7 +52,5 @@ int pexport(char *s, struct hash_map *vars)
     setenv(name, value, 1);
     bool updated;
     hash_map_insert(vars, name, value, &updated);
-    free(name);
-    free(value);
     return 0;
 }

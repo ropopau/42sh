@@ -6,9 +6,16 @@
 
 #include "eval/eval.h"
 #include "lexer/lexer.h"
-#include "misc/hash_map/hash_map.h"
 #include "parser/parser.h"
 #include "usage/usage.h"
+#include "misc/hash_map/hash_map.h"
+
+static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
+{
+    lexer_free(lexer);
+    hash_map_free(vars);
+    fclose(f);
+}
 
 int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
@@ -17,8 +24,7 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         f = create_input(argc, argv);
     else
         f = ok;
-    if (f == NULL)
-    {
+    if (f == NULL){
         hash_map_free(vars);
         return 2;
     }
@@ -35,9 +41,7 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     {
         if (ast != NULL)
             free_ast(ast);
-        lexer_free(lexer);
-        fclose(f);
-        hash_map_free(vars);
+        free_launch(lexer, f, vars);
         return 2;
     }
     while (lexer->current_tok.type != TOKEN_EOF)
@@ -53,9 +57,7 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         {
             if (ast != NULL)
                 free_ast(ast);
-            hash_map_free(vars);
-            lexer_free(lexer);
-            fclose(f);
+            free_launch(lexer, f, vars);
             return 2;
         }
     }
@@ -65,24 +67,10 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         ret = execute_ast(ast, vars);
         free_ast(ast);
     }
-    lexer_free(lexer);
-    hash_map_free(vars);
-    fclose(f);
+    free_launch(lexer, f, vars);
     return ret;
 }
 
-/*  @ = ARGUMENTS SOUS FORME DE LISTE
- *  * = ARGUMENTS SOUS FORME DE STRING
- *  ? = DERNIER CODE DE SORTIE
- *  $ = ID DU PROCESS EN COURS
- *  1 .. n = neme arguments
- *  # = NOMBRE DARGUMENTS
- *  RANDOM = NOMBRE ALEATOIRE ENTRE 0 et 32767
- *  UID = USER ID DU PROCESS EM COURS
- *  OLDPWD = repertoire precedent
- *  PWD = repertoire actuel
- *  IFS = separateur
- */
 
 int main(int argc, char *argv[])
 {
