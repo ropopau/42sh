@@ -42,7 +42,7 @@ int verifassign(char *str, struct varlist *varlist)
     }
 
     char *cpy = temp;
-    char *verif = calloc(128, sizeof(char));
+    char *key = calloc(128, sizeof(char));
     int ind = 0;
 
     while (1)
@@ -50,30 +50,30 @@ int verifassign(char *str, struct varlist *varlist)
         if (*cpy == '\0')
         {
             free(temp);
-            free(verif);
+            free(key);
             return 0;
         }
         if (*cpy == '=')
         {
-            verif[ind] = '\0';
+            key[ind] = '\0';
             break;
         }
-        verif[ind] = *cpy;
+        key[ind] = *cpy;
         ind++;
         cpy++;
     }
     cpy++;
-    if (is_valid_name(verif))
+    if (is_valid_name(key))
     {
         char *value = calloc(128, 1);
         strcpy(value, cpy);
         free(temp);
-        append_varlist(varlist, verif, value);
+        append_varlist(varlist, key, value);
         return 1;
     }
 
     free(temp);
-    free(verif);
+    free(key);
     return 0;
 }
 

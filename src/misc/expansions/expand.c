@@ -5,37 +5,9 @@
 #include <string.h>
 
 #include "../../parser/parser.h"
-/*
-static int get_varname(char *varname, char *oldstr){
-    int cpt = 0;
-    if (*oldstr == '{'){
-        oldstr++;
-        cpt++;
-        while (*oldstr != '}'){
-            *varname = *oldstr;
-            varname++;
-            oldstr++;
-            cpt++;
-        }
-        oldstr++;
-        cpt++;
-    }
-    else{
-        while (*oldstr != '\0' && *oldstr != '\n' && *oldstr != '\"'){
-            if (*oldstr == '\\' && *(oldstr + 1) == 'n')
-                break;
-            *varname = *oldstr;
-            varname++;
-            oldstr++;
-            cpt++;
-        }
-    }
-    return cpt;
-}
 
 
-*/
-// {+asd}
+// Recupere le nom de la valeur
 static int get_varname(char *varname, char *oldstr)
 {
     int cpt = 0;
@@ -48,18 +20,27 @@ static int get_varname(char *varname, char *oldstr)
     }
     // Si la variable commence mal,
     if (!(*oldstr >= 'a' && *oldstr <= 'z')
-        && !(*oldstr >= 'A' && *oldstr <= 'Z') && *oldstr != '_')
+        && !(*oldstr >= 'A' && *oldstr <= 'Z') 
+        && !(*oldstr >= '0' && *oldstr <= '9') 
+        && *oldstr != '_' 
+        && *oldstr != '@' && *oldstr != '*' && *oldstr != '?' &&
+        *oldstr != '$' && *oldstr != '#')
     {
         if (is_bracket)
             return -1;
         return cpt;
     }
+    *varname = *oldstr;
+    varname++;
+    oldstr++;
+    cpt++;
     // Tant que la lettre correspond avec un nom de variable
     while ((*oldstr >= 'a' && *oldstr <= 'z')
            || (*oldstr >= 'A' && *oldstr <= 'Z')
            || (*oldstr >= '0' && *oldstr <= '9') || *oldstr == '_')
     {
         *varname = *oldstr;
+        varname++;
         oldstr++;
         cpt++;
     }
@@ -77,9 +58,7 @@ static int get_varname(char *varname, char *oldstr)
 char *expand_var(char **oldstr, struct hash_map *vars)
 {
     char *varname = calloc(128, 1);
-
     int jmp = get_varname(varname, *oldstr);
-
     if (jmp == -1)
     {
         free(varname);
@@ -87,21 +66,21 @@ char *expand_var(char **oldstr, struct hash_map *vars)
     }
     if (jmp == 0)
     {
+        varname[0] = '$';
         return varname;
     }
     *oldstr += jmp;
-
     char *value = hash_map_get(vars, varname);
     if (value == NULL)
     {
-        for (int z = 0; z < 128; z++)
-        {
-            varname[z] = '\0';
-        }
-        return varname;
+        free(varname);
+        return NULL;
     }
-    char *ret = expand(value, vars);
+    char *copied = calloc(128, 1);
+    strcpy(copied, value);
     free(varname);
+    char *ret = expand(copied, vars);
+    free(copied);
     return ret;
 }
 
@@ -120,8 +99,11 @@ void check_whitespace(char **oldstr, char **new_a)
     }
 }
 
+
+
+// Renvoie un pointeur malloc de la valeur expanded
 char *expand(char *oldstr, struct hash_map *vars)
-{
+{   
     char *toadd = calloc(128, 1);
     char *new_a = toadd;
     int quotings = 0;
@@ -167,33 +149,24 @@ char *expand(char *oldstr, struct hash_map *vars)
             continue;
         }
         if (*oldstr == '$' && escaped == 0 && quotings != 1)
-        {
+        {   
             oldstr++;
-            char *expanded_var = expand_var(&oldstr, vars);
-            if (expanded_var == NULL)
-            {
-                free(toadd);
-                return NULL;
-            }
-            if (strlen(expanded_var) == 0)
-            {
-                free(expanded_var);
+
+            char *expanded = expand_var(&oldstr, vars);
+            if (expanded == NULL){
+                free(expanded);
                 *new_a = '$';
-                new_a++;
                 continue;
             }
-            while (*expanded_var != '\0')
-            {
-                *new_a = *expanded_var;
+            for (size_t i = 0; i < strlen(expanded); i++){
+                *new_a = expanded[i];
                 new_a++;
-                expanded_var++;
             }
+            free(expanded);
             continue;
         }
-
         if (escaped == 1)
             escaped = 0;
-
         *new_a = *oldstr;
         new_a++;
         oldstr++;

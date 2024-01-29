@@ -68,7 +68,6 @@ bool hash_map_insert(struct hash_map *hash_map,char *key, char *value,
         if (strcmp(actu->key, key) == 0)
         {
             free(actu->value);
-            free(key);
             key = actu->key;
             actu->value = value;
             *updated = true;
@@ -178,6 +177,8 @@ bool hash_map_remove(struct hash_map *hash_map, char *key)
                 if (prec == NULL)
                 {
                     hash_map->data[i] = actu->next;
+                    free(actu->key);
+                    free(actu->value);
                     free(actu);
                     res = true;
                     break;
@@ -186,6 +187,8 @@ bool hash_map_remove(struct hash_map *hash_map, char *key)
                 {
                     // Si il n'est pas le premier element...
                     prec->next = actu->next;
+                    free(actu->key);
+                    free(actu->value);
                     free(actu);
                     res = true;
                     break;

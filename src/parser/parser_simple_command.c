@@ -30,7 +30,7 @@ struct simple_command *create_simple_command(struct lexer *lexer)
 {
     struct simple_command *new = malloc(sizeof(struct simple_command));
     char **str = malloc(sizeof(char *) * 2);
-    char *temp = malloc(strlen(lexer->current_tok.value) + 1);
+    char *temp = malloc(128);
 
     strcpy(temp, lexer->current_tok.value);
     str[0] = temp;

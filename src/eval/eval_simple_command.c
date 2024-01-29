@@ -9,6 +9,44 @@
 #include "../misc/expansions/expand.h"
 #include "eval.h"
 
+char *my_itoa(int value, char *s)
+{
+    if (value == 0)
+    {
+        s[0] = '0';
+        s[1] = '\0';
+        return s;
+    }
+    int digits = 0;
+
+    int cp_value = value;
+
+    if (value < 0)
+    {
+        cp_value *= (-1);
+        *s = '-';
+        digits++;
+        value *= (-1);
+    }
+
+    while (cp_value != 0)
+    {
+        digits++;
+        cp_value /= 10;
+    }
+    s[digits] = '\0';
+    digits--;
+    int val = value;
+    while (val != 0)
+    {
+        int unite = val % 10;
+        s[digits] = unite + '0';
+        val = val / 10;
+        digits--;
+    }
+
+    return s;
+}
 int execute_command(struct simple_command *com, struct hash_map *vars)
 {
     int ret = -1;
@@ -47,10 +85,9 @@ int execute_command(struct simple_command *com, struct hash_map *vars)
             }
         }
     }
-
-    if (ret >= 0)
-        return ret;
-    return 2;
+    ret = (ret >= 0) ? ret : 2;
+    my_itoa(ret, hash_map_get(vars, "?"));
+    return ret;
 }
 
 int create_pid(struct list_item *temp)
