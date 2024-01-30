@@ -16,7 +16,7 @@ int my_cd(char **argv, struct hash_map *vars)
         dir = home;
     }
     char *old_pwd = calloc(128, 1);
-    old_pwd = getcwd(old_pwd, 128);
+    strcpy(old_pwd, getenv("PWD"));
     int is_t = 0;
     if (strcmp(dir, "-") == 0)
     {
@@ -31,7 +31,7 @@ int my_cd(char **argv, struct hash_map *vars)
     if (chdir(dir) == 0)
     {
         char *pwd = calloc(128, 1);
-        pwd = getcwd(pwd, 128);
+        strcpy(pwd, getenv("PWD"));
         // Update OLDPWD and PWD variable in the hash map
         bool updated;
         hash_map_remove(vars, "OLDPWD");
