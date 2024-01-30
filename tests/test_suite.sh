@@ -1167,3 +1167,42 @@ else
 fi
 
 rm -fr file.txt ref1 ref3 res1 res3 script.sh toto input ref ref2 res res2 script
+
+#TEST 109
+echo -e "$BLEU Test 109 $NEUTRE // Multiple pipe with command after"
+res=$($SRCBIN -c " echo "Hello" | tr o a | rev | cut -c 2-5 ; echo yes")
+expected=$( bash --posix -c " echo "Hello" | tr o a | rev | cut -c 2-5 ; echo yes")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 109: Valide $NEUTRE"
+else
+    echo -e  "$ROUGE Test 109: Non Valide $NEUTRE"
+fi
+
+#TEST 110
+echo -e "$BLEU Test 110 $NEUTRE // pipe and redir 1"
+
+$SRCBIN -c " echo "Hello" |  > res tr o a "
+bash --posix -c " echo "Hello" |  > ref tr o a "
+
+res=$(cat res)
+expected=$(cat ref)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 110: Valide $NEUTRE"
+else
+    echo -e  "$ROUGE Test 110: Non Valide $NEUTRE"
+fi
+
+#TEST 111
+echo -e "$BLEU Test 111 $NEUTRE // pipe and redir 2"
+
+$SRCBIN -c " echa 2>&1 | cat > res "
+
+res=$(cat res)
+expected="42sh: echa: command not found"
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 111: Valide $NEUTRE"
+else
+    echo -e  "$ROUGE Test 111: Non Valide $NEUTRE"
+fi
+
+

@@ -55,18 +55,21 @@ struct pif
     struct ast *cond;
     struct ast *then;
     struct ast *elif;
+    struct list *redir_list;
 };
 
 struct pwhile
 {
     struct ast *cond;
     struct ast *pdo;
+    struct list *redir_list;
 };
 
 struct puntil
 {
     struct ast *cond;
     struct ast *pdo;
+    struct list *redir_list;
 };
 
 struct list

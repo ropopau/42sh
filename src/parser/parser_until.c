@@ -10,6 +10,7 @@ struct puntil *create_until(void)
     struct puntil *new = malloc(sizeof(struct puntil));
     new->cond = NULL;
     new->pdo = NULL;
+    new->redir_list = create_list();
     return new;
 }
 
@@ -27,5 +28,6 @@ void free_until(struct puntil *puntil)
         free_compound_list(puntil->pdo->cat.u_co_list);
         free(puntil->pdo);
     }
+    free_list(puntil->redir_list);
     free(puntil);
 }

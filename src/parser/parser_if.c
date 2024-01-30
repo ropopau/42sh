@@ -11,6 +11,7 @@ struct pif *create_if(void)
     new->cond = NULL;
     new->then = NULL;
     new->elif = NULL;
+    new->redir_list = create_list();
     return new;
 }
 
@@ -36,5 +37,6 @@ void free_if(struct pif *pif)
             free_if(pif->elif->cat.u_if);
         free(pif->elif);
     }
+    free_list(pif->redir_list);
     free(pif);
 }

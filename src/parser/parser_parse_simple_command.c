@@ -36,16 +36,56 @@ void set_to_hash(struct varlist *varlist, struct hash_map *vars)
     }
 }
 
-enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer,
-                                        struct hash_map *vars)
+
+
+
+void append_temp_list(struct list * temp_list, struct simple_command *new)
+{
+    if(temp_list-> head == NULL)
+        return;
+    struct list_item * temp = temp_list->head;
+    while(temp != NULL)
+    {
+        append_list(new->redir_list,temp->item);
+        struct list_item * free_temp = temp;
+        temp = temp->next;
+        free(free_temp);
+    }
+}
+
+
+
+
+
+
+
+
+enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer, struct hash_map *vars)
 {
     struct token token = lexer_peek(lexer);
     struct varlist *varlist = create_varlist();
 
-    if (parse_prefix(res, lexer, varlist) == PARSER_OK)
-    {}
-    while (parse_prefix(res, lexer, varlist) == PARSER_OK)
-    {}
+    struct list * temp_list = create_list();
+
+    struct ast * first_prefix = NULL;
+    if (parse_prefix(&first_prefix, lexer, varlist) == PARSER_OK)
+    {
+        if(first_prefix->type == u_redir)
+        {
+            append_list(temp_list,first_prefix);
+        }
+    }
+    struct ast * temp_prefix = NULL;
+    while (parse_prefix(&temp_prefix, lexer, varlist) == PARSER_OK)
+    {
+
+        if(first_prefix->type == u_redir)
+        {
+            append_list(temp_list,temp_prefix);
+            temp_prefix = NULL;
+        }
+
+    }
     token = lexer_peek(lexer);
     if (token.type == TOKEN_WORDS || token.type == TOKEN_NEGA)
     {
@@ -55,6 +95,8 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer,
         struct ast *temp = ast_new(u_simple_command);
         *res = temp;
         struct simple_command *new = create_simple_command(lexer);
+        append_temp_list(temp_list,new);
+        free(temp_list);
         (*res)->cat.u_simple_command = new;
         (*res)->type = u_simple_command;
         while (parse_element(res, lexer) == PARSER_OK)
@@ -67,7 +109,9 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer,
         }
         return PARSER_OK;
     }
-    *res = ast_new(u_assign);
+
+    free(temp_list);
+    *res = first_prefix;
     set_to_hash(varlist, vars);
     free_varlist(varlist, 1);
     return PARSER_OK;

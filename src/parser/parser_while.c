@@ -10,6 +10,7 @@ struct pwhile *create_while(void)
     struct pwhile *new = malloc(sizeof(struct pwhile));
     new->cond = NULL;
     new->pdo = NULL;
+    new->redir_list = create_list();
     return new;
 }
 
@@ -27,5 +28,6 @@ void free_while(struct pwhile *pwhile)
         free_compound_list(pwhile->pdo->cat.u_co_list);
         free(pwhile->pdo);
     }
+    free_list(pwhile->redir_list);
     free(pwhile);
 }

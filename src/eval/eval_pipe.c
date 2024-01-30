@@ -72,7 +72,7 @@ int exec_pipe(struct list *list, struct hash_map *vars)
             close(new_pipe[1]);
 
             ret = execute_by_type(temp, vars);
-            return ret;
+            exit(ret);
         }
         else
         {
