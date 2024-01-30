@@ -1245,3 +1245,123 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 114: Non Valide $NEUTRE"
 fi
+
+#TEST 115
+echo -e "$BLEU Test 115 $NEUTRE // variable_*"
+res=$($SRCBIN -c 'echo $* toto titi tata')
+expected=$(bash --posix -c 'echo $* toto titi tata')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 115: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 115: Non Valide $NEUTRE"
+fi
+
+#TEST 116
+echo -e "$BLEU Test 116 $NEUTRE // variable_?_1"
+res=$($SRCBIN -c 'echo toto; echo $?')
+expected=$(bash --posix -c 'echo toto; echo $?')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 116: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 116: Non Valide $NEUTRE"
+fi
+
+#TEST 117
+echo -e "$BLEU Test 117 $NEUTRE // variable_?_2"
+res=$($SRCBIN -c 'false; echo $?')
+expected=$(bash --posix -c 'false; echo $?')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 117: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 117: Non Valide $NEUTRE"
+fi
+
+#TEST 118
+echo -e "$BLEU Test 118 $NEUTRE // variable_?_8"
+res=$($SRCBIN -c 'echa; echo $?')
+expected=$(bash --posix -c 'echa; echo $?')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 118: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 118: Non Valide $NEUTRE"
+fi
+
+#TEST 119
+echo -e "$BLEU Test 119 $NEUTRE // variable_$"
+res=$($SRCBIN -c 'echo $$')
+expected=$(bash --posix -c 'echo $$')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 119: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 119: Non Valide $NEUTRE"
+fi
+
+#TEST 120
+echo -e "$BLEU Test 120 $NEUTRE // variable_n_1"
+res=$($SRCBIN -c 'echo $1' toto tata)
+expected=$(bash --posix -c 'echo $1' toto tata)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 120: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 120: Non Valide $NEUTRE"
+fi
+
+#TEST 121
+echo -e "$BLEU Test 121 $NEUTRE // variable_n_2"
+res=$($SRCBIN -c 'echo ${10}' toto tata 1 2 3 4 5 6 7 8 9)
+expected=$(bash --posix -c 'echo ${10}' toto tata 1 2 3 4 5 6 7 8 9)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 121: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 121: Non Valide $NEUTRE"
+fi
+
+#TEST 122
+echo -e "$BLEU Test 122 $NEUTRE // variable_#"
+res=$($SRCBIN -c 'echo $#' toto tata 1 2 3 4 5 6 7 8 9)
+expected=$(bash --posix -c 'echo $#' toto tata 1 2 3 4 5 6 7 8 9)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 122: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 122: Non Valide $NEUTRE"
+fi
+
+#TEST 123
+echo -e "$BLEU Test 123 $NEUTRE // variable_#"
+res=$($SRCBIN -c 'echo $#' toto tata 1 2 3 4 5 6 7 8 9)
+expected=$(bash --posix -c 'echo $#' toto tata 1 2 3 4 5 6 7 8 9)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 122: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 122: Non Valide $NEUTRE"
+fi
+
+#TEST 124
+echo -e "$BLEU Test 124 $NEUTRE // variable_UID"
+res=$($SRCBIN -c 'echo $UID')
+expected=$(bash --posix -c 'echo $UID')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 124: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 124: Non Valide $NEUTRE"
+fi
+
+#TEST 125
+echo -e "$BLEU Test 125 $NEUTRE // variable_PWD"
+res=$($SRCBIN -c 'echo $PWD')
+expected=$(bash --posix -c 'echo $PWD')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 125: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 125: Non Valide $NEUTRE"
+fi
+
+#TEST 126
+echo -e "$BLEU Test 126 $NEUTRE // variable_OLDPWD"
+res=$($SRCBIN -c 'echo $OLDPWD')
+expected=$(bash --posix -c 'echo $OLDPWD')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 126: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 126: Non Valide $NEUTRE"
+fi
