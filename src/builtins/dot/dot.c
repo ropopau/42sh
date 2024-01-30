@@ -37,7 +37,7 @@ static int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
     FILE *f = NULL;
     if (ok == NULL)
-        f = create_input(argc, argv);
+        f = create_input(argc, argv, vars);
     else
         f = ok;
     if (f == NULL)
