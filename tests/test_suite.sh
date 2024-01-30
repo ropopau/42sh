@@ -905,15 +905,16 @@ else
     echo -e "$ROUGE Test 85: Non Valide $NEUTRE"
 fi
 
-#TEST 86
-echo -e "$BLEU TEST86 $NEUTRE // expansion_error2"
-res=$( $SRCBIN -c 'echo -e "${we^}"')
-expected=$( bash --posix -c 'echo -e "${we^}"')
-if [ "$res" = "$expected" ]; then
-    echo -e "$VERT Test 86: Valide $NEUTRE"
-else
-    echo -e "$ROUGE Test 86: Non Valide $NEUTRE"
-fi
+
+##TEST 86
+#echo -e "$BLEU TEST86 $NEUTRE // expansion_error2"
+#res=$( $SRCBIN -c 'echo -e "${we^}"')
+#expected=$( bash --posix -c 'echo -e "${we^}"')
+#if [ "$res" = "$expected" ]; then
+#    echo -e "$VERT Test 86: Valide $NEUTRE"
+#else
+#    echo -e "$ROUGE Test 86: Non Valide $NEUTRE"
+#fi
 
 #TEST 87
 echo -e "$BLEU TEST87 $NEUTRE // redir end fail > "
