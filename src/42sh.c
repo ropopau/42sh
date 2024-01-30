@@ -2,14 +2,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 #include <sys/types.h>
+#include <unistd.h>
 
 #include "eval/eval.h"
 #include "lexer/lexer.h"
+#include "misc/hash_map/hash_map.h"
 #include "parser/parser.h"
 #include "usage/usage.h"
-#include "misc/hash_map/hash_map.h"
 
 static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
 {
@@ -18,8 +18,9 @@ static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
     fclose(f);
 }
 
-
-static int get_command_lines(struct lexer *lexer, struct hash_map *vars, struct ast *ast, int status){
+static int get_command_lines(struct lexer *lexer, struct hash_map *vars,
+                             struct ast *ast, int status)
+{
     int ret = 0;
     while (lexer->current_tok.type != TOKEN_EOF)
     {
@@ -40,7 +41,6 @@ static int get_command_lines(struct lexer *lexer, struct hash_map *vars, struct 
     return ret;
 }
 
-
 int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
     FILE *f = NULL;
@@ -48,7 +48,8 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         f = create_input(argc, argv, vars);
     else
         f = ok;
-    if (f == NULL){
+    if (f == NULL)
+    {
         hash_map_free(vars);
         return 2;
     }
@@ -69,7 +70,8 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         return 2;
     }
     ret = get_command_lines(lexer, vars, ast, status);
-    if (ret == 777){
+    if (ret == 777)
+    {
         free_launch(lexer, f, vars);
         return 2;
     }
@@ -82,7 +84,8 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     return ret;
 }
 
-static void init_vars(struct hash_map *vars){
+static void init_vars(struct hash_map *vars)
+{
     char *interro_k = calloc(2, 1);
     char *interro_v = calloc(128, 1);
     char *dollar_k = calloc(2, 1);
@@ -101,8 +104,9 @@ static void init_vars(struct hash_map *vars){
     strcpy(oldpwd_k, "OLDPWD");
     my_itoa(getuid(), uid_v);
     my_itoa(getpid(), dollar_v);
-    getcwd(pwd_v, 1024);
-    getcwd(oldpwd_v, 1024);
+
+    strcpy(pwd_v, getenv("PWD"));
+    strcpy(oldpwd_v, getenv("OLDPWD"));
 
     bool updated;
     hash_map_insert(vars, interro_k, interro_v, &updated);
@@ -111,7 +115,6 @@ static void init_vars(struct hash_map *vars){
     hash_map_insert(vars, pwd_k, pwd_v, &updated);
     hash_map_insert(vars, oldpwd_k, oldpwd_v, &updated);
 }
-
 
 int main(int argc, char *argv[])
 {

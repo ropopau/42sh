@@ -1,16 +1,19 @@
- #define _POSIX_C_SOURCE  200809L
+#define _POSIX_C_SOURCE 200809L
 
 #include <stdio.h>
 #include <string.h>
-#include "../misc/hash_map/hash_map.h"
+
 #include "../eval/eval.h"
+#include "../misc/hash_map/hash_map.h"
 
 // min = 2 ou 3
-static void n_args(int min, int max, char **argv, struct hash_map *vars){
+static void n_args(int min, int max, char **argv, struct hash_map *vars)
+{
     int decalage = min;
 
     bool updated;
-    for (int i = min; i < max; i++){
+    for (int i = min; i < max; i++)
+    {
         char *key = calloc(16, 1);
         char *value = calloc(128, 1);
         my_itoa(i - decalage, key);
@@ -20,12 +23,12 @@ static void n_args(int min, int max, char **argv, struct hash_map *vars){
     char *key_nb = calloc(16, 1);
     char *val_nb = calloc(128, 1);
     key_nb[0] = '#';
-    my_itoa(max - decalage, val_nb);
+    int size = max - 1 - decalage;
+    if (size < 0)
+        size = 0;
+    my_itoa(size, val_nb);
     hash_map_insert(vars, key_nb, val_nb, &updated);
 }
-
-
-
 
 FILE *create_input(int argc, char *argv[], struct hash_map *vars)
 {
@@ -41,11 +44,12 @@ FILE *create_input(int argc, char *argv[], struct hash_map *vars)
             n_args(3, argc, argv, vars);
             return file;
         }
-        else{
-            if ((file = fopen(argv[1], "r")) == NULL) 
+        else
+        {
+            if ((file = fopen(argv[1], "r")) == NULL)
             {
                 // Invalid File
-                fprintf(stderr,"Error: Usage Invalid file\n");
+                fprintf(stderr, "Error: Usage Invalid file\n");
                 return NULL;
             }
             n_args(2, argc, argv, vars);
@@ -60,6 +64,6 @@ FILE *create_input(int argc, char *argv[], struct hash_map *vars)
     // Invalid Usage
 
 error:
-    fprintf(stderr,"Error: Usage 42sh [OPTIONS] [SCRIPT] [ARGUMENTS ...]\n");
+    fprintf(stderr, "Error: Usage 42sh [OPTIONS] [SCRIPT] [ARGUMENTS ...]\n");
     return NULL;
 }

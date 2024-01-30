@@ -240,14 +240,35 @@ int execute_simple_command(struct simple_command *com, struct hash_map *vars)
     if (com->args[0] != NULL)
     {
         int i = 0;
+        int nb_null = 0;
         while (com->args[i] != NULL)
         {
             char *toadd = expand(com->args[i], vars);
-
             free(com->args[i]);
-            com->args[i] = toadd;
+            if (strlen(toadd) == 0)
+            {
+                nb_null++;
+                free(toadd);
+                com->args[i] = NULL;
+            }
+            else
+                com->args[i] = toadd;
             i++;
         }
+        char **new_args = calloc(com->taille - nb_null, sizeof(char *));
+        int ind_new = 0;
+        for (size_t j = 0; j < com->taille; j++)
+        {
+            if (com->args[j] != NULL)
+            {
+                new_args[ind_new] = com->args[j];
+                ind_new++;
+            }
+        }
+        free(com->args);
+        com->args = new_args;
+        com->taille = com->taille - nb_null;
+
         if (com->redir_list->head != NULL)
         {
             return execute_redir(com, vars);

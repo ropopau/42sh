@@ -1,6 +1,4 @@
 
-#include "eval.h"
-
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,9 +7,9 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "eval.h"
+
 int co_list_execute_command(struct co_list *list, struct hash_map *vars);
-
-
 
 int co_list_create_pid(struct list_item *temp)
 {
@@ -119,7 +117,8 @@ int *co_list_create_tableau_pid_ionumber(struct co_list *co_list)
 int co_list_execute_redir(struct co_list *co_list, struct hash_map *vars)
 {
     struct list *list = co_list->redir_list;
-    int *tableau_pid = co_list_create_tableau_pid(co_list); // tableau des pids des fichiers
+    int *tableau_pid =
+        co_list_create_tableau_pid(co_list); // tableau des pids des fichiers
     if (tableau_pid == NULL)
     {
         return 1;
@@ -158,22 +157,15 @@ int co_list_execute_redir(struct co_list *co_list, struct hash_map *vars)
     return ret;
 }
 
-
-
-
-
 int execute_compound_list(struct co_list *list, struct hash_map *vars)
 {
-
-    if(list->redir_list->head != NULL)
+    if (list->redir_list->head != NULL)
     {
-        return co_list_execute_redir(list,vars);
+        return co_list_execute_redir(list, vars);
     }
     else
-        return co_list_execute_command(list,vars);
+        return co_list_execute_command(list, vars);
 }
-
-
 
 int co_list_execute_command(struct co_list *list, struct hash_map *vars)
 {

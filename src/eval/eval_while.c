@@ -1,7 +1,3 @@
-#include "eval.h"
-
-
-
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,8 +6,9 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "eval.h"
 
-int while_execute_command(struct pwhile *pwhile,struct hash_map *vars);
+int while_execute_command(struct pwhile *pwhile, struct hash_map *vars);
 
 int while_create_pid(struct list_item *temp)
 {
@@ -119,7 +116,8 @@ int *while_create_tableau_pid_ionumber(struct pwhile *pwhile)
 int while_execute_redir(struct pwhile *pwhile, struct hash_map *vars)
 {
     struct list *list = pwhile->redir_list;
-    int *tableau_pid = while_create_tableau_pid(pwhile); // tableau des pids des fichiers
+    int *tableau_pid =
+        while_create_tableau_pid(pwhile); // tableau des pids des fichiers
     if (tableau_pid == NULL)
     {
         return 1;
@@ -160,12 +158,12 @@ int while_execute_redir(struct pwhile *pwhile, struct hash_map *vars)
 
 int execute_while(struct pwhile *pwhile, struct hash_map *vars)
 {
-    if(pwhile->redir_list->head != NULL)
+    if (pwhile->redir_list->head != NULL)
     {
-        return while_execute_redir(pwhile,vars);
+        return while_execute_redir(pwhile, vars);
     }
     else
-        return while_execute_command(pwhile,vars);
+        return while_execute_command(pwhile, vars);
 }
 
 int while_execute_command(struct pwhile *pwhile, struct hash_map *vars)

@@ -5,6 +5,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
 #include "eval.h"
 
 int redir_list_create_pid(struct list_item *temp)
@@ -112,13 +113,14 @@ int *redir_list_create_tableau_pid_ionumber(struct list *redir_list)
 int execute_redir_list(struct list *redir_list)
 {
     struct list *list = redir_list;
-    int *tableau_pid = redir_list_create_tableau_pid(redir_list); // tableau des pids des fichiers
+    int *tableau_pid = redir_list_create_tableau_pid(
+        redir_list); // tableau des pids des fichiers
     if (tableau_pid == NULL)
     {
         return 1;
     }
-    int *tableau_pid_ionumber =
-        redir_list_create_tableau_pid_ionumber(redir_list); // tableau des pids des io
+    int *tableau_pid_ionumber = redir_list_create_tableau_pid_ionumber(
+        redir_list); // tableau des pids des io
     int *tableau_save = redir_list_create_tableau_save(
         redir_list, tableau_pid_ionumber); // tableau pour save pid des io
     struct list_item *temp = list->head;

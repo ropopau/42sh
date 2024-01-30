@@ -107,7 +107,6 @@ struct simple_command
     struct list *redir_list;
 };
 
-
 struct ast
 {
     union u_ast

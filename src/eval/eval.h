@@ -24,6 +24,5 @@ int execute_pipe(struct list *list, struct hash_map *vars);
 int execute_and_or(struct and_or *and_or, struct hash_map *vars);
 int execute_redir_list(struct list *redir_list);
 
-
 char *my_itoa(int value, char *s);
 #endif // EVAL_H

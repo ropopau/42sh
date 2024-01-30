@@ -1,8 +1,9 @@
-#include "lexer.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "lexer.h"
 
 // Verifie si la concatenation du mot actuel et le nouveau caractere forme aussi
 // un operateur/redirection
@@ -218,8 +219,8 @@ static int is_nb(char *str)
     return 1;
 }
 
-
-int set_start(struct lexer *lexer, int *new_word){
+int set_start(struct lexer *lexer, int *new_word)
+{
     char actu = lexer->input[lexer->pos];
     if (*new_word == 1)
     {
@@ -254,7 +255,8 @@ int set_start(struct lexer *lexer, int *new_word){
     return 0;
 }
 
-int set_redir(struct lexer *lexer){
+int set_redir(struct lexer *lexer)
+{
     char actu = lexer->input[lexer->pos];
     if (lexer->current_tok.type == TOKEN_REDIR)
     {
@@ -270,8 +272,8 @@ int set_redir(struct lexer *lexer){
             if (is_nb(lexer->current_tok.value))
             {
                 lexer->current_tok.type = TOKEN_REDIR;
-                lexer->current_tok
-                    .value[strlen(lexer->current_tok.value)] = actu;
+                lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+                    actu;
                 lexer->pos++;
                 return 2;
             }
@@ -290,8 +292,8 @@ int set_redir(struct lexer *lexer){
     return 0;
 }
 
-int set_oper(struct lexer *lexer){
-
+int set_oper(struct lexer *lexer)
+{
     char actu = lexer->input[lexer->pos];
     if (lexer->current_tok.type == TOKEN_OP)
     {
@@ -311,12 +313,13 @@ int set_oper(struct lexer *lexer){
     return 0;
 }
 
-int set_stats(struct lexer *lexer){
+int set_stats(struct lexer *lexer)
+{
     char actu = lexer->input[lexer->pos];
-    int is_quoted = lexer->is_backslashed 
-        || lexer->is_quoted_simple 
+    int is_quoted = lexer->is_backslashed || lexer->is_quoted_simple
         || lexer->is_quoted_double;
-    if (actu == '\\' || actu == '\'' || actu == '\"'){
+    if (actu == '\\' || actu == '\'' || actu == '\"')
+    {
         if (is_quoted)
         {
             if (actu == '\\')
@@ -349,15 +352,16 @@ int set_stats(struct lexer *lexer){
     return 0;
 }
 
-int set_spe1(struct lexer *lexer){
+int set_spe1(struct lexer *lexer)
+{
     char actu = lexer->input[lexer->pos];
     if (actu == '!')
     {
-        char *val = calloc(2,1);
+        char *val = calloc(2, 1);
         val[0] = actu;
         enum token_type typesneg = TOKEN_NEGA;
         struct token neg = new_tok(typesneg, val);
-        addfront_free(lexer,neg);
+        addfront_free(lexer, neg);
         lexer->temp_tok = neg;
         if (lexer->current_tok.type == TOKEN_EMPTY)
             return 2;
@@ -378,7 +382,8 @@ int set_spe1(struct lexer *lexer){
     {
         if (endofexp(lexer))
             return 2;
-        else{
+        else
+        {
             lexer->current_tok = new_tok(TOKEN_ERROR, NULL);
             return 1;
         }
@@ -390,31 +395,35 @@ int set_spe1(struct lexer *lexer){
             return 2;
         is_spe(lexer);
         return 1;
-    }    
+    }
     return 0;
 }
 
-int set_spe2(struct lexer *lexer){
+int set_spe2(struct lexer *lexer)
+{
     char actu = lexer->input[lexer->pos];
-    if (actu == '(' || actu == ')'){
-        if (lexer->current_tok.type != TOKEN_EMPTY){
-            if (actu == ')'){
+    if (actu == '(' || actu == ')')
+    {
+        if (lexer->current_tok.type != TOKEN_EMPTY)
+        {
+            if (actu == ')')
+            {
                 char *par1 = calloc(128, 1);
-                par1[0] = (actu == ')') ?  ')' : '(';
+                par1[0] = (actu == ')') ? ')' : '(';
                 enum token_type t = (actu == ')') ? TOKEN_PAR_F : TOKEN_PAR_O;
                 lexer->temp_tok = new_tok(t, par1);
                 addfront_free(lexer, lexer->temp_tok);
                 lexer->pos++;
                 return 1;
-                
             }
-            else{
+            else
+            {
                 lexer->current_tok = new_tok(TOKEN_ERROR, NULL);
                 return 1;
             }
         }
         char *par1 = calloc(128, 1);
-        par1[0] = (actu == ')') ?  ')' : '(';
+        par1[0] = (actu == ')') ? ')' : '(';
         enum token_type t = (actu == ')') ? TOKEN_PAR_F : TOKEN_PAR_O;
         lexer->current_tok = new_tok(t, par1);
         addfront_free(lexer, lexer->current_tok);
@@ -435,11 +444,12 @@ int set_spe2(struct lexer *lexer){
         is_spe(lexer);
         return 1;
     }
-    
+
     return 0;
 }
 
-void set_new(struct lexer *lexer){
+void set_new(struct lexer *lexer)
+{
     char *val = calloc(10001, 1);
     val[0] = lexer->input[lexer->pos];
     struct token new2 = new_tok(TOKEN_WORDS, val);

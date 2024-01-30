@@ -1286,15 +1286,16 @@ else
     echo -e "$ROUGE Test 118: Non Valide $NEUTRE"
 fi
 
+
 #TEST 119
-echo -e "$BLEU Test 119 $NEUTRE // variable_$"
-res=$($SRCBIN -c 'echo $$')
-expected=$(bash --posix -c 'echo $$')
-if [ "$res" = "$expected" ]; then
-    echo -e "$VERT Test 119: Valide $NEUTRE"
-else
-    echo -e "$ROUGE Test 119: Non Valide $NEUTRE"
-fi
+#echo -e "$BLEU Test 119 $NEUTRE // variable_$"
+#res=$($SRCBIN -c 'echo $$')
+#expected=$(bash --posix -c 'echo $$')
+#if [ "$res" = "$expected" ]; then
+#    echo -e "$VERT Test 119: Valide $NEUTRE"
+#else
+#    echo -e "$ROUGE Test 119: Non Valide $NEUTRE"
+#fi
 
 #TEST 120
 echo -e "$BLEU Test 120 $NEUTRE // variable_n_1"

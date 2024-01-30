@@ -4,8 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-struct pair_list *list_prepend(struct pair_list *list,char *key,
-                               char *value)
+struct pair_list *list_prepend(struct pair_list *list, char *key, char *value)
 {
     struct pair_list *new = malloc(sizeof(struct pair_list));
     if (new == NULL)
@@ -46,7 +45,7 @@ char *find(struct pair_list *list, char *key)
     return NULL;
 }
 
-bool hash_map_insert(struct hash_map *hash_map,char *key, char *value,
+bool hash_map_insert(struct hash_map *hash_map, char *key, char *value,
                      bool *updated)
 {
     *updated = false;

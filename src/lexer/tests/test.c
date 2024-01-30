@@ -787,7 +787,6 @@ Test(parse_input, parse_redir1)
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
     struct token token2 = parse_input_for_tok(lexer);
-    
 
     size_t act = 10;
     size_t exp = lexer->pos;
@@ -846,7 +845,6 @@ Test(parse_input, parse_redir3)
                  act_type, exp_type);
     lexer_free(lexer);
 }
-
 
 Test(parse_input, parse_simple_nb)
 {
@@ -937,7 +935,7 @@ Test(parse_input, parse_redir5)
     size_t exp3 = lexer->pos;
     size_t act_type3 = TOKEN_WORDS;
     size_t exp_type3 = token3.type;
-    
+
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
                  act_type, exp_type);
@@ -953,14 +951,14 @@ Test(parse_input, acc_pas_ok)
     FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token1 = parse_input_for_tok(lexer);
-    
+
     size_t act1 = 6;
     size_t exp1 = lexer->pos;
     size_t act_type1 = TOKEN_WORDS;
     size_t exp_type1 = token1.type;
-    
+
     struct token token2 = parse_input_for_tok(lexer);
-    
+
     size_t act2 = 11;
     size_t exp2 = lexer->pos;
     size_t act_type2 = TOKEN_WORDS;
@@ -981,14 +979,14 @@ Test(parse_input, acc_ok)
     FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token1 = parse_input_for_tok(lexer);
-    
+
     size_t act1 = 2;
     size_t exp1 = lexer->pos;
     size_t act_type1 = TOKEN_ACC_O;
     size_t exp_type1 = token1.type;
-    
+
     struct token token2 = parse_input_for_tok(lexer);
-    
+
     size_t act2 = 7;
     size_t exp2 = lexer->pos;
     size_t act_type2 = TOKEN_WORDS;
@@ -1008,28 +1006,28 @@ Test(parse_input, parent1)
     FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token1 = parse_input_for_tok(lexer);
-    
+
     size_t act1 = 1;
     size_t exp1 = lexer->pos;
     size_t act_type1 = TOKEN_PAR_O;
     size_t exp_type1 = token1.type;
-    
+
     struct token token2 = parse_input_for_tok(lexer);
-    
+
     size_t act2 = 5;
     size_t exp2 = lexer->pos;
     size_t act_type2 = TOKEN_WORDS;
     size_t exp_type2 = token2.type;
 
     struct token token3 = parse_input_for_tok(lexer);
-    
+
     size_t act3 = 6;
     size_t exp3 = lexer->pos;
     size_t act_type3 = TOKEN_PAR_F;
     size_t exp_type3 = token3.type;
 
     struct token token4 = parse_input_for_tok(lexer);
-    
+
     size_t act4 = 10;
     size_t exp4 = lexer->pos;
     size_t act_type4 = TOKEN_ERROR;

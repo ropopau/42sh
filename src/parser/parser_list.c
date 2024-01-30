@@ -46,7 +46,8 @@ void rec_free(struct varlist_item *items, int only)
     if (items == NULL)
         return;
     rec_free(items->next, only);
-    if (!only){
+    if (!only)
+    {
         free(items->key);
         free(items->value);
     }
@@ -138,8 +139,7 @@ void free_list(struct list *list)
             free_redir(temp->item->cat.u_redir);
         }
         else if (temp->item->type == u_assign)
-        {
-        }
+        {}
         else if (temp->item->type == u_redir_list)
         {
             free_list(temp->item->cat.u_redir_list);

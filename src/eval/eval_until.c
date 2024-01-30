@@ -1,5 +1,3 @@
-#include "eval.h"
-
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,9 +6,9 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "eval.h"
 
 int until_execute_command(struct puntil *puntil, struct hash_map *vars);
-
 
 int until_create_pid(struct list_item *temp)
 {
@@ -118,7 +116,8 @@ int *until_create_tableau_pid_ionumber(struct puntil *puntil)
 int until_execute_redir(struct puntil *puntil, struct hash_map *vars)
 {
     struct list *list = puntil->redir_list;
-    int *tableau_pid = until_create_tableau_pid(puntil); // tableau des pids des fichiers
+    int *tableau_pid =
+        until_create_tableau_pid(puntil); // tableau des pids des fichiers
     if (tableau_pid == NULL)
     {
         return 1;
@@ -159,13 +158,12 @@ int until_execute_redir(struct puntil *puntil, struct hash_map *vars)
 
 int execute_until(struct puntil *puntil, struct hash_map *vars)
 {
-
     if (puntil->redir_list->head != NULL)
     {
-        return until_execute_redir(puntil,vars);
+        return until_execute_redir(puntil, vars);
     }
     else
-        return until_execute_command(puntil,vars);
+        return until_execute_command(puntil, vars);
 }
 
 int until_execute_command(struct puntil *puntil, struct hash_map *vars)

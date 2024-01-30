@@ -1,5 +1,3 @@
-#include "eval.h"
-
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,8 +5,9 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
-int if_execute_command(struct pif *pif,struct hash_map *vars);
 
+#include "eval.h"
+int if_execute_command(struct pif *pif, struct hash_map *vars);
 
 int if_create_pid(struct list_item *temp)
 {
@@ -116,7 +115,8 @@ int *if_create_tableau_pid_ionumber(struct pif *pif)
 int if_execute_redir(struct pif *pif, struct hash_map *vars)
 {
     struct list *list = pif->redir_list;
-    int *tableau_pid = if_create_tableau_pid(pif); // tableau des pids des fichiers
+    int *tableau_pid =
+        if_create_tableau_pid(pif); // tableau des pids des fichiers
     if (tableau_pid == NULL)
     {
         return 1;
@@ -157,15 +157,15 @@ int if_execute_redir(struct pif *pif, struct hash_map *vars)
 
 int execute_if(struct pif *pif, struct hash_map *vars)
 {
-    if(pif->redir_list->head != NULL)
+    if (pif->redir_list->head != NULL)
     {
-        return if_execute_redir(pif,vars);
+        return if_execute_redir(pif, vars);
     }
     else
-        return if_execute_command(pif,vars);
+        return if_execute_command(pif, vars);
 }
 
-int if_execute_command(struct pif *pif,struct hash_map *vars)
+int if_execute_command(struct pif *pif, struct hash_map *vars)
 {
     if (execute_compound_list(pif->cond->cat.u_co_list, vars) == 0)
     {

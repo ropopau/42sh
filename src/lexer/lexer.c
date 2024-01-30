@@ -106,7 +106,8 @@ struct token parse_input_for_tok(struct lexer *lexer)
         if (res_end == 1)
             return lexer->current_tok;
         if (!lexer->is_backslashed && !lexer->is_quoted_simple
-            && !lexer->is_quoted_double){
+            && !lexer->is_quoted_double)
+        {
             int res1 = 0;
             res1 |= set_redir(lexer);
             if (res1 > 1)
