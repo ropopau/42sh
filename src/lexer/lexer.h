@@ -68,4 +68,16 @@ struct token lexer_peek(struct lexer *lexer);
  */
 struct token lexer_pop(struct lexer *lexer);
 
+struct token new_tok(enum token_type type, char *value);
+
+void addfront_free(struct lexer *lexer, struct token toadd);
+// FONCTIONS ANNEXES
+int set_start(struct lexer *, int *);
+int set_redir(struct lexer *);
+int set_oper(struct lexer *);
+int set_stats(struct lexer *);
+int set_spe1(struct lexer *);
+int set_spe2(struct lexer *);
+void set_new(struct lexer *lexer);
+
 #endif /* !LEXER_H */
