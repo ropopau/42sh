@@ -54,8 +54,21 @@ void append_temp_list(struct list * temp_list, struct simple_command *new)
 }
 
 
+struct ast * create_ast_bis(struct ast * first_prefix,struct list * temp_list,struct ast **res)
+{
+    if(first_prefix->type == u_assign)
+    {
+        *res = first_prefix;
+        free(temp_list);
+    }
+    if(first_prefix->type == u_redir)
+    {
+        *res = ast_new(u_redir_list);
 
-
+        (*res)->cat.u_redir_list = temp_list;
+    }
+    return *res;
+}
 
 
 
@@ -98,7 +111,6 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer, s
         append_temp_list(temp_list,new);
         free(temp_list);
         (*res)->cat.u_simple_command = new;
-        (*res)->type = u_simple_command;
         while (parse_element(res, lexer) == PARSER_OK)
         {}
         if (lexer->current_tok.type == TOKEN_REDIR)
@@ -109,9 +121,7 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer, s
         }
         return PARSER_OK;
     }
-
-    free(temp_list);
-    *res = first_prefix;
+    *res = create_ast_bis(first_prefix,temp_list,res);
     set_to_hash(varlist, vars);
     free_varlist(varlist, 1);
     return PARSER_OK;

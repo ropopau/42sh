@@ -10,6 +10,7 @@ libeval_a_SOURCES =  \
 					   eval_while.c \
 					   eval_until.c \
 					   eval_pipe.c \
+					   eval_redirection.c \
 					   eval_and_or.c
 libeval_a_CPPFLAGS = -I$(top_srcdir)/src
 

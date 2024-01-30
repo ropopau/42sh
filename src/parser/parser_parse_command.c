@@ -18,7 +18,7 @@ enum parser_status parse_command(struct ast **res, struct lexer *lexer,
 {
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_IF || token.type == TOKEN_WHILE
-        || token.type == TOKEN_UNTIL)
+        || token.type == TOKEN_UNTIL || token.type == TOKEN_ACC_O)
     {
         if (parse_shell_command(res, lexer, vars) == PARSER_OK)
         {
@@ -36,6 +36,10 @@ enum parser_status parse_command(struct ast **res, struct lexer *lexer,
                 else if((*res)->type == u_until)
                 {
                     append_list((*res)->cat.u_until->redir_list,temp_redir);
+                }
+                else if((*res)->type == u_co_list)
+                {
+                    append_list((*res)->cat.u_co_list->redir_list,temp_redir);
                 }
                 temp_redir = NULL;
             }

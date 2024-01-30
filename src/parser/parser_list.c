@@ -108,43 +108,43 @@ void free_list(struct list *list)
         if (temp->item->type == u_simple_command)
         {
             free_simple_command(temp->item->cat.u_simple_command);
-            free(temp->item);
+        }
+        else if (temp->item->type == u_co_list)
+        {
+            free_compound_list(temp->item->cat.u_co_list);
         }
         else if (temp->item->type == u_pipe)
         {
             free_list(temp->item->cat.u_pipe);
-            free(temp->item);
         }
         else if (temp->item->type == u_and_or)
         {
             free_and_or(temp->item->cat.u_and_or);
-            free(temp->item);
         }
         else if (temp->item->type == u_if)
         {
             free_if(temp->item->cat.u_if);
-            free(temp->item);
         }
         else if (temp->item->type == u_while)
         {
             free_while(temp->item->cat.u_while);
-            free(temp->item);
         }
         else if (temp->item->type == u_until)
         {
             free_until(temp->item->cat.u_until);
-            free(temp->item);
         }
         else if (temp->item->type == u_redir)
         {
             free_redir(temp->item->cat.u_redir);
-            free(temp->item);
         }
         else if (temp->item->type == u_assign)
         {
-            free(temp->item);
         }
-
+        else if (temp->item->type == u_redir_list)
+        {
+            free_list(temp->item->cat.u_redir_list);
+        }
+        free(temp->item);
         struct list_item *temp_free = temp->next;
         free(temp);
         temp = temp_free;

@@ -22,11 +22,19 @@ enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer,
         lexer_pop(lexer);
         nega = ast_new(u_nega);
     }
+    token = lexer_peek(lexer);
     if (parse_command(&ltemp, lexer, vars) == PARSER_OK)
     {
         *res = ast_new(u_pipe);
         struct list *new = create_list();
-        new->neg = nega;
+        if (nega != NULL && token.type != TOKEN_NEGA)
+        {
+            new->neg = nega;
+        }
+        else if (nega != NULL)
+        {
+            free(nega);
+        }
         (*res)->cat.u_pipe = new;
         (*res)->type = u_pipe;
         append_list(new, ltemp);

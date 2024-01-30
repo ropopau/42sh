@@ -22,6 +22,7 @@ int execute_until(struct puntil *puntil, struct hash_map *vars);
 int execute_compound_list(struct co_list *list, struct hash_map *vars);
 int execute_pipe(struct list *list, struct hash_map *vars);
 int execute_and_or(struct and_or *and_or, struct hash_map *vars);
+int execute_redir_list(struct list *redir_list);
 
 
 char *my_itoa(int value, char *s);

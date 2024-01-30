@@ -10,6 +10,7 @@ struct co_list *create_co_list(void)
     struct co_list *new = malloc(sizeof(struct co_list));
     new->size = 0;
     new->head = NULL;
+    new->redir_list = create_list();
     return new;
 }
 
@@ -72,5 +73,6 @@ void free_compound_list(struct co_list *list)
         free(temp);
         temp = temp_free;
     }
+    free_list(list->redir_list);
     free(list);
 }

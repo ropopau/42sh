@@ -353,8 +353,11 @@ int set_spe1(struct lexer *lexer){
     char actu = lexer->input[lexer->pos];
     if (actu == '!')
     {
+        char *val = calloc(2,1);
+        val[0] = actu;
         enum token_type typesneg = TOKEN_NEGA;
-        struct token neg = new_tok(typesneg, NULL);
+        struct token neg = new_tok(typesneg, val);
+        addfront_free(lexer,neg);
         lexer->temp_tok = neg;
         if (lexer->current_tok.type == TOKEN_EMPTY)
             return 2;

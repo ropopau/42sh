@@ -28,7 +28,8 @@ enum ast_type
     u_while,
     u_until,
     u_and_or,
-    u_assign
+    u_assign,
+    u_redir_list
 };
 
 struct redir
@@ -42,6 +43,7 @@ struct co_list
 {
     struct co_list_item *head;
     size_t size;
+    struct list *redir_list;
 };
 
 struct co_list_item
@@ -105,6 +107,7 @@ struct simple_command
     struct list *redir_list;
 };
 
+
 struct ast
 {
     union u_ast
@@ -118,6 +121,7 @@ struct ast
         struct pwhile *u_while;
         struct puntil *u_until;
         struct and_or *u_and_or;
+        struct list *u_redir_list;
     } cat;
     enum ast_type type;
 };
