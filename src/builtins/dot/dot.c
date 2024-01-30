@@ -33,7 +33,7 @@ static int get_command_lines(struct lexer *lexer, struct hash_map *vars,
     return ret;
 }
 
-int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
+static int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
     FILE *f = NULL;
     if (ok == NULL)
@@ -75,6 +75,7 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     free_launch(lexer, f);
     return ret;
 }
+
 int dot(char *file, struct hash_map *vars)
 {
     FILE *f;
