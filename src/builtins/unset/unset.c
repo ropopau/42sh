@@ -38,7 +38,7 @@ int unset(struct hash_map *vars, char **args)
         return hash_map_remove(vars, name);
 
     else if (is_func)
-        return -1; // Reste à faire les fonctions
+        return hash_map_remove(vars, name); // Reste à faire les fonctions
 
     return -1;
 }
