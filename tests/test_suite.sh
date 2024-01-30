@@ -1117,15 +1117,26 @@ echo -e "$BLEU Test 104 $NEUTRE // exit_with_arguments"
 res=$($SRCBIN -c "echo toto; exit 7")
 expected=$(bash --posix -c "echo toto;exit 7")
 if [ "$res" = "$expected" ]; then
-    echo "$VERT Test 104: Valide $NEUTRE"
+    echo -e "$VERT Test 104: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 104: Non Valide $NEUTRE"
+    echo -e "$ROUGE Test 104: Non Valide $NEUTRE"
 fi
 
 #TEST 105
 echo -e "$BLEU Test 105 $NEUTRE // cd"
 res=$($SRCBIN -c "cd; echo $PWD; echo $OLDPWD")
 expected=$( bash --posix -c "cd; echo $PWD; echo $OLDPWD")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 105: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 105: Non Valide $NEUTRE"
+fi
+
+#TEST 106
+echo -e "$BLEU Test 106 $NEUTRE // cd_toto"
+mkdir toto
+res=$($SRCBIN -c "cd toto; echo $PWD; echo $OLDPWD")
+expected=$( bash --posix -c "cd toto; echo $PWD; echo $OLDPWD")
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 105: Valide $NEUTRE"
 else
@@ -1144,7 +1155,7 @@ fi
 #fi
 
 # TEST 107
-echo "$BLEU TEST 90 $NEUTRE // dot"
+echo -e "$BLEU TEST 107 $NEUTRE // dot"
 echo toto > file.txt
 chmod 777 file.txt
 
@@ -1158,12 +1169,12 @@ fi
 
 #TEST 108
 echo -e "$BLEU Test 108 $NEUTRE // unset"
-res=$($SRCBIN -c "a=2; unset a")
-expected=$( bash --posix -c "a=2; unset a")
+res=$($SRCBIN -c "a=2; echo $a; unset a; echo $a")
+expected=$( bash --posix -c "a=2; echo $a; unset a, echo $a")
 if [ "$res" = "$expected" ]; then
-    echo "$VERT Test 108: Valide $NEUTRE"
+    echo -e "$VERT Test 108: Valide $NEUTRE"
 else
-    echo "$ROUGE Test 108: Non Valide $NEUTRE"
+    echo -e "$ROUGE Test 108: Non Valide $NEUTRE"
 fi
 
 rm -fr file.txt ref1 ref3 res1 res3 script.sh toto input ref ref2 res res2 script
@@ -1205,4 +1216,22 @@ else
     echo -e  "$ROUGE Test 111: Non Valide $NEUTRE"
 fi
 
+#TEST 112
+echo -e "$BLEU Test 112 $NEUTRE // export"
+res=$($SRCBIN -c "export my_var=toto")
+expected=$( bash --posix -c "export my_var=toto")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 112: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 112: Non Valide $NEUTRE"
+fi
 
+#TEST 113
+echo -e "$BLEU Test 113 $NEUTRE // export_bis"
+res=$($SRCBIN -c "my_var=1234; export my_var")
+expected=$( bash --posix -c "my_var=1234; export my_var")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 113: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 113: Non Valide $NEUTRE"
+fi
