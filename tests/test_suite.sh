@@ -1235,3 +1235,13 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 113: Non Valide $NEUTRE"
 fi
+
+#TEST 114
+echo -e "$BLEU Test 114 $NEUTRE // exit_as_arguments"
+res=$($SRCBIN -c 'a=2; echo toto; exit $a')
+expected=$(bash --posix -c 'a=2; echo toto; exit $a')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 114: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 114: Non Valide $NEUTRE"
+fi
