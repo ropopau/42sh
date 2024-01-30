@@ -43,6 +43,8 @@ enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer,
                 lexer_pop(lexer);
                 return PARSER_OK;
             }
+            free_compound_list((*res)->cat.u_co_list);
+            free(*res);
         }
 
     }

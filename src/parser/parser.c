@@ -74,4 +74,8 @@ void print_error(struct token token)
         fprintf(stderr, "42sh: Unexpected 'DO' \n");
     else if (token.type == TOKEN_REDIR)
         fprintf(stderr, "42sh: Unexpected redirection \n");
+    else if (token.type == TOKEN_ACC_O)
+        fprintf(stderr, "42sh: Unexpected '{' \n");
+    else if (token.type == TOKEN_ACC_F)
+        fprintf(stderr, "42sh: Unexpected '}' \n");
 }
