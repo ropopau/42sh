@@ -243,7 +243,7 @@ int execute_simple_command(struct simple_command *com, struct hash_map *vars)
         while (com->args[i] != NULL)
         {
             char *toadd = expand(com->args[i], vars);
-            // On swap
+
             free(com->args[i]);
             com->args[i] = toadd;
             i++;

@@ -26,7 +26,11 @@ enum token_type
     TOKEN_UNTIL,
     TOKEN_DO, // do
     TOKEN_DONE, // done
-    TOKEN_FOR // for
+    TOKEN_FOR, // for
+    TOKEN_ACC_O, // {
+    TOKEN_ACC_F, // }
+    TOKEN_PAR_O, // (
+    TOKEN_PAR_F // )
 
 };
 

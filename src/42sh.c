@@ -45,7 +45,7 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
     FILE *f = NULL;
     if (ok == NULL)
-        f = create_input(argc, argv);
+        f = create_input(argc, argv, vars);
     else
         f = ok;
     if (f == NULL){
@@ -83,54 +83,33 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 }
 
 static void init_vars(struct hash_map *vars){
-    char *aro_k = calloc(2, 1);
-    char *aro_v = calloc(128, 1);
-    
-    char *etoile_k = calloc(2, 1);
-    char *etoile_v = calloc(128, 1);
-    
     char *interro_k = calloc(2, 1);
     char *interro_v = calloc(128, 1);
-
     char *dollar_k = calloc(2, 1);
     char *dollar_v = calloc(128, 1);
-
-    char *hashtag_k = calloc(2, 1);
-    char *hashtag_v = calloc(128, 1);
-
     char *uid_k = calloc(4, 1);
     char *uid_v = calloc(128, 1);
-
     char *pwd_k = calloc(4, 1);
     char *pwd_v = calloc(1024, 1);
-    
     char *oldpwd_k = calloc(7, 1);
     char *oldpwd_v = calloc(1024, 1);
-    
 
-
-
-    strcpy(aro_k, "@");
-    strcpy(etoile_k, "*");
     strcpy(interro_k, "?");
     strcpy(dollar_k, "$");
-    strcpy(hashtag_k, "#");
     strcpy(uid_k, "UID");
     strcpy(pwd_k, "PWD");
     strcpy(oldpwd_k, "OLDPWD");
     my_itoa(getuid(), uid_v);
+    my_itoa(getpid(), dollar_v);
     getcwd(pwd_v, 1024);
+    getcwd(oldpwd_v, 1024);
+
     bool updated;
-    hash_map_insert(vars, aro_k, aro_v, &updated);
-    hash_map_insert(vars, etoile_k, etoile_v, &updated);
     hash_map_insert(vars, interro_k, interro_v, &updated);
     hash_map_insert(vars, dollar_k, dollar_v, &updated);
-    hash_map_insert(vars, hashtag_k, hashtag_v, &updated);
     hash_map_insert(vars, uid_k, uid_v, &updated);
     hash_map_insert(vars, pwd_k, pwd_v, &updated);
     hash_map_insert(vars, oldpwd_k, oldpwd_v, &updated);
-
-    // rajouter ifs, random
 }
 
 

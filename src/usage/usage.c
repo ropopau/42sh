@@ -1,23 +1,36 @@
-#define _POSIX_C_SOURCE 200809L
+ #define _POSIX_C_SOURCE  200809L
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
+#include "../misc/hash_map/hash_map.h"
+#include "../eval/eval.h"
 
-FILE *create_input(int argc, char *argv[])
+// min = 2 ou 3
+static void n_args(int min, int max, char **argv, struct hash_map *vars){
+    int decalage = min;
+
+    bool updated;
+    for (int i = min; i < max; i++){
+        char *key = calloc(16, 1);
+        char *value = calloc(128, 1);
+        my_itoa(i - decalage, key);
+        strcpy(value, argv[i]);
+        hash_map_insert(vars, key, value, &updated);
+    }
+    char *key_nb = calloc(16, 1);
+    char *val_nb = calloc(128, 1);
+    key_nb[0] = '#';
+    my_itoa(max - decalage, val_nb);
+    hash_map_insert(vars, key_nb, val_nb, &updated);
+}
+
+
+
+
+FILE *create_input(int argc, char *argv[], struct hash_map *vars)
 {
     FILE *file;
-    if (argc == 2) // File
-    {
-        if ((file = fopen(argv[1], "r")) == NULL)
-        {
-            // Invalid File
-            fprintf(stderr, "Error: Usage Invalid file\n");
-            return NULL;
-        }
-        return file;
-    }
-    else if (argc == 3) // Request
+    if (argc >= 2) // File
     {
         if (!strcmp("-c", argv[1]))
         {
@@ -25,6 +38,17 @@ FILE *create_input(int argc, char *argv[])
             {
                 goto error;
             }
+            n_args(3, argc, argv, vars);
+            return file;
+        }
+        else{
+            if ((file = fopen(argv[1], "r")) == NULL) 
+            {
+                // Invalid File
+                fprintf(stderr,"Error: Usage Invalid file\n");
+                return NULL;
+            }
+            n_args(2, argc, argv, vars);
             return file;
         }
     }
@@ -36,6 +60,6 @@ FILE *create_input(int argc, char *argv[])
     // Invalid Usage
 
 error:
-    fprintf(stderr, "Error: Usage 42sh [OPTIONS] [SCRIPT] [ARGUMENTS ...]\n");
+    fprintf(stderr,"Error: Usage 42sh [OPTIONS] [SCRIPT] [ARGUMENTS ...]\n");
     return NULL;
 }

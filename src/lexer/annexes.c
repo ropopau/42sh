@@ -146,6 +146,10 @@ static void is_spe(struct lexer *lexer)
         lexer->current_tok.type = TOKEN_DONE;
     else if (strcmp(lexer->current_tok.value, "for") == 0)
         lexer->current_tok.type = TOKEN_FOR;
+    else if (strcmp(lexer->current_tok.value, "{") == 0)
+        lexer->current_tok.type = TOKEN_ACC_O;
+    else if (strcmp(lexer->current_tok.value, "}") == 0)
+        lexer->current_tok.type = TOKEN_ACC_F;
 }
 // ========= DEBUT DES FONCTIONS ANNEXES ==========
 static int is_first_op(struct lexer *lexer, char actu)
@@ -389,6 +393,31 @@ int set_spe1(struct lexer *lexer){
 
 int set_spe2(struct lexer *lexer){
     char actu = lexer->input[lexer->pos];
+    if (actu == '(' || actu == ')'){
+        if (lexer->current_tok.type != TOKEN_EMPTY){
+            if (actu == ')'){
+                char *par1 = calloc(128, 1);
+                par1[0] = (actu == ')') ?  ')' : '(';
+                enum token_type t = (actu == ')') ? TOKEN_PAR_F : TOKEN_PAR_O;
+                lexer->temp_tok = new_tok(t, par1);
+                addfront_free(lexer, lexer->temp_tok);
+                lexer->pos++;
+                return 1;
+                
+            }
+            else{
+                lexer->current_tok = new_tok(TOKEN_ERROR, NULL);
+                return 1;
+            }
+        }
+        char *par1 = calloc(128, 1);
+        par1[0] = (actu == ')') ?  ')' : '(';
+        enum token_type t = (actu == ')') ? TOKEN_PAR_F : TOKEN_PAR_O;
+        lexer->current_tok = new_tok(t, par1);
+        addfront_free(lexer, lexer->current_tok);
+        lexer->pos++;
+        return 1;
+    }
     if (lexer->current_tok.type == TOKEN_WORDS)
     {
         lexer->current_tok.value[strlen(lexer->current_tok.value)] = actu;
@@ -403,6 +432,7 @@ int set_spe2(struct lexer *lexer){
         is_spe(lexer);
         return 1;
     }
+    
     return 0;
 }
 
