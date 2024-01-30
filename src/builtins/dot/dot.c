@@ -10,7 +10,9 @@ static void free_launch(struct lexer *lexer, FILE *f)
     fclose(f);
 }
 
-static int get_command_lines(struct lexer *lexer, struct hash_map *vars, struct ast *ast, int status){
+static int get_command_lines(struct lexer *lexer, struct hash_map *vars,
+                             struct ast *ast, int status)
+{
     int ret = 0;
     while (lexer->current_tok.type != TOKEN_EOF)
     {
@@ -31,7 +33,6 @@ static int get_command_lines(struct lexer *lexer, struct hash_map *vars, struct 
     return ret;
 }
 
-
 int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
     FILE *f = NULL;
@@ -39,7 +40,8 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         f = create_input(argc, argv);
     else
         f = ok;
-    if (f == NULL){
+    if (f == NULL)
+    {
         hash_map_free(vars);
         return 2;
     }
@@ -60,7 +62,8 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         return 2;
     }
     ret = get_command_lines(lexer, vars, ast, status);
-    if (ret == 777){
+    if (ret == 777)
+    {
         free_launch(lexer, f);
         return 2;
     }
@@ -74,10 +77,16 @@ int launch2(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 }
 int dot(char *file, struct hash_map *vars)
 {
-    if (!file)
+    FILE *f;
+    if ((f = fopen(file, "r")) == NULL) // File not correct
         errx(1,
              "42sh: filename argument required\n42sh: usage: . filename "
              "[arguments]\n");
+    fseek(f, 0L, SEEK_END);
+    long len_file = ftell(f);
+    fclose(f);
+    if (!len_file) // Verify if the file is not empty
+        return 0;
     char *str[2];
     str[1] = file;
     return launch2(2, str, NULL, vars);
