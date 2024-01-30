@@ -100,6 +100,52 @@ void check_whitespace(char **oldstr, char **new_a)
 }
 
 
+static void verif_whitespace(char **oldstr, char **new_a){
+    switch (*(*oldstr + 1))
+        {
+    case 'n':
+        **new_a = '\n';
+        break;
+    case 't':
+        **new_a = '\t';
+        break;
+    default:
+        break;
+    }
+}
+
+static int verif_quote(char **oldstr, char **new_a, int *quotings, int *escaped){
+
+    if (**oldstr == '\'' && *escaped == 0 && *quotings != 2)
+    {
+        *quotings = (*quotings == 0) ? 1 : 0;
+        *oldstr += 1;
+        return 1;
+    }
+    if (**oldstr == '\"' && *escaped == 0 && *quotings != 1)
+    {
+        *quotings = (*quotings == 0) ? 2 : 0;
+        *oldstr += 1;
+        return 1;
+    }
+    if (**oldstr == '\\' && *escaped == 0 && *quotings != 1)
+    {
+        if (*quotings == 2)
+        {
+            verif_whitespace(oldstr, new_a);
+            if (**new_a != '\0')
+            {
+                *new_a += 1;
+                *oldstr += 2;
+                return 1;
+            }
+        }
+        *escaped = 1;
+        *oldstr += 1;
+        return 1;
+    }
+    return 0;
+}
 
 // Renvoie un pointeur malloc de la valeur expanded
 char *expand(char *oldstr, struct hash_map *vars)
@@ -110,44 +156,8 @@ char *expand(char *oldstr, struct hash_map *vars)
     int escaped = 0;
     while (*oldstr != '\0')
     {
-        if (*oldstr == '\'' && escaped == 0 && quotings != 2)
-        {
-            quotings = (quotings == 0) ? 1 : 0;
-            oldstr++;
+        if (verif_quote(&oldstr, &new_a, &quotings, &escaped))
             continue;
-        }
-        if (*oldstr == '\"' && escaped == 0 && quotings != 1)
-        {
-            quotings = (quotings == 0) ? 2 : 0;
-            oldstr++;
-            continue;
-        }
-        if (*oldstr == '\\' && escaped == 0 && quotings != 1)
-        {
-            if (quotings == 2)
-            {
-                switch (*(oldstr + 1))
-                {
-                case 'n':
-                    *new_a = '\n';
-                    break;
-                case 't':
-                    *new_a = '\t';
-                    break;
-                default:
-                    break;
-                }
-                if (*new_a != '\0')
-                {
-                    new_a++;
-                    oldstr += 2;
-                    continue;
-                }
-            }
-            escaped = 1;
-            oldstr++;
-            continue;
-        }
         if (*oldstr == '$' && escaped == 0 && quotings != 1)
         {   
             oldstr++;

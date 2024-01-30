@@ -18,6 +18,29 @@ static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
     fclose(f);
 }
 
+
+static int get_command_lines(struct lexer *lexer, struct hash_map *vars, struct ast *ast, int status){
+    int ret = 0;
+    while (lexer->current_tok.type != TOKEN_EOF)
+    {
+        if (ast != NULL)
+        {
+            ret = execute_ast(ast, vars);
+            free_ast(ast);
+        }
+        ast = NULL;
+        status = parse(&ast, lexer, vars);
+        if (status == PARSER_UNEXPECTED_TOKEN)
+        {
+            if (ast != NULL)
+                free_ast(ast);
+            return -777;
+        }
+    }
+    return ret;
+}
+
+
 int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
 {
     FILE *f = NULL;
@@ -45,24 +68,11 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         free_launch(lexer, f, vars);
         return 2;
     }
-    while (lexer->current_tok.type != TOKEN_EOF)
-    {
-        if (ast != NULL)
-        {
-            ret = execute_ast(ast, vars);
-            free_ast(ast);
-        }
-        ast = NULL;
-        status = parse(&ast, lexer, vars);
-        if (status == PARSER_UNEXPECTED_TOKEN)
-        {
-            if (ast != NULL)
-                free_ast(ast);
-            free_launch(lexer, f, vars);
-            return 2;
-        }
+    ret = get_command_lines(lexer, vars, ast, status);
+    if (ret == 777){
+        free_launch(lexer, f, vars);
+        return 2;
     }
-
     if (ast != NULL)
     {
         ret = execute_ast(ast, vars);
