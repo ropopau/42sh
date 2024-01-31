@@ -45,6 +45,8 @@ struct redir *redir_value(struct lexer *lexer, struct redir *redir)
     {
         if (strcmp(redir->value, ">") == 0)
             redir->ionumber = 1;
+        else if (strcmp(redir->value, ">>") == 0)
+            redir->ionumber = 1;
         else if (strcmp(redir->value, ">|") == 0)
             redir->ionumber = 1;
         else if (strcmp(redir->value, ">|") == 0)
