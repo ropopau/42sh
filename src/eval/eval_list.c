@@ -34,6 +34,10 @@ int execute_list(struct list *list, struct hash_map *vars)
         {
             ret = execute_pipe(temp->item->cat.u_pipe, vars);
         }
+        if (temp->item->type == u_for)
+        {
+            ret = execute_for(temp->item->cat.u_for, vars);
+        }
         temp = temp->next;
     }
     return ret;

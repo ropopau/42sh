@@ -235,45 +235,75 @@ int execute_redir(struct simple_command *com, struct hash_map *vars)
     return ret;
 }
 
+static void free_cpy(struct simple_command *com){
+    int i = 0;
+    while (com->args[i] != NULL){
+        free(com->args[i]);
+        i++;
+    }
+    free(com->args);
+    free(com);
+}
+
+static struct simple_command *cpy_com(struct simple_command *com){
+    struct simple_command *new = malloc(sizeof(struct simple_command));
+    size_t oldtaille = com->taille;
+    
+    char **new_args = calloc(oldtaille, sizeof(char *));
+    
+    for (size_t i = 0; i < oldtaille - 1; i++){
+        char *argi = calloc(128, 1);
+        strcpy(argi, com->args[i]);
+        new_args[i] = argi;
+    }
+    
+    new->taille = oldtaille;
+    new->args = new_args;
+    new->redir_list = com->redir_list;
+    return new;
+}
+
 int execute_simple_command(struct simple_command *com, struct hash_map *vars)
 {
     if (com->args[0] != NULL)
     {
+        struct simple_command *cpy = cpy_com(com);
         int i = 0;
         int nb_null = 0;
-        while (com->args[i] != NULL)
+        while (cpy->args[i] != NULL)
         {
-            char *toadd = expand(com->args[i], vars);
-            free(com->args[i]);
+            char *toadd = expand(cpy->args[i], vars);
+            free(cpy->args[i]);
             if (strlen(toadd) == 0)
             {
                 nb_null++;
                 free(toadd);
-                com->args[i] = NULL;
+                cpy->args[i] = NULL;
             }
             else
-                com->args[i] = toadd;
+                cpy->args[i] = toadd;
             i++;
         }
-        char **new_args = calloc(com->taille - nb_null, sizeof(char *));
+        char **new_args = calloc(cpy->taille - nb_null, sizeof(char *));
         int ind_new = 0;
-        for (size_t j = 0; j < com->taille; j++)
+        for (size_t j = 0; j < cpy->taille; j++)
         {
-            if (com->args[j] != NULL)
+            if (cpy->args[j] != NULL)
             {
-                new_args[ind_new] = com->args[j];
+                new_args[ind_new] = cpy->args[j];
                 ind_new++;
             }
         }
-        free(com->args);
-        com->args = new_args;
-        com->taille = com->taille - nb_null;
-
+        free(cpy->args);
+        cpy->args = new_args;
+        cpy->taille = cpy->taille - nb_null;
+        int ret;
         if (com->redir_list->head != NULL)
-        {
-            return execute_redir(com, vars);
-        }
-        return execute_command(com, vars);
+            ret = execute_redir(cpy, vars);
+        else 
+            ret =execute_command(cpy, vars);
+        free_cpy(cpy);
+        return ret;
     }
     return 2;
 }

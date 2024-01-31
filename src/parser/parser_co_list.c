@@ -68,6 +68,10 @@ void free_compound_list(struct co_list *list)
         {
             free_until(temp->item->cat.u_until);
         }
+        if (temp->item->type == u_for)
+        {
+            free_for(temp->item->cat.u_for);
+        }
         free(temp->item);
         struct co_list_item *temp_free = temp->next;
         free(temp);

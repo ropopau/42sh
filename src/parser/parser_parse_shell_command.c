@@ -31,6 +31,10 @@ enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer,
     {
         return PARSER_OK;
     }
+    if (parse_rule_for(res, lexer, vars) == PARSER_OK)
+    {
+        return PARSER_OK;
+    }
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_ACC_O)
     {

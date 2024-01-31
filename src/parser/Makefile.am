@@ -12,6 +12,7 @@ libparser_a_SOURCES =  \
 						parser_while.c \
 						parser_until.c \
 						parser_and_or.c \
+						parser_for.c \
 						parser_redirection.c \
 						parser_parse_and_or.c \
 						parser_parse_command.c \
@@ -23,6 +24,7 @@ libparser_a_SOURCES =  \
 						parser_parse_rule_if.c \
 						parser_parse_rule_while.c \
 						parser_parse_rule_until.c \
+						parser_parse_rule_for.c \
 						parser_parse_shell_command.c \
 						parser_parse_simple_command.c \
 						parser_parse_simple_command.c \

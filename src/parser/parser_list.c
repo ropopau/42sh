@@ -144,6 +144,10 @@ void free_list(struct list *list)
         {
             free_list(temp->item->cat.u_redir_list);
         }
+        else if (temp->item->type == u_for)
+        {
+            free_for(temp->item->cat.u_for);
+        }
         free(temp->item);
         struct list_item *temp_free = temp->next;
         free(temp);

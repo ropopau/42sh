@@ -29,7 +29,8 @@ enum ast_type
     u_until,
     u_and_or,
     u_assign,
-    u_redir_list
+    u_redir_list,
+    u_for
 };
 
 struct redir
@@ -37,6 +38,13 @@ struct redir
     int ionumber;
     char *file;
     char *value;
+};
+
+struct pfor
+{
+    char *name;
+    struct ast *range;
+    struct ast *pdo;
 };
 
 struct co_list
@@ -121,6 +129,7 @@ struct ast
         struct puntil *u_until;
         struct and_or *u_and_or;
         struct list *u_redir_list;
+        struct pfor *u_for;
     } cat;
     enum ast_type type;
 };

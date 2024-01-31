@@ -184,6 +184,8 @@ int co_list_execute_command(struct co_list *list, struct hash_map *vars)
             execute_while(temp->item->cat.u_while, vars);
         if (temp->item->type == u_until)
             execute_until(temp->item->cat.u_until, vars);
+        if (temp->item->type == u_for)
+            execute_for(temp->item->cat.u_for, vars);
         if (temp->item->type == u_pipe)
             execute_pipe(temp->item->cat.u_pipe, vars);
         temp = temp->next;

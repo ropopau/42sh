@@ -27,6 +27,9 @@ int execute_pipe(struct list *list, struct hash_map *vars)
             ret = execute_redir_list(temp->item->cat.u_redir_list);
         if (temp->item->type == u_co_list)
             ret = execute_compound_list(temp->item->cat.u_co_list, vars);
+        if (temp->item->type == u_for)
+            ret = execute_for(temp->item->cat.u_for, vars);
+
     }
     else
         ret = exec_pipe(list, vars);
@@ -50,6 +53,8 @@ static int execute_by_type(struct list_item *temp, struct hash_map *vars)
         ret = execute_redir_list(temp->item->cat.u_redir_list);
     if (temp->item->type == u_co_list)
         ret = execute_compound_list(temp->item->cat.u_co_list, vars);
+    if (temp->item->type == u_for)
+        ret = execute_for(temp->item->cat.u_for, vars);
     return ret;
 }
 
