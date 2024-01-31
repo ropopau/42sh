@@ -49,6 +49,5 @@ int unset(struct hash_map *vars, char **args)
             token = strtok(NULL, ",");
         }
     }
-    free(names);
     return 0;
 }
