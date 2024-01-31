@@ -84,6 +84,14 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     return ret;
 }
 
+static void copy_pwd(char *pwd, char *get_pwd)
+{
+    if ((get_pwd = getenv("PWD")) != NULL)
+        strcpy(pwd, get_pwd);
+    else
+        pwd = getcwd(pwd, 128);
+}
+
 static void init_vars(struct hash_map *vars)
 {
     char *interro_k = calloc(2, 1);
@@ -94,26 +102,21 @@ static void init_vars(struct hash_map *vars)
     char *uid_v = calloc(128, 1);
     char *pwd_k = calloc(4, 1);
     char *pwd_v = calloc(1024, 1);
-    char *oldpwd_k = calloc(7, 1);
-    char *oldpwd_v = calloc(1024, 1);
 
     strcpy(interro_k, "?");
     strcpy(dollar_k, "$");
     strcpy(uid_k, "UID");
     strcpy(pwd_k, "PWD");
-    strcpy(oldpwd_k, "OLDPWD");
     my_itoa(getuid(), uid_v);
     my_itoa(getpid(), dollar_v);
-
-    strcpy(pwd_v, getenv("PWD"));
-    strcpy(oldpwd_v, getenv("OLDPWD"));
+    char *gg = NULL;
+    copy_pwd(pwd_v, gg);
 
     bool updated;
     hash_map_insert(vars, interro_k, interro_v, &updated);
     hash_map_insert(vars, dollar_k, dollar_v, &updated);
     hash_map_insert(vars, uid_k, uid_v, &updated);
     hash_map_insert(vars, pwd_k, pwd_v, &updated);
-    hash_map_insert(vars, oldpwd_k, oldpwd_v, &updated);
 }
 
 int main(int argc, char *argv[])
