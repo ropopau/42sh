@@ -1458,3 +1458,98 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 135: Non Valide $NEUTRE"
 fi
+
+#TEST 136
+echo -e "$BLEU Test 136 $NEUTRE // while_redir_file"
+res=$($SRCBIN -c "while echo yes; false; do echo yes; done > toto; cat toto;")
+
+expected=$(bash --posix -c "while echo yes; false; do echo yes; done > tata; cat tata;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 136: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 136: Non Valide $NEUTRE"
+fi
+rm -fr toto tata
+
+#TEST 137
+echo -e "$BLEU Test 137 $NEUTRE // until_redir_file"
+res=$($SRCBIN -c "until echo yes; true; do echo yes; done > toto; cat toto;")
+
+expected=$(bash --posix -c "until echo yes; true; do echo yes; done > tata; cat tata;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 137: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 137: Non Valide $NEUTRE"
+fi
+rm -fr toto tata
+
+#TEST 138
+echo -e "$BLEU Test 138 $NEUTRE // if_redir_file"
+res=$($SRCBIN -c "if echo yes; then echo yes; fi > toto; cat toto;")
+
+expected=$(bash --posix -c "if echo yes; then echo yes; fi > tata; cat tata;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 138: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 138: Non Valide $NEUTRE"
+fi
+rm -fr toto tata
+
+#TEST 139
+echo -e "$BLEU Test 139 $NEUTRE // while"
+res=$($SRCBIN -c " { echo a; echo b; } > toto; cat toto;")
+
+expected=$(bash --posix -c "{ echo a; echo b; } > tata; cat tata;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 139: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 139: Non Valide $NEUTRE"
+fi
+rm -fr toto tata
+
+#TEST 140
+echo -e "$BLEU Test 140 $NEUTRE // empty_redir_file"
+res=$($SRCBIN -c " > toto; cat -e  toto;")
+
+expected=$(bash --posix -c "> tata; cat -e tata;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 140: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 140: Non Valide $NEUTRE"
+fi
+rm -fr toto tata
+
+#TEST 141
+echo -e "$BLEU Test 141 $NEUTRE // for"
+res=$($SRCBIN -c 'for i in 1 2 3 4 5; do echo $i; done')
+
+expected=$(bash --posix -c 'for i in 1 2 3 4 5; do echo $i; done')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 141: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 141: Non Valide $NEUTRE"
+fi
+
+#TEST 142
+echo -e "$BLEU Test 142 $NEUTRE // empty_double_redir_file"
+res=$($SRCBIN -c " > toto; cat -e  toto;")
+
+expected=$(bash --posix -c " >> tata; cat -e tata;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 142: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 142: Non Valide $NEUTRE"
+fi
+rm -fr toto tata
+
+#TEST 143
+echo -e "$BLEU Test 143 $NEUTRE // if_double_redir_file"
+res=$($SRCBIN -c "if echo yes; then echo yes; fi >> toto; cat toto;")
+
+expected=$(bash --posix -c "if echo yes; then echo yes; fi >> tata; cat tata;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 143: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 143: Non Valide $NEUTRE"
+fi
+rm -fr toto tata
