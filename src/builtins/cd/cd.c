@@ -2,6 +2,14 @@
 
 #include "cd.h"
 
+static void copy_pwd(char *pwd, char *get_pwd)
+{
+    if ((get_pwd = getenv("PWD")) != NULL)
+        strcpy(pwd, get_pwd);
+    else
+        pwd = getcwd(pwd, 128);
+}
+
 int my_cd(char **argv, struct hash_map *vars)
 {
     argv++; // skip "cd command"
@@ -16,7 +24,8 @@ int my_cd(char **argv, struct hash_map *vars)
         dir = home;
     }
     char *old_pwd = calloc(128, 1);
-    strcpy(old_pwd, getenv("PWD"));
+    char *get_old = NULL;
+    copy_pwd(old_pwd, get_old);
     int is_t = 0;
     if (strcmp(dir, "-") == 0)
     {
@@ -31,7 +40,8 @@ int my_cd(char **argv, struct hash_map *vars)
     if (chdir(dir) == 0)
     {
         char *pwd = calloc(128, 1);
-        strcpy(pwd, getenv("PWD"));
+        char *get_cur = NULL;
+        copy_pwd(pwd, get_cur);
         // Update OLDPWD and PWD variable in the hash map
         bool updated;
         hash_map_remove(vars, "OLDPWD");
@@ -39,7 +49,7 @@ int my_cd(char **argv, struct hash_map *vars)
 
         hash_map_insert(vars, var_old, old_pwd, &updated);
         hash_map_insert(vars, var_cur, pwd, &updated);
-
+        
         setenv("PWD", pwd, 1);
         if (is_t)
             printf("%s\n", pwd);

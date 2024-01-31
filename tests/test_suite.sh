@@ -1351,6 +1351,8 @@ fi
 echo -e "$BLEU Test 125 $NEUTRE // variable_PWD"
 res=$($SRCBIN -c 'echo $PWD')
 expected=$(bash --posix -c 'echo $PWD')
+echo -e $JAUNE $res $NEUTRE
+echo $expected
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 125: Valide $NEUTRE"
 else
@@ -1396,3 +1398,34 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 129: Non Valide $NEUTRE"
 fi
+
+#TEST 130
+echo -e "$BLEU Test 130 $NEUTRE // cd_without_env"
+res=$(env -i $SRCBIN -c 'cd src; cd builtins; cd -')
+expected=$(env -i bash --posix -c 'cd src; cd builtins; cd -')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 130: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 130: Non Valide $NEUTRE"
+fi
+
+#TEST 131
+echo -e "$BLEU Test 131 $NEUTRE // cd_without_env_2"
+res=$(env -i $SRCBIN -c 'cd -')
+expected=$(env -i bash --posix -c 'cd -')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 131: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 131: Non Valide $NEUTRE"
+fi
+
+#TEST 132
+echo -e "$BLEU Test 132 $NEUTRE // cd_without_env_3"
+res=$(env -i $SRCBIN -c 'cd')
+expected=$(env -i bash --posix -c 'cd')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 132: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 132: Non Valide $NEUTRE"
+fi
+
