@@ -1366,3 +1366,33 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 126: Non Valide $NEUTRE"
 fi
+
+#TEST 127
+echo -e "$BLEU Test 127 $NEUTRE // unset_bad_option"
+res=$($SRCBIN -c 'a=2; unset -x a')
+expected=$(bash --posix -c 'a=2; unset -x a')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 127: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 127: Non Valide $NEUTRE"
+fi
+
+#TEST 128
+echo -e "$BLEU Test 128 $NEUTRE // unset_multiple_variable"
+res=$($SRCBIN -c 'a="before unset"; b=3; echo $a; unset {a,b}; echo $a')
+expected=$(bash --posix -c 'a="before unset"; b=3; echo $a; unset {a,b}; echo $a')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 128: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 128: Non Valide $NEUTRE"
+fi
+
+#TEST 129
+echo -e "$BLEU Test 129 $NEUTRE // unset_multiple_variable_with_bad_var"
+res=$($SRCBIN -c 'a="before unset"; b=3; echo $a; unset {toto,a,b}; echo $a')
+expected=$(bash --posix -c 'a="before unset"; b=3; echo $a; unset {toto,a,b}; echo $a')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 129: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 129: Non Valide $NEUTRE"
+fi
