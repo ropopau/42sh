@@ -1349,8 +1349,8 @@ fi
 
 #TEST 125
 echo -e "$BLEU Test 125 $NEUTRE // variable_PWD"
-res=$($SRCBIN -c 'echo $PWD')
-expected=$(bash --posix -c 'echo $PWD')
+res=$(env -i $SRCBIN -c 'echo $PWD')
+expected=$(env -i bash --posix -c 'echo $PWD')
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 125: Valide $NEUTRE"
 else
@@ -1359,8 +1359,8 @@ fi
 
 #TEST 126
 echo -e "$BLEU Test 126 $NEUTRE // variable_OLDPWD"
-res=$($SRCBIN -c 'echo $OLDPWD')
-expected=$(bash --posix -c 'echo $OLDPWD')
+res=$(env -i $SRCBIN -c 'echo $OLDPWD')
+expected=$(env -i bash --posix -c 'echo $OLDPWD')
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 126: Valide $NEUTRE"
 else
@@ -1427,3 +1427,34 @@ else
     echo -e "$ROUGE Test 132: Non Valide $NEUTRE"
 fi
 
+#TEST 133
+echo -e "$BLEU Test 133 $NEUTRE // while"
+res=$($SRCBIN -c "while echa; do ff; done;")
+expected=$(bash --posix -c "while echa; do ff; done;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 133: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 133: Non Valide $NEUTRE"
+fi
+
+#TEST 134
+echo -e "$BLEU Test 134 $NEUTRE // until"
+res=$($SRCBIN -c "until true; do false; done;")
+expected=$(bash --posix -c "until true; do false; done;")
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 134: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 134: Non Valide $NEUTRE"
+fi
+
+#TEST 135
+echo -e "$BLEU TEST135 $NEUTRE // redir end >> "
+res=$( $SRCBIN -c "echo toto >> toto.txt")
+rm -fr toto.txt
+expected=$(bash --posix -c "echo toto >> toto.txt")
+rm -fr toto.txt
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 135: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 135: Non Valide $NEUTRE"
+fi
