@@ -45,7 +45,7 @@ int unset(struct hash_map *vars, char **args)
         {
             int res = hash_map_remove(vars, token);
             if (res == 0)
-                fprintf(stderr, "unset: varaibale %s not found\n", token);
+                fprintf(stderr, "unset: variable %s not found\n", token);
             token = strtok(NULL, ",");
         }
     }
