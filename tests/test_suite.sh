@@ -1351,8 +1351,6 @@ fi
 echo -e "$BLEU Test 125 $NEUTRE // variable_PWD"
 res=$($SRCBIN -c 'echo $PWD')
 expected=$(bash --posix -c 'echo $PWD')
-echo -e $JAUNE $res $NEUTRE
-echo $expected
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 125: Valide $NEUTRE"
 else
