@@ -37,6 +37,8 @@ struct simple_command *create_simple_command(struct lexer *lexer)
     str[1] = NULL;
     new->taille = 2;
     new->args = str;
+    new->varlist = NULL;
     new->redir_list = create_list();
+
     return new;
 }

@@ -11,9 +11,7 @@
 
 */
 
-enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer,
-                                  struct hash_map *vars)
-{
+enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer){
     struct ast *ltemp = NULL;
     struct ast *nega = NULL;
     struct token token = lexer_peek(lexer);
@@ -23,7 +21,7 @@ enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer,
         nega = ast_new(u_nega);
     }
     token = lexer_peek(lexer);
-    if (parse_command(&ltemp, lexer, vars) == PARSER_OK)
+    if (parse_command(&ltemp, lexer) == PARSER_OK)
     {
         *res = ast_new(u_pipe);
         struct list *new = create_list();
@@ -49,7 +47,7 @@ enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer,
                 token = lexer_peek(lexer);
             }
             struct ast *rtemp = NULL;
-            if (parse_command(&rtemp, lexer, vars) == PARSER_OK)
+            if (parse_command(&rtemp, lexer) == PARSER_OK)
             {
                 append_list(new, rtemp);
                 token = lexer_peek(lexer);

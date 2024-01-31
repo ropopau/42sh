@@ -6,6 +6,7 @@ libparser_a_SOURCES =  \
 						ast.c \
 						ast.h \
 						parser_list.c \
+						parser_varlist.c \
 						parser_simple_command.c \
 					 	parser_co_list.c \
 						parser_if.c \

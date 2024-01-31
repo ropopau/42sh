@@ -10,33 +10,26 @@ enum parser_status
     PARSER_UNEXPECTED_TOKEN,
 };
 
-enum parser_status parse(struct ast **res, struct lexer *, struct hash_map *);
-enum parser_status parse_list(struct ast **, struct lexer *, struct hash_map *);
-enum parser_status parse_and_or(struct ast **, struct lexer *,
-                                struct hash_map *);
-enum parser_status parse_pipeline(struct ast **, struct lexer *,
-                                  struct hash_map *);
-enum parser_status parse_command(struct ast **, struct lexer *,
-                                 struct hash_map *);
-enum parser_status parse_prefix(struct ast **, struct lexer *,
-                                struct varlist *);
+struct varlist *create_varlist(void);
+void append_varlist(struct varlist *varlist, char *key, char *value);
+void free_varlist(struct varlist *varlist, int only_struct);
+int is_valid_name(char *str);
+
+enum parser_status parse(struct ast **res, struct lexer *);
+enum parser_status parse_list(struct ast **, struct lexer *);
+enum parser_status parse_and_or(struct ast **, struct lexer *);
+enum parser_status parse_pipeline(struct ast **, struct lexer *);
+enum parser_status parse_command(struct ast **, struct lexer *);
+enum parser_status parse_prefix(struct ast **, struct lexer *, struct varlist *);
 enum parser_status parse_redirection(struct ast **, struct lexer *);
-enum parser_status parse_shell_command(struct ast **, struct lexer *,
-                                       struct hash_map *);
-enum parser_status parse_rule_if(struct ast **, struct lexer *,
-                                 struct hash_map *);
-enum parser_status parse_rule_while(struct ast **, struct lexer *,
-                                    struct hash_map *);
-enum parser_status parse_rule_until(struct ast **, struct lexer *,
-                                    struct hash_map *);
-enum parser_status parse_rule_for(struct ast **, struct lexer *,
-                                    struct hash_map *);
-enum parser_status parse_else_clause(struct ast **, struct lexer *,
-                                     struct hash_map *);
-enum parser_status parse_compound_list(struct ast **, struct lexer *,
-                                       struct hash_map *);
-enum parser_status parse_simple_command(struct ast **, struct lexer *,
-                                        struct hash_map *);
+enum parser_status parse_shell_command(struct ast **, struct lexer *);
+enum parser_status parse_rule_if(struct ast **, struct lexer *);
+enum parser_status parse_rule_while(struct ast **, struct lexer *);
+enum parser_status parse_rule_until(struct ast **, struct lexer *);
+enum parser_status parse_rule_for(struct ast **, struct lexer *);
+enum parser_status parse_else_clause(struct ast **, struct lexer *);
+enum parser_status parse_compound_list(struct ast **, struct lexer *);
+enum parser_status parse_simple_command(struct ast **, struct lexer *);
 enum parser_status parse_element(struct ast **, struct lexer *);
 
 struct simple_command *create_simple_command(struct lexer *lexer);
@@ -65,9 +58,7 @@ void free_for(struct pfor *pfor);
 void free_redir(struct redir *redir);
 void free_and_or(struct and_or *list);
 void free_redir(struct redir *redir);
+void free_var_and_redir(struct var_and_redir *a);
 
-struct varlist *create_varlist(void);
-void append_varlist(struct varlist *varlist, char *key, char *value);
-void free_varlist(struct varlist *varlist, int only_struct);
 int is_valid_name(char *str);
 #endif // PARSER_H

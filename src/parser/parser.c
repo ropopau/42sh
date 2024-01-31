@@ -16,16 +16,14 @@ void print_error(struct token token);
             ;
 */
 
-enum parser_status parse(struct ast **res, struct lexer *lexer,
-                         struct hash_map *vars)
-{
+enum parser_status parse(struct ast **res, struct lexer *lexer){
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
     {
         lexer_pop(lexer);
         return PARSER_OK;
     }
-    if (parse_list(res, lexer, vars) == PARSER_OK)
+    if (parse_list(res, lexer) == PARSER_OK)
     {
         token = lexer_peek(lexer);
         if (token.type == TOKEN_EOF || token.type == TOKEN_BN)

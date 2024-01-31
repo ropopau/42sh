@@ -16,22 +16,20 @@
 
 */
 
-enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer,
-                                       struct hash_map *vars)
-{
-    if (parse_rule_if(res, lexer, vars) == PARSER_OK)
+enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer){
+    if (parse_rule_if(res, lexer) == PARSER_OK)
     {
         return PARSER_OK;
     }
-    if (parse_rule_while(res, lexer, vars) == PARSER_OK)
+    if (parse_rule_while(res, lexer) == PARSER_OK)
     {
         return PARSER_OK;
     }
-    if (parse_rule_until(res, lexer, vars) == PARSER_OK)
+    if (parse_rule_until(res, lexer) == PARSER_OK)
     {
         return PARSER_OK;
     }
-    if (parse_rule_for(res, lexer, vars) == PARSER_OK)
+    if (parse_rule_for(res, lexer) == PARSER_OK)
     {
         return PARSER_OK;
     }
@@ -39,7 +37,7 @@ enum parser_status parse_shell_command(struct ast **res, struct lexer *lexer,
     if (token.type == TOKEN_ACC_O)
     {
         lexer_pop(lexer);
-        if (parse_compound_list(res, lexer, vars) == PARSER_OK)
+        if (parse_compound_list(res, lexer) == PARSER_OK)
         {
             token = lexer_peek(lexer);
             if (token.type == TOKEN_ACC_F)

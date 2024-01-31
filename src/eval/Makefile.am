@@ -12,7 +12,9 @@ libeval_a_SOURCES =  \
 					   eval_pipe.c \
 					   eval_redirection.c \
 					   eval_and_or.c \
+					   eval_var_and_redir.c \
 					   eval_for.c
+
 libeval_a_CPPFLAGS = -I$(top_srcdir)/src
 
 libeval_a_CFLAGS = -std=c99 -Werror -Wall -Wextra -Wvla -pedantic

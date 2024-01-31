@@ -30,7 +30,7 @@ static int get_command_lines(struct lexer *lexer, struct hash_map *vars,
             free_ast(ast);
         }
         ast = NULL;
-        status = parse(&ast, lexer, vars);
+        status = parse(&ast, lexer);
         if (status == PARSER_UNEXPECTED_TOKEN)
         {
             if (ast != NULL)
@@ -60,7 +60,7 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         return 0;
     }
     struct ast *ast = NULL;
-    enum parser_status status = parse(&ast, lexer, vars);
+    enum parser_status status = parse(&ast, lexer);
     int ret = 0;
     if (status == PARSER_UNEXPECTED_TOKEN)
     {

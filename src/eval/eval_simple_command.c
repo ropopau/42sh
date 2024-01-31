@@ -47,6 +47,8 @@ char *my_itoa(int value, char *s)
 
     return s;
 }
+
+
 int execute_command(struct simple_command *com, struct hash_map *vars)
 {
     int ret = -1;
@@ -298,6 +300,9 @@ int execute_simple_command(struct simple_command *com, struct hash_map *vars)
         cpy->args = new_args;
         cpy->taille = cpy->taille - nb_null;
         int ret;
+        if (com->varlist != NULL && com->varlist->to_env == 1)
+            set_to_env(com->varlist);
+
         if (com->redir_list->head != NULL)
             ret = execute_redir(cpy, vars);
         else 

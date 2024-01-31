@@ -7,6 +7,15 @@
 #include "ast.h"
 #include "parser.h"
 
+
+void free_var_and_redir(struct var_and_redir *a)
+{
+
+    free_list(a->redir_list);
+    free_varlist(a->varlist, 1);
+    free(a);
+}
+
 void free_redir(struct redir *redir)
 {
     free(redir->file);
