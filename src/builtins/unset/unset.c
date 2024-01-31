@@ -3,7 +3,7 @@
 int unset(struct hash_map *vars, char **args)
 {
     char *options = NULL;
-    char *name = NULL;
+    char *names = NULL;
 
     for (int i = 1; args[i]; i++)
     {
@@ -11,15 +11,12 @@ int unset(struct hash_map *vars, char **args)
             options = args[i];
         else
         {
-            name = args[i];
+            names = args[i];
             break;
         }
     }
-    if (!name)
-    {
-        fprintf(stderr, "unset: missing variable or function name\n");
-        return -1;
-    }
+    if (!names)
+        errx(-1, "unset: missing variable or function name");
     int is_func = 0;
     int is_var = 0;
 
@@ -30,15 +27,28 @@ int unset(struct hash_map *vars, char **args)
 
         else if (strcmp(options, "-f") == 0)
             is_func = 1;
+        else
+            errx(-1, "unset: %s: invalid option", options);
     }
     else
         is_var = 1;
+    // Remove braces if present
+    size_t names_len = strlen(names);
+    if (names_len > 2 && names[0] == '{' && names[names_len - 1] == '}')
+        names = strndup(names + 1, names_len - 2);
 
-    if (is_var)
-        return hash_map_remove(vars, name);
-
-    else if (is_func)
-        return hash_map_remove(vars, name); // Reste à faire les fonctions
-
-    return -1;
+    char *token = strtok(names, ",");
+    if (is_var || is_func)
+    {
+        //Unset each variable
+        while (token)
+        {
+            int res = hash_map_remove(vars, token);
+            if (res == 0)
+                fprintf(stderr, "unset: varaibale %s not found\n", token);
+            token = strtok(NULL, ",");
+        }
+    }
+    free(names);
+    return 0;
 }
