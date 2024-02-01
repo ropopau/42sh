@@ -34,8 +34,7 @@ static void in(struct lexer *lexer, struct pfor *new, struct token *token)
     }
 }
 
-static int short_parse_for(struct lexer *lexer, struct pfor *new, struct token token, struct hash_map *vars)
-{
+static int short_parse_for(struct lexer *lexer, struct pfor *new, struct token token){
     while (token.type == TOKEN_BN)
     {
         lexer_pop(lexer);
@@ -45,7 +44,7 @@ static int short_parse_for(struct lexer *lexer, struct pfor *new, struct token t
     {
         lexer_pop(lexer);
         struct ast *ttemp = NULL;
-        while (parse_compound_list(&ttemp, lexer, vars) == PARSER_OK)
+        while (parse_compound_list(&ttemp, lexer) == PARSER_OK)
         {
             new->pdo = ttemp;
             token = lexer_peek(lexer);
@@ -59,8 +58,7 @@ static int short_parse_for(struct lexer *lexer, struct pfor *new, struct token t
     return 0;
 }
 
-enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer, struct hash_map *vars)
-{
+enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer){
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_FOR)
     {
@@ -91,7 +89,7 @@ enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer, struct 
             {
                 lexer_pop(lexer);
                 token = lexer_peek(lexer);
-                int ret = short_parse_for(lexer, new, token, vars);
+                int ret = short_parse_for(lexer, new, token);
                 if (ret == 1)
                     return PARSER_OK;
             } 
@@ -101,7 +99,7 @@ enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer, struct 
                 if (strcmp(lexer->current_tok.value, "in") == 0)
                 {
                     in(lexer, new, &token);
-                    int ret = short_parse_for(lexer, new, token, vars);
+                    int ret = short_parse_for(lexer, new, token);
                     if (ret == 1)
                         return PARSER_OK;
                 }

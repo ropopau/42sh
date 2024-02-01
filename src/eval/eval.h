@@ -11,7 +11,7 @@
 #include "builtins/export/export.h"
 #include "builtins/unset/unset.h"
 #include "misc/hash_map/hash_map.h"
-#include "parser/ast.h"
+#include "parser/parser.h"
 
 int execute_list(struct list *list, struct hash_map *vars);
 int execute_simple_command(struct simple_command *com, struct hash_map *vars);
@@ -24,6 +24,11 @@ int execute_pipe(struct list *list, struct hash_map *vars);
 int execute_and_or(struct and_or *and_or, struct hash_map *vars);
 int execute_redir_list(struct list *redir_list);
 int execute_for(struct pfor *pfor, struct hash_map *vars);
+int execute_var_and_redir(struct var_and_redir *var, struct hash_map *vars);
+void set_to_hash(struct varlist *varlist, struct hash_map *vars);
+void set_to_env(struct varlist *varlist);
+
+
 
 char *my_itoa(int value, char *s);
 #endif // EVAL_H

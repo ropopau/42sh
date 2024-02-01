@@ -12,11 +12,9 @@
 
 */
 
-enum parser_status parse_list(struct ast **res, struct lexer *lexer,
-                              struct hash_map *vars)
-{
+enum parser_status parse_list(struct ast **res, struct lexer *lexer){
     struct ast *ltemp = NULL;
-    if (parse_and_or(&ltemp, lexer, vars) == PARSER_OK)
+    if (parse_and_or(&ltemp, lexer) == PARSER_OK)
     {
         *res = ast_new(u_list);
         struct list *list = create_list(); // create list
@@ -28,7 +26,7 @@ enum parser_status parse_list(struct ast **res, struct lexer *lexer,
         {
             lexer_pop(lexer);
             struct ast *rtemp = NULL;
-            if (parse_and_or(&rtemp, lexer, vars) == PARSER_OK)
+            if (parse_and_or(&rtemp, lexer) == PARSER_OK)
             {
                 append_list(list, rtemp);
             }

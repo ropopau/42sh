@@ -3,19 +3,6 @@
 
 #include <unistd.h>
 
-struct varlist
-{
-    struct varlist_item *head;
-    size_t size;
-};
-
-struct varlist_item
-{
-    struct varlist_item *next;
-    char *key;
-    char *value;
-};
-
 enum ast_type
 {
     u_redir,
@@ -28,9 +15,10 @@ enum ast_type
     u_while,
     u_until,
     u_and_or,
-    u_assign,
+    u_varlist,
     u_redir_list,
-    u_for
+    u_for,
+    u_var_and_redir
 };
 
 struct redir
@@ -113,6 +101,29 @@ struct simple_command
     char **args;
     size_t taille;
     struct list *redir_list;
+    struct varlist *varlist;
+};
+
+
+struct var_and_redir
+{
+    struct list *redir_list;
+    struct varlist *varlist;
+};
+
+
+struct varlist_item
+{
+    struct varlist_item *next;
+    char *key;
+    char *value;
+};
+
+struct varlist
+{
+    struct varlist_item *head;
+    size_t size;
+    int to_env;
 };
 
 struct ast
@@ -130,6 +141,8 @@ struct ast
         struct and_or *u_and_or;
         struct list *u_redir_list;
         struct pfor *u_for;
+        struct varlist *u_varlist;
+        struct var_and_redir *u_var_and_redir;
     } cat;
     enum ast_type type;
 };

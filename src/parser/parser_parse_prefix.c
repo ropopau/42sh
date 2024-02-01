@@ -30,7 +30,6 @@ int is_valid_name(char *str)
 
     return 1;
 }
-
 int verifassign(char *str, struct varlist *varlist)
 {
     char *temp = calloc(128, 1);
@@ -85,9 +84,7 @@ enum parser_status parse_prefix(struct ast **res, struct lexer *lexer,
     {
         if (verifassign(token.value, varlist))
         {
-            token.type = TOKEN_ASS_WORDS;
             lexer_pop(lexer);
-            *res = ast_new(u_assign);
             return PARSER_OK;
         }
     }
