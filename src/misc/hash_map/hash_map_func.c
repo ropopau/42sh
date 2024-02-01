@@ -1,10 +1,11 @@
-#include "hash_map.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-struct pair_list_func *list_func_prepend(struct pair_list_func *list, char *key, struct ast *value)
+#include "hash_map.h"
+
+struct pair_list_func *list_func_prepend(struct pair_list_func *list, char *key,
+                                         struct ast *value)
 {
     struct pair_list_func *new = malloc(sizeof(struct pair_list_func));
     if (new == NULL)
@@ -30,7 +31,7 @@ struct hash_map_func *hash_map_func_init(size_t size)
     return new;
 }
 
-struct ast * find_func(struct pair_list_func *list, char *key)
+struct ast *find_func(struct pair_list_func *list, char *key)
 {
     struct pair_list_func *actu = list;
     while (actu != NULL)
@@ -44,10 +45,8 @@ struct ast * find_func(struct pair_list_func *list, char *key)
     return NULL;
 }
 
-
-
-bool hash_map_func_insert(struct hash_map_func *hash_map_func, char *key, struct ast *value,
-                     bool *updated)
+bool hash_map_func_insert(struct hash_map_func *hash_map_func, char *key,
+                          struct ast *value, bool *updated)
 {
     *updated = false;
     if (hash_map_func == NULL)
@@ -67,7 +66,7 @@ bool hash_map_func_insert(struct hash_map_func *hash_map_func, char *key, struct
     {
         if (strcmp(actu->key, key) == 0)
         {
-            free(actu->value); //free ast ?
+            free(actu->value); // free ast ?
             free(key);
             actu->value = value;
             *updated = true;
@@ -77,7 +76,8 @@ bool hash_map_func_insert(struct hash_map_func *hash_map_func, char *key, struct
     }
     if (*updated == false)
     {
-        struct pair_list_func *a = list_func_prepend(hash_map_func->data[ind], key, value);
+        struct pair_list_func *a =
+            list_func_prepend(hash_map_func->data[ind], key, value);
         if (a == NULL)
             return false;
         hash_map_func->data[ind] = a;
@@ -92,23 +92,23 @@ void list_func_destroy(struct pair_list_func *list)
         return;
     }
     list_func_destroy(list->next);
-    if(list->value->type == u_if)
+    if (list->value->type == u_if)
     {
         free_if(list->value->cat.u_if);
     }
-    if(list->value->type == u_co_list)
+    if (list->value->type == u_co_list)
     {
         free_compound_list(list->value->cat.u_co_list);
     }
-    if(list->value->type == u_while)
+    if (list->value->type == u_while)
     {
         free_while(list->value->cat.u_while);
     }
-    if(list->value->type == u_until)
+    if (list->value->type == u_until)
     {
         free_until(list->value->cat.u_until);
     }
-    if(list->value->type == u_for)
+    if (list->value->type == u_for)
     {
         free_for(list->value->cat.u_for);
     }
@@ -126,7 +126,7 @@ void hash_map_func_free(struct hash_map_func *hash_map_func)
 
     for (size_t i = 0; i < hash_map_func->size; i++)
     {
-       list_func_destroy(hash_map_func->data[i]);
+        list_func_destroy(hash_map_func->data[i]);
     }
     free(hash_map_func->data);
     free(hash_map_func);

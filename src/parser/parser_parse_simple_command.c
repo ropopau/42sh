@@ -50,8 +50,8 @@ void append_temp_list(struct list *temp_list, struct simple_command *new)
     }
 }
 
-
-struct ast *create_ast_bis(struct list *temp_list, struct varlist *varlist, struct ast **res)
+struct ast *create_ast_bis(struct list *temp_list, struct varlist *varlist,
+                           struct ast **res)
 {
     struct var_and_redir *new = malloc(sizeof(struct var_and_redir));
     new->redir_list = temp_list;
@@ -61,7 +61,8 @@ struct ast *create_ast_bis(struct list *temp_list, struct varlist *varlist, stru
     return *res;
 }
 
-enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer){
+enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer)
+{
     struct token token = lexer_peek(lexer);
     struct varlist *varlist = create_varlist();
     struct list *temp_list = create_list();
@@ -83,7 +84,7 @@ enum parser_status parse_simple_command(struct ast **res, struct lexer *lexer){
             temp_prefix = NULL;
         }
     }
-    
+
     token = lexer_peek(lexer);
     if (token.type == TOKEN_WORDS || token.type == TOKEN_NEGA)
     {

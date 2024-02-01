@@ -12,7 +12,8 @@
 
 */
 
-enum parser_status parse_else_clause(struct ast **res, struct lexer *lexer){
+enum parser_status parse_else_clause(struct ast **res, struct lexer *lexer)
+{
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_ELSE)
     {

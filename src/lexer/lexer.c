@@ -145,9 +145,6 @@ struct token parse_input_for_tok(struct lexer *lexer)
 
 // recupere seulement le jeton sans avancer dans le input
 
-
-
-
 struct token double_lexer_peek(struct lexer *lexer)
 {
     char *temp_input = lexer->input;
@@ -164,8 +161,6 @@ struct token double_lexer_peek(struct lexer *lexer)
     lexer->temp_tok = temptok2;
     return tmp;
 }
-
-
 
 struct token lexer_peek(struct lexer *lexer)
 {

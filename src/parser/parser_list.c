@@ -38,9 +38,9 @@ void append_list(struct list *list, struct ast *ast)
     return;
 }
 
-void free_func(struct func * func)
+void free_func(struct func *func)
 {
-    if(func == NULL)
+    if (func == NULL)
         return;
     free(func);
 }

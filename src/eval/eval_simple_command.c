@@ -48,7 +48,8 @@ char *my_itoa(int value, char *s)
     return s;
 }
 
-static void n_args2(size_t min, size_t max, struct simple_command *com, struct hash_map *vars)
+static void n_args2(size_t min, size_t max, struct simple_command *com,
+                    struct hash_map *vars)
 {
     int decalage = min;
 
@@ -92,13 +93,12 @@ int execute_command(struct simple_command *com, struct hash_map *vars)
         ret = pexport(com->args[1], vars);
     else if (strcmp(com->args[0], "unset") == 0)
         ret = unset(vars, com->args);
-    else if(hash_map_func_get(vars->func,com->args[0]) != NULL)
+    else if (hash_map_func_get(vars->func, com->args[0]) != NULL)
     {
-
-        struct hash_map * copy_vars = hash_map_dup(vars);
-        n_args2(1,com->taille-1,com,copy_vars);
-        struct ast * func_body = hash_map_func_get(vars->func,com->args[0]);
-        ret = execute_type_func(func_body,copy_vars);
+        struct hash_map *copy_vars = hash_map_dup(vars);
+        n_args2(1, com->taille - 1, com, copy_vars);
+        struct ast *func_body = hash_map_func_get(vars->func, com->args[0]);
+        ret = execute_type_func(func_body, copy_vars);
         hash_map_free(copy_vars);
     }
     else
@@ -270,9 +270,11 @@ int execute_redir(struct simple_command *com, struct hash_map *vars)
     return ret;
 }
 
-static void free_cpy(struct simple_command *com){
+static void free_cpy(struct simple_command *com)
+{
     int i = 0;
-    while (com->args[i] != NULL){
+    while (com->args[i] != NULL)
+    {
         free(com->args[i]);
         i++;
     }
@@ -280,18 +282,20 @@ static void free_cpy(struct simple_command *com){
     free(com);
 }
 
-static struct simple_command *cpy_com(struct simple_command *com){
+static struct simple_command *cpy_com(struct simple_command *com)
+{
     struct simple_command *new = malloc(sizeof(struct simple_command));
     size_t oldtaille = com->taille;
-    
+
     char **new_args = calloc(oldtaille, sizeof(char *));
-    
-    for (size_t i = 0; i < oldtaille - 1; i++){
+
+    for (size_t i = 0; i < oldtaille - 1; i++)
+    {
         char *argi = calloc(128, 1);
         strcpy(argi, com->args[i]);
         new_args[i] = argi;
     }
-    
+
     new->taille = oldtaille;
     new->args = new_args;
     new->redir_list = com->redir_list;
@@ -338,8 +342,8 @@ int execute_simple_command(struct simple_command *com, struct hash_map *vars)
 
         if (com->redir_list->head != NULL)
             ret = execute_redir(cpy, vars);
-        else 
-            ret =execute_command(cpy, vars);
+        else
+            ret = execute_command(cpy, vars);
         free_cpy(cpy);
         return ret;
     }

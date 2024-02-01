@@ -16,7 +16,8 @@ void print_error(struct token token);
             ;
 */
 
-enum parser_status parse(struct ast **res, struct lexer *lexer){
+enum parser_status parse(struct ast **res, struct lexer *lexer)
+{
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_EOF || token.type == TOKEN_BN)
     {

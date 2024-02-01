@@ -89,7 +89,7 @@ void print_apply_ws(char *str, int escaped)
 void update_option(char *partstr, int *pt_esc, int *pt_nl)
 {
     // Si c'est une option.
-    *pt_nl = (containstr(partstr, 'n') > -1) ? 0 : 1;
+    *pt_nl = (containstr(partstr, 'n') > -1 || *pt_nl == 0) ? 0 : 1;
     int small_e_ind = containstr(partstr, 'e');
     int big_e_ind = containstr(partstr, 'E');
     if (small_e_ind > big_e_ind)
@@ -97,7 +97,7 @@ void update_option(char *partstr, int *pt_esc, int *pt_nl)
 }
 
 // -e applique les \n\t
-// -E n'applique pas
+// -E n'applique pau
 // -n ne rajoute pas le \n a la fin du echo
 int echo(char **args)
 {

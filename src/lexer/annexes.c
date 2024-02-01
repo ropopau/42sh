@@ -80,17 +80,25 @@ static int verif_redir(struct lexer *lexer, enum token_type tok, char actu)
     return 0;
 }
 
-
-static int endofexp_bracket(struct lexer *lexer, char end){
+static int endofexp_bracket(struct lexer *lexer, char end)
+{
     lexer->current_tok.value[strlen(lexer->current_tok.value)] =
         lexer->input[lexer->pos];
     lexer->pos++;
     while (lexer->input[lexer->pos] != end)
     {
-        if (lexer->input[lexer->pos] != '\0'
-            && lexer->input[lexer->pos] == ';'
-            && isblank(lexer->input[lexer->pos]))
-            return 0;
+        if (end == ')')
+        {
+            if (lexer->input[lexer->pos] == '\0')
+                return 0;
+        }
+        else
+        {
+            if (lexer->input[lexer->pos] == '\0'
+                || lexer->input[lexer->pos] == ';')
+                return 0;
+        }
+
         lexer->current_tok.value[strlen(lexer->current_tok.value)] =
             lexer->input[lexer->pos];
         lexer->pos++;
@@ -99,7 +107,7 @@ static int endofexp_bracket(struct lexer *lexer, char end){
     lexer->current_tok.value[strlen(lexer->current_tok.value)] =
         lexer->input[lexer->pos];
     lexer->pos++;
-    
+
     return 1;
 }
 
@@ -112,13 +120,16 @@ static int endofexp(struct lexer *lexer)
         lexer->current_tok = new_tok(TOKEN_WORDS, val);
         addfront_free(lexer, lexer->current_tok);
     }
+    lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+        lexer->input[lexer->pos];
+    lexer->pos++;
     int res = 1;
     if (lexer->input[lexer->pos] == '{')
         res = endofexp_bracket(lexer, '}');
     else if (lexer->input[lexer->pos] == '(')
         res = endofexp_bracket(lexer, ')');
     else if (lexer->input[lexer->pos] == '`')
-        res =endofexp_bracket(lexer, '`');
+        res = endofexp_bracket(lexer, '`');
     else
     {
         while (lexer->input[lexer->pos] != '\0'

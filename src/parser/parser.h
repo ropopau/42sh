@@ -20,7 +20,8 @@ enum parser_status parse_list(struct ast **, struct lexer *);
 enum parser_status parse_and_or(struct ast **, struct lexer *);
 enum parser_status parse_pipeline(struct ast **, struct lexer *);
 enum parser_status parse_command(struct ast **, struct lexer *);
-enum parser_status parse_prefix(struct ast **, struct lexer *, struct varlist *);
+enum parser_status parse_prefix(struct ast **, struct lexer *,
+                                struct varlist *);
 enum parser_status parse_redirection(struct ast **, struct lexer *);
 enum parser_status parse_shell_command(struct ast **, struct lexer *);
 enum parser_status parse_rule_if(struct ast **, struct lexer *);

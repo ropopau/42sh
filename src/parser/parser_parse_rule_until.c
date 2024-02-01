@@ -5,7 +5,8 @@
 #include "ast.h"
 #include "parser.h"
 
-enum parser_status parse_rule_until(struct ast **res, struct lexer *lexer){
+enum parser_status parse_rule_until(struct ast **res, struct lexer *lexer)
+{
     struct ast *ltemp = NULL;
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_UNTIL)

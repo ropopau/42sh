@@ -31,7 +31,6 @@ int execute_pipe(struct list *list, struct hash_map *vars)
             ret = execute_for(temp->item->cat.u_for, vars);
         if (temp->item->type == u_func)
             ret = execute_func(temp->item->cat.u_func, vars);
-
     }
     else
         ret = exec_pipe(list, vars);

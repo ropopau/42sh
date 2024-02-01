@@ -7,10 +7,8 @@
 #include "ast.h"
 #include "parser.h"
 
-
 void free_var_and_redir(struct var_and_redir *a)
 {
-
     free_list(a->redir_list);
     free_varlist(a->varlist);
     free(a);

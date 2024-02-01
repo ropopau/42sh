@@ -7,6 +7,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
 #include "../misc/expansions/expand.h"
 #include "eval.h"
 
@@ -41,15 +42,14 @@ void set_to_hash(struct varlist *varlist, struct hash_map *vars)
 
         char *valeur = expand(copied, vars);
         free(copied);
-        
-        
 
         hash_map_insert(vars, cle, valeur, &updated);
         actu = actu->next;
     }
 }
 
-int execute_var_and_redir(struct var_and_redir *var, struct hash_map *vars){
+int execute_var_and_redir(struct var_and_redir *var, struct hash_map *vars)
+{
     int ret = 0;
     ret = execute_redir_list(var->redir_list);
     if (var->varlist->to_env == 1)

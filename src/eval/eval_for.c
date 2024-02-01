@@ -1,10 +1,10 @@
 #include "eval.h"
-static void simple_free(struct co_list_item *actu){
+static void simple_free(struct co_list_item *actu)
+{
     if (actu == NULL)
         return;
     simple_free(actu->next);
     free(actu);
-
 }
 
 int execute_for(struct pfor *pfor, struct hash_map *vars)
@@ -25,16 +25,17 @@ int execute_for(struct pfor *pfor, struct hash_map *vars)
         // Nom de la variable a expand
         char *var_name = calloc(128, sizeof(char)); // i
         strcpy(var_name, pfor->name);
-        
+
         // On recupere l element suivant dans l iteration
         char *var_value = calloc(128, sizeof(char)); // 1 2 3 4 5
         strcpy(var_value, pfor->range->cat.u_simple_command->args[e]);
         // On ajoute ou ecrease la valeur de la variable nam
         hash_map_insert(vars, var_name, var_value, &updated);
-        
+
         new = create_co_list();
         struct co_list_item *actu = pfor->pdo->cat.u_co_list->head;
-        while (actu != NULL){
+        while (actu != NULL)
+        {
             co_append_list(new, actu->item);
             actu = actu->next;
         }

@@ -11,7 +11,8 @@
 
 */
 
-enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer){
+enum parser_status parse_pipeline(struct ast **res, struct lexer *lexer)
+{
     struct ast *ltemp = NULL;
     struct ast *nega = NULL;
     struct token token = lexer_peek(lexer);

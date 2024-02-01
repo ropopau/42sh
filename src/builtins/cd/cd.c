@@ -49,7 +49,7 @@ int my_cd(char **argv, struct hash_map *vars)
 
         hash_map_insert(vars, var_old, old_pwd, &updated);
         hash_map_insert(vars, var_cur, pwd, &updated);
-        
+
         setenv("PWD", pwd, 1);
         if (is_t)
             printf("%s\n", pwd);

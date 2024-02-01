@@ -13,7 +13,8 @@
 
 */
 
-enum parser_status parse_rule_if(struct ast **res, struct lexer *lexer){
+enum parser_status parse_rule_if(struct ast **res, struct lexer *lexer)
+{
     struct ast *ltemp = NULL;
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_IF)

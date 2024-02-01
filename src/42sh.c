@@ -56,14 +56,14 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         f = ok;
     if (f == NULL)
     {
-    hash_map_func_free(vars->func);
+        hash_map_func_free(vars->func);
         hash_map_free(vars);
         return 2;
     }
     struct lexer *lexer = lexer_new(f);
     if (lexer == NULL)
     {
-    hash_map_func_free(vars->func);
+        hash_map_func_free(vars->func);
         hash_map_free(vars);
         return 0;
     }

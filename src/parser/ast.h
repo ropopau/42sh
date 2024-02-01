@@ -106,13 +106,11 @@ struct simple_command
     struct varlist *varlist;
 };
 
-
 struct var_and_redir
 {
     struct list *redir_list;
     struct varlist *varlist;
 };
-
 
 struct varlist_item
 {
@@ -131,13 +129,13 @@ struct varlist
 struct func
 {
     char *name;
-    struct ast * body;
+    struct ast *body;
 };
 struct ast
 {
     union u_ast
     {
-        struct func * u_func;
+        struct func *u_func;
         struct redir *u_redir;
         struct pif *u_if;
         struct co_list *u_co_list;

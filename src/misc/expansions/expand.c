@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "expand.h"
 
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,7 +13,7 @@
 static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
 {
     lexer_free(lexer);
-    hash_map_func_free(vars->func);
+    //    hash_map_func_free(vars->func);
     hash_map_free(vars);
     fclose(f);
 }
@@ -49,14 +50,14 @@ static int launch3(FILE *f, struct hash_map *vars)
 {
     if (f == NULL)
     {
-    hash_map_func_free(vars->func);
+        hash_map_func_free(vars->func);
         hash_map_free(vars);
         return 2;
     }
     struct lexer *lexer = lexer_new(f);
     if (lexer == NULL)
     {
-    hash_map_func_free(vars->func);
+        hash_map_func_free(vars->func);
         hash_map_free(vars);
         return 0;
     }
@@ -80,9 +81,8 @@ static int launch3(FILE *f, struct hash_map *vars)
     return ret;
 }
 
-
-
-static int get_varname_normal(char *varname, char *oldstr){
+static int get_varname_normal(char *varname, char *oldstr)
+{
     // Si la variable commence mal,
     int cpt = 0;
     if (!(*oldstr >= 'a' && *oldstr <= 'z')
@@ -109,8 +109,8 @@ static int get_varname_normal(char *varname, char *oldstr){
     return cpt;
 }
 
-
-static int get_varname_bracket(char *varname, char *oldstr){
+static int get_varname_bracket(char *varname, char *oldstr)
+{
     // Si la variable commence mal,
     int cpt = 0;
     oldstr++;
@@ -144,13 +144,15 @@ static int get_varname_bracket(char *varname, char *oldstr){
     return cpt;
 }
 
-static int get_varname_com_sub(char *varname, char *oldstr){
+static int get_varname_com_sub(char *varname, char *oldstr)
+{
     // Si la variable commence mal,
     int cpt = 0;
     int is_bracket = (*oldstr == '(') ? 1 : 0;
     oldstr++;
     cpt++;
-    while (*oldstr != ')' && *oldstr != '`'){
+    while (*oldstr != ')' && *oldstr != '`')
+    {
         if (*oldstr == '\n' || *oldstr == '\0')
             return -1;
         *varname = *oldstr;
@@ -158,19 +160,22 @@ static int get_varname_com_sub(char *varname, char *oldstr){
         oldstr++;
         cpt++;
     }
-    if (!((*oldstr == ')' && is_bracket == 1) || (*oldstr == '`' && is_bracket == 0)))
+    if (!((*oldstr == ')' && is_bracket == 1)
+          || (*oldstr == '`' && is_bracket == 0)))
         return -1;
     oldstr++;
     cpt++;
     return cpt;
 }
 
-static char *expand_command(char **oldstr, struct hash_map *vars){
+static char *expand_command(char **oldstr, struct hash_map *vars)
+{
     char *varname = calloc(128, 1);
     char *command = calloc(128, 1);
     int res = get_varname_com_sub(command, *oldstr);
     // Fichier contenant la commande
-    if (res == -1){
+    if (res == -1)
+    {
         free(command);
         return varname;
     }
@@ -178,30 +183,25 @@ static char *expand_command(char **oldstr, struct hash_map *vars){
     int pipeline[2];
     int temp = dup(STDOUT_FILENO);
 
-    if( pipe(pipeline) != 0 ) 
+    if (pipe(pipeline) != 0)
         exit(2);
 
     dup2(pipeline[1], STDOUT_FILENO);
     close(pipeline[1]);
-
-    launch3(file, vars);
+    struct hash_map *sub_vars = hash_map_dup(vars);
+    launch3(file, sub_vars);
     fflush(stdout);
 
-    FILE *f;
-    f = fdopen(pipeline[0], "r"); // File not correct
-    fseek(f, 0L, SEEK_END);
-    long len_file = ftell(f);
-    fclose(f);
-    if (len_file > 0) // Verify if the file is not empty
-        read(pipeline[0], varname, 128);
-    
+    fcntl(pipeline[0], F_SETFL, O_NONBLOCK);
+    ssize_t nb = read(pipeline[0], varname, 128);
+    varname[nb - 1] = '\0';
 
     dup2(temp, STDOUT_FILENO);
-    
+
+    free(command);
     *oldstr += res;
     return varname;
 }
-
 
 // Recupere le nom de la valeur
 static int get_varname(char *varname, char *oldstr)
@@ -211,7 +211,7 @@ static int get_varname(char *varname, char *oldstr)
         cpt += get_varname_bracket(varname, oldstr);
     else
         cpt += get_varname_normal(varname, oldstr);
-    
+
     return cpt;
 }
 

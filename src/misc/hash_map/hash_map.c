@@ -89,9 +89,11 @@ struct hash_map *hash_map_dup(struct hash_map *old)
 {
     struct hash_map *new = hash_map_init(old->size);
     new->func = old->func;
-    for (size_t i = 0; i < old->size; i++){
+    for (size_t i = 0; i < old->size; i++)
+    {
         struct pair_list *actu = old->data[i];
-        while (actu != NULL){
+        while (actu != NULL)
+        {
             char *cpy_key = calloc(128, 1);
             char *cpy_val = calloc(128, 1);
             strcpy(cpy_key, actu->key);
@@ -103,8 +105,6 @@ struct hash_map *hash_map_dup(struct hash_map *old)
     }
     return new;
 }
-
-
 
 void list_destroy(struct pair_list *list)
 {

@@ -17,17 +17,13 @@ static void in(struct lexer *lexer, struct pfor *new, struct token *token)
     struct simple_command *n = create_simple_command(lexer);
     (rtemp)->cat.u_simple_command = n;
     (rtemp)->type = u_simple_command;
-    while (token->type != TOKEN_OP 
-            && token->type != TOKEN_PIPE 
-            && token->type != TOKEN_BN 
-            && token->type != TOKEN_PV 
-            && token->type != TOKEN_REDIR 
-            && token->type != TOKEN_EOF 
-            && token->type != TOKEN_ERROR 
-            && token->type != TOKEN_ASS_WORDS)
+    while (token->type != TOKEN_OP && token->type != TOKEN_PIPE
+           && token->type != TOKEN_BN && token->type != TOKEN_PV
+           && token->type != TOKEN_REDIR && token->type != TOKEN_EOF
+           && token->type != TOKEN_ERROR && token->type != TOKEN_ASS_WORDS)
     {
         lexer_pop(lexer);
-        append_simple_command((rtemp)->cat.u_simple_command , lexer);
+        append_simple_command((rtemp)->cat.u_simple_command, lexer);
         *token = lexer_peek(lexer);
     }
     new->range = rtemp;
@@ -39,7 +35,9 @@ static void in(struct lexer *lexer, struct pfor *new, struct token *token)
     }
 }
 
-static int short_parse_for(struct lexer *lexer, struct pfor *new, struct token token){
+static int short_parse_for(struct lexer *lexer, struct pfor *new,
+                           struct token token)
+{
     while (token.type == TOKEN_BN)
     {
         lexer_pop(lexer);
@@ -63,20 +61,17 @@ static int short_parse_for(struct lexer *lexer, struct pfor *new, struct token t
     return 0;
 }
 
-enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer){
+enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer)
+{
     struct token token = lexer_peek(lexer);
     if (token.type == TOKEN_FOR)
     {
         lexer_pop(lexer);
         token = lexer_peek(lexer);
-        if (token.type != TOKEN_OP 
-                && token.type != TOKEN_PIPE 
-                && token.type != TOKEN_BN 
-                && token.type != TOKEN_PV 
-                && token.type != TOKEN_REDIR 
-                && token.type != TOKEN_EOF 
-                && token.type != TOKEN_ERROR 
-                && token.type != TOKEN_ASS_WORDS)
+        if (token.type != TOKEN_OP && token.type != TOKEN_PIPE
+            && token.type != TOKEN_BN && token.type != TOKEN_PV
+            && token.type != TOKEN_REDIR && token.type != TOKEN_EOF
+            && token.type != TOKEN_ERROR && token.type != TOKEN_ASS_WORDS)
         {
             lexer_pop(lexer);
             *res = ast_new(u_for);
@@ -93,7 +88,7 @@ enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer){
                     token = lexer_peek(lexer);
                 }
                 return PARSER_OK;
-            } 
+            }
             if (token.type == TOKEN_WORDS)
             {
                 lexer_pop(lexer);
