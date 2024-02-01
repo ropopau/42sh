@@ -7,6 +7,11 @@
 
 static void in(struct lexer *lexer, struct pfor *new, struct token *token)
 {
+    while (token->type == TOKEN_BN)
+    {
+        lexer_pop(lexer);
+        *token = lexer_peek(lexer);
+    }
     *token = lexer_peek(lexer);
     struct ast *rtemp = ast_new(u_simple_command);
     struct simple_command *n = create_simple_command(lexer);
@@ -80,18 +85,14 @@ enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer){
             (*res)->cat.u_for = new;
             (*res)->type = u_for;
             token = lexer_peek(lexer);
-            while (token.type == TOKEN_BN)
-            {
-                lexer_pop(lexer);
-                token = lexer_peek(lexer);
-            }
             if (token.type == TOKEN_PV)
             {
-                lexer_pop(lexer);
-                token = lexer_peek(lexer);
-                int ret = short_parse_for(lexer, new, token);
-                if (ret == 1)
-                    return PARSER_OK;
+                while (token.type != TOKEN_EOF)
+                {
+                    lexer_pop(lexer);
+                    token = lexer_peek(lexer);
+                }
+                return PARSER_OK;
             } 
             if (token.type == TOKEN_WORDS)
             {

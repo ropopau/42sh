@@ -9,6 +9,8 @@ static void simple_free(struct co_list_item *actu){
 
 int execute_for(struct pfor *pfor, struct hash_map *vars)
 {
+    if (pfor->pdo == NULL)
+        return 0;
     // Nombre d'arguments
     size_t size = pfor->range->cat.u_simple_command->taille;
     int ret = 0;
