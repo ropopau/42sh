@@ -144,6 +144,29 @@ struct token parse_input_for_tok(struct lexer *lexer)
 }
 
 // recupere seulement le jeton sans avancer dans le input
+
+
+
+
+struct token double_lexer_peek(struct lexer *lexer)
+{
+    char *temp_input = lexer->input;
+    int temp_pos = lexer->pos;
+    struct token temptok = lexer->current_tok;
+    struct token temptok2 = lexer->temp_tok;
+
+    parse_input_for_tok(lexer);
+    struct token tmp = parse_input_for_tok(lexer);
+
+    lexer->pos = temp_pos;
+    lexer->input = temp_input;
+    lexer->current_tok = temptok;
+    lexer->temp_tok = temptok2;
+    return tmp;
+}
+
+
+
 struct token lexer_peek(struct lexer *lexer)
 {
     char *temp_input = lexer->input;

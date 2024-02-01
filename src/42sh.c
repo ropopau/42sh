@@ -14,6 +14,7 @@
 static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
 {
     lexer_free(lexer);
+    hash_map_func_free(vars->func);
     hash_map_free(vars);
     fclose(f);
 }
@@ -38,6 +39,11 @@ static int get_command_lines(struct lexer *lexer, struct hash_map *vars,
             return -777;
         }
     }
+    if (ast != NULL)
+    {
+        ret = execute_ast(ast, vars);
+        free_ast(ast);
+    }
     return ret;
 }
 
@@ -50,12 +56,14 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
         f = ok;
     if (f == NULL)
     {
+    hash_map_func_free(vars->func);
         hash_map_free(vars);
         return 2;
     }
     struct lexer *lexer = lexer_new(f);
     if (lexer == NULL)
     {
+    hash_map_func_free(vars->func);
         hash_map_free(vars);
         return 0;
     }
@@ -74,11 +82,6 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     {
         free_launch(lexer, f, vars);
         return 2;
-    }
-    if (ast != NULL)
-    {
-        ret = execute_ast(ast, vars);
-        free_ast(ast);
     }
     free_launch(lexer, f, vars);
     return ret;
@@ -123,6 +126,7 @@ int main(int argc, char *argv[])
 {
     int ret = 0;
     struct hash_map *vars = hash_map_init(8);
+    vars->func = hash_map_func_init(8);
     init_vars(vars);
     if (argc == 1 && isatty(STDIN_FILENO) == 1)
     {

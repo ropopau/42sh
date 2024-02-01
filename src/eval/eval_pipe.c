@@ -29,6 +29,8 @@ int execute_pipe(struct list *list, struct hash_map *vars)
             ret = execute_compound_list(temp->item->cat.u_co_list, vars);
         if (temp->item->type == u_for)
             ret = execute_for(temp->item->cat.u_for, vars);
+        if (temp->item->type == u_func)
+            ret = execute_func(temp->item->cat.u_func, vars);
 
     }
     else
@@ -57,6 +59,8 @@ static int execute_by_type(struct list_item *temp, struct hash_map *vars)
         ret = execute_compound_list(temp->item->cat.u_co_list, vars);
     if (temp->item->type == u_for)
         ret = execute_for(temp->item->cat.u_for, vars);
+    if (temp->item->type == u_func)
+        ret = execute_func(temp->item->cat.u_func, vars);
     return ret;
 }
 

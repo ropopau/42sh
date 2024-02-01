@@ -61,6 +61,7 @@ struct token parse_input_for_tok(struct lexer *lexer);
  * meant to help the parser check if the next token matches some rule.
  */
 struct token lexer_peek(struct lexer *lexer);
+struct token double_lexer_peek(struct lexer *lexer);
 
 /**
  * \brief Returns the next token, and removes it from the stream:

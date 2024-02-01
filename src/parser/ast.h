@@ -5,6 +5,7 @@
 
 enum ast_type
 {
+    u_func,
     u_redir,
     u_if,
     u_co_list,
@@ -126,10 +127,16 @@ struct varlist
     int to_env;
 };
 
+struct func
+{
+    char *name;
+    struct ast * body;
+};
 struct ast
 {
     union u_ast
     {
+        struct func * u_func;
         struct redir *u_redir;
         struct pif *u_if;
         struct co_list *u_co_list;

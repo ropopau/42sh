@@ -68,6 +68,11 @@ int execute_command(struct simple_command *com, struct hash_map *vars)
         ret = pexport(com->args[1], vars);
     else if (strcmp(com->args[0], "unset") == 0)
         ret = unset(vars, com->args);
+    else if(hash_map_func_get(vars->func,com->args[0]) != NULL)
+    {
+        struct ast * func_body = hash_map_func_get(vars->func,com->args[0]);
+        ret = execute_type_func(func_body,vars);
+    }
     else
     {
         int statval = 0;

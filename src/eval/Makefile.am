@@ -12,6 +12,7 @@ libeval_a_SOURCES =  \
 					   eval_pipe.c \
 					   eval_redirection.c \
 					   eval_and_or.c \
+					   eval_func.c \
 					   eval_var_and_redir.c \
 					   eval_for.c
 

@@ -30,6 +30,7 @@ enum parser_status parse_rule_for(struct ast **, struct lexer *);
 enum parser_status parse_else_clause(struct ast **, struct lexer *);
 enum parser_status parse_compound_list(struct ast **, struct lexer *);
 enum parser_status parse_simple_command(struct ast **, struct lexer *);
+enum parser_status parse_funcdec(struct ast **, struct lexer *);
 enum parser_status parse_element(struct ast **, struct lexer *);
 
 struct simple_command *create_simple_command(struct lexer *lexer);

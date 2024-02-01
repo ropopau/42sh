@@ -28,7 +28,7 @@ libparser_a_SOURCES =  \
 						parser_parse_rule_for.c \
 						parser_parse_shell_command.c \
 						parser_parse_simple_command.c \
-						parser_parse_simple_command.c \
+						parser_parse_funcdec.c \
 						parser_parse_redirection.c \
 						parser_parse_prefix.c 
 

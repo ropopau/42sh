@@ -14,8 +14,17 @@
 */
 
 enum parser_status parse_command(struct ast **res, struct lexer *lexer){
+
     struct token token = lexer_peek(lexer);
-    if (token.type == TOKEN_IF || token.type == TOKEN_WHILE
+    struct token token2 = double_lexer_peek(lexer);
+    if(token.type == TOKEN_WORDS && token2.type == TOKEN_PAR_O)
+    {
+        if (parse_funcdec(res,lexer) == PARSER_OK)
+        {
+            return PARSER_OK;
+        }
+    }
+    else if (token.type == TOKEN_IF || token.type == TOKEN_WHILE
         || token.type == TOKEN_UNTIL || token.type == TOKEN_ACC_O ||
         token.type == TOKEN_FOR)
     {

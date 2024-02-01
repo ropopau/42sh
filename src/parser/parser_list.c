@@ -38,6 +38,13 @@ void append_list(struct list *list, struct ast *ast)
     return;
 }
 
+void free_func(struct func * func)
+{
+    if(func == NULL)
+        return;
+    free(func);
+}
+
 void free_list(struct list *list)
 {
     if (list == NULL)
@@ -81,6 +88,10 @@ void free_list(struct list *list)
         else if (temp->item->type == u_var_and_redir)
         {
             free_var_and_redir(temp->item->cat.u_var_and_redir);
+        }
+        else if (temp->item->type == u_func)
+        {
+            free_func(temp->item->cat.u_func);
         }
         else if (temp->item->type == u_redir)
         {
