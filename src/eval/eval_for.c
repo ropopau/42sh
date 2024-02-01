@@ -27,7 +27,6 @@ int execute_for(struct pfor *pfor, struct hash_map *vars)
         // On recupere l element suivant dans l iteration
         char *var_value = calloc(128, sizeof(char)); // 1 2 3 4 5
         strcpy(var_value, pfor->range->cat.u_simple_command->args[e]);
-        printf("var: name: %s AND value: %s\n", var_name, var_value);
         // On ajoute ou ecrease la valeur de la variable nam
         hash_map_insert(vars, var_name, var_value, &updated);
         
