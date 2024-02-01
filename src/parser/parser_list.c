@@ -84,7 +84,7 @@ void free_list(struct list *list)
         }
         else if (temp->item->type == u_redir)
         {
-            free_list(temp->item->cat.u_redir_list);
+            free_redir(temp->item->cat.u_redir);
         }
         else if (temp->item->type == u_for)
         {
