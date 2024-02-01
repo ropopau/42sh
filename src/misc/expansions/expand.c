@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include "expand.h"
 
 #include <stdio.h>
@@ -8,30 +9,91 @@
 #include "../../eval/eval.h"
 #include "../../parser/parser.h"
 
-// Recupere le nom de la valeur
-static int get_varname(char *varname, char *oldstr)
+static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
 {
-    int cpt = 0;
-    int is_bracket = 0;
-    if (*oldstr == '{')
+    lexer_free(lexer);
+    hash_map_func_free(vars->func);
+    hash_map_free(vars);
+    fclose(f);
+}
+
+static int get_command_lines(struct lexer *lexer, struct hash_map *vars,
+                             struct ast *ast, int status)
+{
+    int ret = 0;
+    while (lexer->current_tok.type != TOKEN_EOF)
     {
-        oldstr++;
-        cpt++;
-        is_bracket = 1;
+        if (ast != NULL)
+        {
+            ret = execute_ast(ast, vars);
+            free_ast(ast);
+        }
+        ast = NULL;
+        status = parse(&ast, lexer);
+        if (status == PARSER_UNEXPECTED_TOKEN)
+        {
+            if (ast != NULL)
+                free_ast(ast);
+            return -777;
+        }
     }
+    if (ast != NULL)
+    {
+        ret = execute_ast(ast, vars);
+        free_ast(ast);
+    }
+    return ret;
+}
+
+static int launch3(FILE *f, struct hash_map *vars)
+{
+    if (f == NULL)
+    {
+    hash_map_func_free(vars->func);
+        hash_map_free(vars);
+        return 2;
+    }
+    struct lexer *lexer = lexer_new(f);
+    if (lexer == NULL)
+    {
+    hash_map_func_free(vars->func);
+        hash_map_free(vars);
+        return 0;
+    }
+    struct ast *ast = NULL;
+    enum parser_status status = parse(&ast, lexer);
+    int ret = 0;
+    if (status == PARSER_UNEXPECTED_TOKEN)
+    {
+        if (ast != NULL)
+            free_ast(ast);
+        free_launch(lexer, f, vars);
+        return 2;
+    }
+    ret = get_command_lines(lexer, vars, ast, status);
+    if (ret == 777)
+    {
+        free_launch(lexer, f, vars);
+        return 2;
+    }
+    free_launch(lexer, f, vars);
+    return ret;
+}
+
+
+
+static int get_varname_normal(char *varname, char *oldstr){
     // Si la variable commence mal,
+    int cpt = 0;
     if (!(*oldstr >= 'a' && *oldstr <= 'z')
         && !(*oldstr >= 'A' && *oldstr <= 'Z')
         && !(*oldstr >= '0' && *oldstr <= '9') && *oldstr != '_'
         && *oldstr != '@' && *oldstr != '*' && *oldstr != '?' && *oldstr != '$'
         && *oldstr != '#')
-    {
-        if (is_bracket)
-            return -1;
-        return cpt;
-    }
+        return 0;
+
     *varname = *oldstr;
-    varname++;
+    varname += 1;
     oldstr++;
     cpt++;
     // Tant que la lettre correspond avec un nom de variable
@@ -40,18 +102,116 @@ static int get_varname(char *varname, char *oldstr)
            || (*oldstr >= '0' && *oldstr <= '9') || *oldstr == '_')
     {
         *varname = *oldstr;
-        varname++;
+        varname += 1;
+        oldstr++;
+        cpt++;
+    }
+    return cpt;
+}
+
+
+static int get_varname_bracket(char *varname, char *oldstr){
+    // Si la variable commence mal,
+    int cpt = 0;
+    oldstr++;
+    cpt++;
+    if (!(*oldstr >= 'a' && *oldstr <= 'z')
+        && !(*oldstr >= 'A' && *oldstr <= 'Z')
+        && !(*oldstr >= '0' && *oldstr <= '9') && *oldstr != '_'
+        && *oldstr != '@' && *oldstr != '*' && *oldstr != '?' && *oldstr != '$'
+        && *oldstr != '#')
+        return -1;
+
+    *varname = *oldstr;
+    varname += 1;
+    oldstr++;
+    cpt++;
+    // Tant que la lettre correspond avec un nom de variable
+    while ((*oldstr >= 'a' && *oldstr <= 'z')
+           || (*oldstr >= 'A' && *oldstr <= 'Z')
+           || (*oldstr >= '0' && *oldstr <= '9') || *oldstr == '_')
+    {
+        *varname = *oldstr;
+        varname += 1;
         oldstr++;
         cpt++;
     }
 
-    if (is_bracket)
-    {
-        if (*oldstr != '}')
+    if (*oldstr != '}')
+        return -1;
+    oldstr++;
+    cpt++;
+    return cpt;
+}
+
+static int get_varname_com_sub(char *varname, char *oldstr){
+    // Si la variable commence mal,
+    int cpt = 0;
+    int is_bracket = (*oldstr == '(') ? 1 : 0;
+    oldstr++;
+    cpt++;
+    while (*oldstr != ')' && *oldstr != '`'){
+        if (*oldstr == '\n' || *oldstr == '\0')
             return -1;
+        *varname = *oldstr;
+        varname += 1;
         oldstr++;
         cpt++;
     }
+    if (!((*oldstr == ')' && is_bracket == 1) || (*oldstr == '`' && is_bracket == 0)))
+        return -1;
+    oldstr++;
+    cpt++;
+    return cpt;
+}
+
+static char *expand_command(char **oldstr, struct hash_map *vars){
+    char *varname = calloc(128, 1);
+    char *command = calloc(128, 1);
+    int res = get_varname_com_sub(command, *oldstr);
+    // Fichier contenant la commande
+    if (res == -1){
+        free(command);
+        return varname;
+    }
+    FILE *file = fmemopen(command, strlen(command) + 1, "r");
+    int pipeline[2];
+    int temp = dup(STDOUT_FILENO);
+
+    if( pipe(pipeline) != 0 ) 
+        exit(2);
+
+    dup2(pipeline[1], STDOUT_FILENO);
+    close(pipeline[1]);
+
+    launch3(file, vars);
+    fflush(stdout);
+
+    FILE *f;
+    f = fdopen(pipeline[0], "r"); // File not correct
+    fseek(f, 0L, SEEK_END);
+    long len_file = ftell(f);
+    fclose(f);
+    if (len_file > 0) // Verify if the file is not empty
+        read(pipeline[0], varname, 128);
+    
+
+    dup2(temp, STDOUT_FILENO);
+    
+    *oldstr += res;
+    return varname;
+}
+
+
+// Recupere le nom de la valeur
+static int get_varname(char *varname, char *oldstr)
+{
+    int cpt = 0;
+    if (*oldstr == '{')
+        cpt += get_varname_bracket(varname, oldstr);
+    else
+        cpt += get_varname_normal(varname, oldstr);
+    
     return cpt;
 }
 
@@ -114,6 +274,7 @@ char *expand_var(char **oldstr, struct hash_map *vars)
 {
     char *varname = calloc(128, 1);
     int jmp = get_varname(varname, *oldstr);
+
     int res_v = verif_spe(oldstr, varname, vars, jmp);
     if (res_v == 1 || res_v == 2 || res_v == 3)
     {
@@ -123,7 +284,8 @@ char *expand_var(char **oldstr, struct hash_map *vars)
     if (jmp == -1)
     {
         free(varname);
-        return NULL;
+        fprintf(stderr, "expand: unexpected EOF\n");
+        exit(2);
     }
     if (jmp == 0)
     {
@@ -141,10 +303,6 @@ char *expand_var(char **oldstr, struct hash_map *vars)
     char *copied = calloc(128, 1);
     strcpy(copied, value);
     free(varname);
-    /*
-    char *ret = expand(copied, vars);
-    free(copied);
-    */
     return copied;
 }
 
@@ -225,8 +383,12 @@ char *expand(char *oldstr, struct hash_map *vars)
         if (*oldstr == '$' && escaped == 0 && quotings != 1)
         {
             oldstr++;
+            char *expanded = NULL;
+            if (*oldstr == '(' || *oldstr == '`')
+                expanded = expand_command(&oldstr, vars);
+            else
+                expanded = expand_var(&oldstr, vars);
 
-            char *expanded = expand_var(&oldstr, vars);
             if (expanded == NULL)
             {
                 free(expanded);
