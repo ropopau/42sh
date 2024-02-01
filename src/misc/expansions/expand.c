@@ -137,12 +137,15 @@ char *expand_var(char **oldstr, struct hash_map *vars)
         free(varname);
         return NULL;
     }
+
     char *copied = calloc(128, 1);
     strcpy(copied, value);
     free(varname);
+    /*
     char *ret = expand(copied, vars);
     free(copied);
-    return ret;
+    */
+    return copied;
 }
 
 void check_whitespace(char **oldstr, char **new_a)

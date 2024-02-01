@@ -306,7 +306,7 @@ int execute_simple_command(struct simple_command *com, struct hash_map *vars)
         cpy->taille = cpy->taille - nb_null;
         int ret;
         if (com->varlist != NULL && com->varlist->to_env == 1)
-            set_to_env(com->varlist);
+            set_to_env(com->varlist, vars);
 
         if (com->redir_list->head != NULL)
             ret = execute_redir(cpy, vars);
