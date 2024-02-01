@@ -79,6 +79,30 @@ static int verif_redir(struct lexer *lexer, enum token_type tok, char actu)
     free(cpy);
     return 0;
 }
+
+
+static int endofexp_bracket(struct lexer *lexer, char end){
+    lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+        lexer->input[lexer->pos];
+    lexer->pos++;
+    while (lexer->input[lexer->pos] != end)
+    {
+        if (lexer->input[lexer->pos] != '\0'
+            && lexer->input[lexer->pos] == ';'
+            && isblank(lexer->input[lexer->pos]))
+            return 0;
+        lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+            lexer->input[lexer->pos];
+        lexer->pos++;
+    }
+
+    lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+        lexer->input[lexer->pos];
+    lexer->pos++;
+    
+    return 1;
+}
+
 // Ajoute tout les element jusqu'a la fin de lexpansion
 static int endofexp(struct lexer *lexer)
 {
@@ -88,19 +112,13 @@ static int endofexp(struct lexer *lexer)
         lexer->current_tok = new_tok(TOKEN_WORDS, val);
         addfront_free(lexer, lexer->current_tok);
     }
+    int res = 1;
     if (lexer->input[lexer->pos] == '{')
-    {
-        while (lexer->input[lexer->pos] != '}')
-        {
-            if (lexer->input[lexer->pos] != '\0'
-                && lexer->input[lexer->pos] == ';'
-                && isblank(lexer->input[lexer->pos]))
-                return 0;
-            lexer->current_tok.value[strlen(lexer->current_tok.value)] =
-                lexer->input[lexer->pos];
-            lexer->pos++;
-        }
-    }
+        res = endofexp_bracket(lexer, '}');
+    else if (lexer->input[lexer->pos] == '(')
+        res = endofexp_bracket(lexer, ')');
+    else if (lexer->input[lexer->pos] == '`')
+        res =endofexp_bracket(lexer, '`');
     else
     {
         while (lexer->input[lexer->pos] != '\0'
@@ -113,7 +131,7 @@ static int endofexp(struct lexer *lexer)
             lexer->pos++;
         }
     }
-    return 1;
+    return res;
 }
 
 /* Nous avons choisis de recuperer uniquement des token words, et verifier

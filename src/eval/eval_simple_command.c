@@ -52,6 +52,8 @@ char *my_itoa(int value, char *s)
 int execute_command(struct simple_command *com, struct hash_map *vars)
 {
     int ret = -1;
+    if (com->args[0] == NULL)
+        return 0;
     if (strcmp(com->args[0], "echo") == 0)
         ret = echo(com->args);
     else if (strcmp(com->args[0], "true") == 0)
