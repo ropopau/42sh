@@ -48,6 +48,28 @@ char *my_itoa(int value, char *s)
     return s;
 }
 
+static void n_args2(size_t min, size_t max, struct simple_command *com, struct hash_map *vars)
+{
+    int decalage = min;
+
+    bool updated;
+    for (size_t i = min; i < max; i++)
+    {
+        char *key = calloc(16, 1);
+        char *value = calloc(128, 1);
+        my_itoa(i - decalage, key);
+        strcpy(value, com->args[i]);
+        hash_map_insert(vars, key, value, &updated);
+    }
+    char *key_nb = calloc(16, 1);
+    char *val_nb = calloc(128, 1);
+    key_nb[0] = '#';
+    int size = max - 1 - decalage;
+    if (size < 0)
+        size = 0;
+    my_itoa(size, val_nb);
+    hash_map_insert(vars, key_nb, val_nb, &updated);
+}
 
 int execute_command(struct simple_command *com, struct hash_map *vars)
 {
@@ -70,8 +92,12 @@ int execute_command(struct simple_command *com, struct hash_map *vars)
         ret = unset(vars, com->args);
     else if(hash_map_func_get(vars->func,com->args[0]) != NULL)
     {
+
+        struct hash_map * copy_vars = hash_map_dup(vars);
+        n_args2(1,com->taille-1,com,copy_vars);
         struct ast * func_body = hash_map_func_get(vars->func,com->args[0]);
-        ret = execute_type_func(func_body,vars);
+        ret = execute_type_func(func_body,copy_vars);
+        hash_map_free(copy_vars);
     }
     else
     {

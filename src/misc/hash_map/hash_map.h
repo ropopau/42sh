@@ -42,7 +42,7 @@ void hash_map_dump(struct hash_map *hash_map);
 char *hash_map_get(struct hash_map *hash_map, char *key);
 bool hash_map_remove(struct hash_map *hash_map, char *key);
 
-
+struct hash_map *hash_map_dup(struct hash_map *old);
 
 struct hash_map_func *hash_map_func_init(size_t size);
 bool hash_map_func_insert(struct hash_map_func *hash_map, char *key, struct ast *value,

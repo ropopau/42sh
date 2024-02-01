@@ -23,6 +23,7 @@ struct hash_map *hash_map_init(size_t size)
     struct hash_map *new = malloc(sizeof(struct hash_map));
     new->data = malloc(size * sizeof(struct pair_list));
     new->size = size;
+    new->func = NULL;
     for (size_t i = 0; i < size; i++)
     {
         new->data[i] = NULL;
@@ -83,6 +84,27 @@ bool hash_map_insert(struct hash_map *hash_map, char *key, char *value,
     }
     return true;
 }
+
+struct hash_map *hash_map_dup(struct hash_map *old)
+{
+    struct hash_map *new = hash_map_init(old->size);
+    new->func = old->func;
+    for (size_t i = 0; i < old->size; i++){
+        struct pair_list *actu = old->data[i];
+        while (actu != NULL){
+            char *cpy_key = calloc(128, 1);
+            char *cpy_val = calloc(128, 1);
+            strcpy(cpy_key, actu->key);
+            strcpy(cpy_val, actu->value);
+            bool updated;
+            hash_map_insert(new, cpy_key, cpy_val, &updated);
+            actu = actu->next;
+        }
+    }
+    return new;
+}
+
+
 
 void list_destroy(struct pair_list *list)
 {
