@@ -159,6 +159,39 @@ int co_list_execute_redir(struct co_list *co_list, struct hash_map *vars)
 
 int execute_compound_list(struct co_list *list, struct hash_map *vars)
 {
+    int ret = 0;
+    if(list->is_subshell == 1)
+    {
+        int statval = 0;
+        pid_t pid = fork();
+        if(pid == 0)
+        {
+
+            if (list->redir_list->head != NULL)
+            {
+                ret = co_list_execute_command(list, vars);
+                hash_map_free(vars);
+                exit(ret);
+            }
+            else
+            {
+                ret = co_list_execute_command(list, vars);
+                hash_map_func_free(vars->func);
+                hash_map_free(vars);
+                exit(ret);
+            }
+
+        }
+        else
+        {
+            waitpid(pid,&statval,0);
+            if(WIFEXITED(statval))
+            {
+                return WEXITSTATUS(statval);
+            }
+            return 2;
+        }
+    }
     if (list->redir_list->head != NULL)
     {
         return co_list_execute_redir(list, vars);

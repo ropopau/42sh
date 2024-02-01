@@ -41,6 +41,7 @@ struct co_list
     struct co_list_item *head;
     size_t size;
     struct list *redir_list;
+    int is_subshell;
 };
 
 struct co_list_item

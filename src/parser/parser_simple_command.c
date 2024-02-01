@@ -13,7 +13,7 @@ void free_simple_command(struct simple_command *res)
     }
     free_list(res->redir_list);
     if (res->varlist != NULL)
-        free_varlist(res->varlist, 0);
+        free_varlist(res->varlist);
 
     free(res->args);
     free(res);

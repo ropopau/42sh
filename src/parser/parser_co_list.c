@@ -10,6 +10,7 @@ struct co_list *create_co_list(void)
     struct co_list *new = malloc(sizeof(struct co_list));
     new->size = 0;
     new->head = NULL;
+    new->is_subshell = 0;
     new->redir_list = create_list();
     return new;
 }
@@ -71,6 +72,10 @@ void free_compound_list(struct co_list *list)
         if (temp->item->type == u_for)
         {
             free_for(temp->item->cat.u_for);
+        }
+        if (temp->item->type == u_var_and_redir)
+        {
+            free_var_and_redir(temp->item->cat.u_var_and_redir);
         }
         free(temp->item);
         struct co_list_item *temp_free = temp->next;

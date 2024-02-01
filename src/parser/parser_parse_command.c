@@ -24,9 +24,9 @@ enum parser_status parse_command(struct ast **res, struct lexer *lexer){
             return PARSER_OK;
         }
     }
-    else if (token.type == TOKEN_IF || token.type == TOKEN_WHILE
+    if (token.type == TOKEN_IF || token.type == TOKEN_WHILE
         || token.type == TOKEN_UNTIL || token.type == TOKEN_ACC_O ||
-        token.type == TOKEN_FOR)
+        token.type == TOKEN_FOR || token.type == TOKEN_PAR_O)
     {
         if (parse_shell_command(res, lexer) == PARSER_OK)
         {

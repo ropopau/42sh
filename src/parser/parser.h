@@ -12,7 +12,7 @@ enum parser_status
 
 struct varlist *create_varlist(void);
 void append_varlist(struct varlist *varlist, char *key, char *value);
-void free_varlist(struct varlist *varlist, int only_struct);
+void free_varlist(struct varlist *varlist);
 int is_valid_name(char *str);
 
 enum parser_status parse(struct ast **res, struct lexer *);

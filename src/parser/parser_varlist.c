@@ -40,22 +40,19 @@ void append_varlist(struct varlist *varlist, char *key, char *value)
     return;
 }
 
-void rec_free(struct varlist_item *items, int only)
+void rec_free(struct varlist_item *items)
 {
     if (items == NULL)
         return;
-    rec_free(items->next, only);
-    if (!only)
-    {
-        free(items->key);
-        free(items->value);
-    }
+    rec_free(items->next);
+    free(items->key);
+    free(items->value);
     free(items);
     return;
 }
 
-void free_varlist(struct varlist *varlist, int only)
+void free_varlist(struct varlist *varlist)
 {
-    rec_free(varlist->head, only);
+    rec_free(varlist->head);
     free(varlist);
 }

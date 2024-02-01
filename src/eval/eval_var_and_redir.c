@@ -20,8 +20,8 @@ void set_to_env(struct varlist *varlist, struct hash_map *vars)
         char *ret = expand(copied, vars);
         free(copied);
         free(actu->value);
-        actu->value = ret;
-        setenv(actu->key, actu->value, 1);
+
+        setenv(actu->key, ret, 1);
         actu = actu->next;
     }
 }
@@ -33,17 +33,18 @@ void set_to_hash(struct varlist *varlist, struct hash_map *vars)
     while (actu != NULL)
     {
         bool updated;
-        
         char *copied = calloc(128, 1);
-        
         strcpy(copied, actu->value);
         // Creer un nouveau malloc
-        char *ret = expand(copied, vars);
+        char *cle = calloc(128, 1);
+        strcpy(cle, actu->key);
+
+        char *valeur = expand(copied, vars);
         free(copied);
-        free(actu->value);
-        actu->value = ret;
         
-        hash_map_insert(vars, actu->key, actu->value, &updated);
+        
+
+        hash_map_insert(vars, cle, valeur, &updated);
         actu = actu->next;
     }
 }
