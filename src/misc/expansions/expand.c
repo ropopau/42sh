@@ -144,7 +144,7 @@ static int get_varname_bracket(char *varname, char *oldstr)
     return cpt;
 }
 
-static int get_varname_com_sub(char *varname, char *oldstr, struct hash_map *hash)
+static int get_varname_com_sub(char *varname, char *oldstr)//, struct hash_map *hash)
 {
     // Si la variable commence mal,
     int cpt = 0;
@@ -155,7 +155,7 @@ static int get_varname_com_sub(char *varname, char *oldstr, struct hash_map *has
     {
         if (*oldstr == '\n' || *oldstr == '\0')
             return -1;
-        
+/*        
         if (*oldstr == '$'){
             oldstr += 1;
             char *expanded = NULL;
@@ -166,7 +166,7 @@ static int get_varname_com_sub(char *varname, char *oldstr, struct hash_map *has
 
         }
 
-
+*/
         *varname = *oldstr;
         varname += 1;
         oldstr++;
@@ -184,7 +184,7 @@ static char *expand_command(char **oldstr, struct hash_map *vars)
 {
     char *varname = calloc(128, 1);
     char *command = calloc(128, 1);
-    int res = get_varname_com_sub(command, *oldstr, vars);
+    int res = get_varname_com_sub(command, *oldstr);//, vars);
     // Fichier contenant la commande
     if (res == -1)
     {
@@ -233,8 +233,7 @@ static int verif_spe(char **oldstr, char *varname, struct hash_map *vars,
     if (strcmp(varname, "RANDOM") == 0)
     {
         srand(time(NULL));
-        m            if (*oldstr == '(')
-y_itoa(rand() % 32767, varname);
+        my_itoa(rand() % 32767, varname);
         *oldstr += jmp;
         return 1;
     }
