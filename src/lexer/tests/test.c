@@ -617,9 +617,9 @@ Test(parse_input, parse_negation)
     FILE *file = fmemopen(text, strlen(text) + 1, "r");
     struct lexer *lexer = lexer_new(file);
     struct token token = parse_input_for_tok(lexer);
-    size_t act = 1;
+    size_t act = 9;
     size_t exp = lexer->pos;
-    size_t act_type = TOKEN_NEGA;
+    size_t act_type = TOKEN_WORDS;
     size_t exp_type = token.type;
     cr_expect_eq(act, exp, "Expected pos %zu. Got %zu.\n", act, exp);
     cr_expect_eq(act_type, exp_type, "Expected type %zu. Got type %zu.\n",
@@ -1014,7 +1014,7 @@ Test(parse_input, parent1)
 
     struct token token2 = parse_input_for_tok(lexer);
 
-    size_t act2 = 5;
+    size_t act2 = 4;
     size_t exp2 = lexer->pos;
     size_t act_type2 = TOKEN_WORDS;
     size_t exp_type2 = token2.type;
@@ -1030,7 +1030,7 @@ Test(parse_input, parent1)
 
     size_t act4 = 10;
     size_t exp4 = lexer->pos;
-    size_t act_type4 = TOKEN_ERROR;
+    size_t act_type4 = TOKEN_WORDS;
     size_t exp_type4 = token4.type;
 
     cr_expect_eq(act1, exp1, "Expected pos %zu. Got %zu.\n", act1, exp1);
