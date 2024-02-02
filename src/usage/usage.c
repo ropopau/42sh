@@ -52,7 +52,7 @@ FILE *create_input(int argc, char *argv[], struct hash_map *vars)
                 fprintf(stderr, "Error: Usage Invalid file\n");
                 return NULL;
             }
-            n_args(2, argc, argv, vars);
+            n_args(1, argc, argv, vars);
             return file;
         }
     }

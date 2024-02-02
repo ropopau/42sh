@@ -80,6 +80,7 @@ enum parser_status parse_funcdec(struct ast **res, struct lexer *lexer)
                 }
             }
         }
+        free(name);
     }
     return PARSER_UNEXPECTED_TOKEN;
 }

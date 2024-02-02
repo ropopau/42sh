@@ -77,4 +77,8 @@ void print_error(struct token token)
         fprintf(stderr, "42sh: Unexpected '{' \n");
     else if (token.type == TOKEN_ACC_F)
         fprintf(stderr, "42sh: Unexpected '}' \n");
+    else if (token.type == TOKEN_PAR_O)
+        fprintf(stderr, "42sh: Unexpected '(' \n");
+    else if (token.type == TOKEN_PAR_F)
+        fprintf(stderr, "42sh: Unexpected ')' \n");
 }
