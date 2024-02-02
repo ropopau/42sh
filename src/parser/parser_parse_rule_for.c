@@ -35,6 +35,35 @@ static void in(struct lexer *lexer, struct pfor *new, struct token *token)
     }
 }
 
+static int short_parse_for2(struct lexer *lexer, struct pfor *new,
+                            struct token token)
+{
+    while (token.type == TOKEN_BN)
+    {
+        lexer_pop(lexer);
+        token = lexer_peek(lexer);
+    }
+    if (token.type == TOKEN_DO)
+    {
+        lexer_pop(lexer);
+        struct ast *ttemp = NULL;
+        while (parse_compound_list(&ttemp, lexer) == PARSER_OK)
+        {
+            new->pdo = NULL;
+            free_compound_list(ttemp->cat.u_co_list);
+            free_ast(ttemp);
+            free(ttemp);
+            token = lexer_peek(lexer);
+            if (token.type == TOKEN_DONE)
+            {
+                lexer_pop(lexer);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 static int short_parse_for(struct lexer *lexer, struct pfor *new,
                            struct token token)
 {
@@ -82,14 +111,13 @@ enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer)
             token = lexer_peek(lexer);
             if (token.type == TOKEN_PV)
             {
-                while (token.type != TOKEN_EOF)
-                {
-                    lexer_pop(lexer);
-                    token = lexer_peek(lexer);
-                }
-                return PARSER_OK;
+                lexer_pop(lexer);
+                token = lexer_peek(lexer);
+                int ret = short_parse_for2(lexer, new, token);
+                if (ret == 1)
+                    return PARSER_OK;
             }
-            if (token.type == TOKEN_WORDS)
+            else if (token.type == TOKEN_WORDS)
             {
                 lexer_pop(lexer);
                 if (strcmp(lexer->current_tok.value, "in") == 0)
@@ -99,6 +127,12 @@ enum parser_status parse_rule_for(struct ast **res, struct lexer *lexer)
                     if (ret == 1)
                         return PARSER_OK;
                 }
+            }
+            else
+            {
+                int ret = short_parse_for2(lexer, new, token);
+                if (ret == 1)
+                    return PARSER_OK;
             }
             free_for(new);
             free(*res);
