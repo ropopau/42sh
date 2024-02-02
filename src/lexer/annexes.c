@@ -135,6 +135,8 @@ static int endofexp(struct lexer *lexer)
         while (lexer->input[lexer->pos] != '\0'
                && lexer->input[lexer->pos] != '\n'
                && lexer->input[lexer->pos] != ';'
+               && lexer->input[lexer->pos] != ')'
+               && lexer->input[lexer->pos] != '('
                && lexer->input[lexer->pos] != ' ')
         {
             lexer->current_tok.value[strlen(lexer->current_tok.value)] =
