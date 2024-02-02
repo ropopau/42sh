@@ -17,7 +17,7 @@ enum parser_status parse_redirection(struct ast **res, struct lexer *lexer)
 {
     struct token token = lexer_peek(lexer);
     struct token token2 = double_lexer_peek(lexer);
-    if( token.type == TOKEN_REDIR && token2.type == TOKEN_WORDS)
+    if (token.type == TOKEN_REDIR && token2.type == TOKEN_WORDS)
     {
         token = lexer_peek(lexer);
         if (token.type == TOKEN_REDIR)

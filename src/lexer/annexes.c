@@ -389,7 +389,7 @@ int set_spe1(struct lexer *lexer)
 {
     char actu = lexer->input[lexer->pos];
     if (actu == '\n' || actu == ';' || actu == '(' || actu == ')')
-    {   
+    {
         enum token_type types = (actu == '\n') ? TOKEN_BN : TOKEN_PV;
         if (actu == '(')
             types = TOKEN_PAR_O;
