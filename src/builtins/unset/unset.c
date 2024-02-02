@@ -3,16 +3,16 @@
 int unset(struct hash_map *vars, char **args)
 {
     char *options = NULL;
-    char *names = NULL;
-
+    char **names = malloc(sizeof(char*) * 20);
+    int e = 0;
     for (int i = 1; args[i]; i++)
     {
         if (args[i][0] == '-')
             options = args[i];
         else
         {
-            names = args[i];
-            break;
+            names[e] = args[i];
+            e++;
         }
     }
     if (!names)
@@ -33,21 +33,28 @@ int unset(struct hash_map *vars, char **args)
     else
         is_var = 1;
     // Remove braces if present
-    size_t names_len = strlen(names);
-    if (names_len > 2 && names[0] == '{' && names[names_len - 1] == '}')
-        names = strndup(names + 1, names_len - 2);
-
-    char *token = strtok(names, ",");
-    if (is_var || is_func)
+    int i = e;
+    e = 0;
+    while (e < i)
     {
-        //Unset each variable
-        while (token)
+        size_t names_len = strlen(names[e]);
+        if (names_len > 2 && names[e][0] == '{' && names[e][names_len - 1] == '}')
+            names[e] = strndup(names[e] + 1, names_len - 2);
+
+        char *token = strtok(names[e], ",");
+        if (is_var || is_func)
         {
-            int res = hash_map_remove(vars, token);
-            if (res == 0)
-                fprintf(stderr, "unset: variable %s not found\n", token);
-            token = strtok(NULL, ",");
+            //Unset each variable
+            while (token)
+            {
+                int res = hash_map_remove(vars, token);
+                if (res == 0)
+                    fprintf(stderr, "unset: variable %s not found\n", token);
+                token = strtok(NULL, ",");
+            }
         }
+        e++;
     }
+    free(names);
     return 0;
 }
