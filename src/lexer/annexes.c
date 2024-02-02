@@ -90,7 +90,8 @@ static int endofexp_bracket(struct lexer *lexer, char end)
     lexer->pos++;
     while (lexer->input[lexer->pos] != end)
     {
-        if (lexer->input[lexer->pos] == '$'){
+        if (lexer->input[lexer->pos] == '$')
+        {
             if (!endofexp(lexer))
                 return 0;
         }
