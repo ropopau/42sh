@@ -1655,4 +1655,82 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 151: Non Valide $NEUTRE"
 fi
+#TEST 152
+echo -e "$BLEU Test 152 $NEUTRE // function_in_if"
+echo 'check_parameters(){
+    if [ true ]
+    then
+         return 1
+    else
+         return 0
+    fi
+}
+if [ check_parameters ];
+then
+    echo "Congratulations"
+fi' > file.txt
+res=$(env -i $SRCBIN file.txt)
+expected=$(env -i bash --posix file.txt)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 152: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 152: Non Valide $NEUTRE"
+fi
+rm -rf file.txt
 
+#TEST 153
+echo -e "$BLEU Test 153 $NEUTRE // malveillance_function"
+res=$(env -i $SRCBIN toto.txt)
+expected=$(env -i bash --posix toto.txt)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 153: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 153: Non Valide $NEUTRE"
+fi
+rm -rf file.txt
+
+#TEST 154
+echo -e "$BLEU Test 154 $NEUTRE // recursive_function"
+echo '
+rec() {
+  n=$1
+  if [ $n -eq 0 ]; then
+    echo "end"
+  else
+    echo "begin"
+    rec 0
+  fi
+}
+rec 42
+' > file.txt
+res=$(env -i $SRCBIN file.txt)
+expected=$(env -i bash --posix file.txt)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 154: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 154: Non Valide $NEUTRE"
+fi
+rm -rf file.txt
+
+#TEST 155
+echo -e "$BLEU Test 155 $NEUTRE // bad_function"
+echo '
+( rec () {
+  n=$1
+  if [ $n -eq 0 ]; then
+    echo "end"
+  else
+    echo "begin"
+    rec 0
+  fi
+})
+rs 42
+' > file.txt
+res=$(env -i $SRCBIN file.txt)
+expected=$(env -i bash --posix file.txt)
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 155: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 155: Non Valide $NEUTRE"
+fi
+rm -rf file.txt
