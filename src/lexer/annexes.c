@@ -5,6 +5,9 @@
 
 #include "lexer.h"
 
+static int endofexp_bracket(struct lexer *lexer, char end);
+static int endofexp(struct lexer *lexer);
+
 // Verifie si la concatenation du mot actuel et le nouveau caractere forme aussi
 // un operateur/redirection
 static int verif_op(struct lexer *lexer, enum token_type tok, char actu)
@@ -87,10 +90,14 @@ static int endofexp_bracket(struct lexer *lexer, char end)
     lexer->pos++;
     while (lexer->input[lexer->pos] != end)
     {
+        if (lexer->input[lexer->pos] == '$'){
+            if (!endofexp(lexer))
+                return 0;
+        }
         if (end == ')')
         {
             if (lexer->input[lexer->pos] == '\0')
-                return 0;
+                return 1;
         }
         else
         {
