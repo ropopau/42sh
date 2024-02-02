@@ -1802,3 +1802,63 @@ if [ "$res" = "$expected" ]; then
 else
     echo -e "$ROUGE Test 160: Non Valide $NEUTRE"
 fi
+
+#TEST 161
+echo -e "$BLEU Test 161 $NEUTRE // command_substitution_:|"
+res=$($SRCBIN -c 'echo $(echo :| echo toto)')
+expected=$(bash --posix -c 'echo $(echo :| echo toto)')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 161: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 161: Non Valide $NEUTRE"
+fi
+
+#TEST 162
+echo -e "$BLEU Test 162 $NEUTRE // !"
+res=$($SRCBIN -c '{ echo 1 Hello World!$;}')
+expected=$(bash --posix -c '{ echo 1 Hello World!$;}')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 162: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 162: Non Valide $NEUTRE"
+fi
+
+#TEST 163
+echo -e "$BLEU Test 163 $NEUTRE // ambiguity_command_substitution"
+res=$($SRCBIN -c 'echo $(a=\); echo $a)')
+expected=$(bash --posix -c 'echo $(a=\); echo $a)')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 163: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 163: Non Valide $NEUTRE"
+fi
+
+#TEST 164
+echo -e "$BLEU Test 164 $NEUTRE // backquotes_command_substitution"
+res=$($SRCBIN -c 'echo $(a=`echo toto`; echo $a)') 
+expected=$(bash --posix -c 'echo $(a=`echo toto`; echo $a)')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 164: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 164: Non Valide $NEUTRE"
+fi
+
+#TEST 165
+echo -e "$BLEU Test 165 $NEUTRE // backquotes_command_substitution_2"
+res=$($SRCBIN -c 'echo $(a=backqu`echo o`te`echo s`; echo $a)') 
+expected=$(bash --posix -c 'echo $(a=backqu`echo o`te`/echo s`; echo $a)') 
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 165: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 165: Non Valide $NEUTRE"
+fi
+
+#TEST 166
+echo -e "$BLEU Test 166 $NEUTRE // embedded_backquotes_command_substitution"
+res=$($SRCBIN -c 'echo $(a="`echo Pierre` et `echo Timothee`"; echo $a)')
+expected=$($SRCBIN -c 'echo $(a="`echo Pierre` et `echo Timothee`"; echo $a)')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 166: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 166: Non Valide $NEUTRE"
+fi
