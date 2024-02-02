@@ -1747,8 +1747,8 @@ fi
 
 #TEST 157
 echo -e "$BLEU Test 157 $NEUTRE // command_substitution_with_quote"
-res=$($SRCBIN -c 'echo $(a="/bin/echo /bin/echo toto"; echo -e $a)')
-expected=$(bash --posix -c 'echo $(a="/bin/echo /bin/echo toto"; echo -e $a)')
+res=$($SRCBIN -c 'echo $(a="echo echo toto"; echo -e $a)')
+expected=$(bash --posix -c 'echo $(a="echo echo toto"; echo -e $a)')
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 157: Valide $NEUTRE"
 else
