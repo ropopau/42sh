@@ -1680,8 +1680,8 @@ rm -rf file.txt
 
 #TEST 153
 echo -e "$BLEU Test 153 $NEUTRE // malveillance_function"
-res=$(env -i $SRCBIN toto.txt)
-expected=$(env -i bash --posix toto.txt)
+res=$(env -i $SRCBIN toto.txt; echo $?)
+expected=$(env -i bash --posix toto.txt; echo $?)
 if [ "$res" = "$expected" ]; then
     echo -e "$VERT Test 153: Valide $NEUTRE"
 else
