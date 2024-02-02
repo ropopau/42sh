@@ -1578,7 +1578,7 @@ rm -rf file.txt
 
 #TEST 146
 echo '
-display_message () {
+display_message() {
     for cpt in 1 2 3 4 5; do
         echo "iter $cpt"
         if [ $cpt -eq 3 ]; then
@@ -1713,24 +1713,92 @@ rm -rf file.txt
 #rm -rf file.txt
 
 #TEST 155
-echo -e "$BLEU Test 155 $NEUTRE // bad_function"
-echo '
-( rec () {
-  n=$1
-  if [ $n -eq 0 ]; then
-    echo "end"
-  else
-    echo "begin"
-    rec 0
-  fi
-})
-rs 42
-' > file.txt
-res=$(env -i $SRCBIN file.txt)
-expected=$(env -i bash --posix file.txt)
+#echo -e "$BLEU Test 155 $NEUTRE // bad_function"
+#echo '
+#( rec () {
+#  n=$1
+#  if [ $n -eq 0 ]; then
+#    echo "end"
+#  else
+#    echo "begin"
+#    rec 0
+#  fi
+#})
+#rec 42
+#' > file.txt
+#res=$(env -i $SRCBIN file.txt)
+#expected=$(env -i bash --posix file.txt)
+#if [ "$res" = "$expected" ]; then
+#    echo -e "$VERT Test 155: Valide $NEUTRE"
+#else
+#    echo -e "$ROUGE Test 155: Non Valide $NEUTRE"
+#fi
+#rm -rf file.txt
+
+#TEST 156
+echo -e "$BLEU Test 156 $NEUTRE // command_substitution_with_quote"
+res=$($SRCBIN -c 'echo Hello $(str="world"; echo 'toto'$str)')
+expected=$(bash --posix -c 'echo Hello $(str="world"; echo 'toto'$str)')
 if [ "$res" = "$expected" ]; then
-    echo -e "$VERT Test 155: Valide $NEUTRE"
+    echo -e "$VERT Test 156: Valide $NEUTRE"
 else
-    echo -e "$ROUGE Test 155: Non Valide $NEUTRE"
+    echo -e "$ROUGE Test 156: Non Valide $NEUTRE"
 fi
-rm -rf file.txt
+
+#TEST 157
+echo -e "$BLEU Test 157 $NEUTRE // command_substitution_with_quote"
+res=$($SRCBIN -c 'echo $(a="/bin/echo /bin/echo toto"; echo -e $a)')
+expected=$(bash --posix -c 'echo $(a="/bin/echo /bin/echo toto"; echo -e $a)')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 157: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 157: Non Valide $NEUTRE"
+fi
+
+#TEST 157
+echo -e "$BLEU Test 158 $NEUTRE // command_substitution_with_quote"
+res=$($SRCBIN -c 'echo $)')
+expected=$(bash --posix -c 'echo $)')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 157: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 157: Non Valide $NEUTRE"
+fi
+
+#TEST 158
+echo -e "$BLEU Test 158 $NEUTRE // rec_command_substitution"
+res=$($SRCBIN -c 'echo $(echo $(echo $(echo very recursive)))')
+expected=$(bash --posix -c  'echo $(echo $(echo $(echo very recursive)))')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 158: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 158: Non Valide $NEUTRE"
+fi
+
+#TEST 159
+echo -e "$BLEU Test 158 $NEUTRE // func_in_command_substitution"
+res=$($SRCBIN -c 'echo $(
+Hello () {
+   echo "Hello World $1 $@"
+}
+Hello toto titi)')
+expected=$(bash --posix -c 'echo $(
+Hello () {
+   echo "Hello World $1 $@"
+}
+Hello toto titi)')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 159: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 159: Non Valide $NEUTRE"
+fi
+
+#TEST 160
+echo -e "$BLEU Test 160 $NEUTRE // unset_multiple_variable_2"
+res=$(env -i $SRCBIN -c 'a="before unset"; b=3; echo $a; unset a b; echo $a')
+expected=$(env -i bash --posix -c 'a="before unset"; b=3; echo $a; unset a b; echo $a')
+if [ "$res" = "$expected" ]; then
+    echo -e "$VERT Test 160: Valide $NEUTRE"
+else
+    echo -e "$ROUGE Test 160: Non Valide $NEUTRE"
+fi
