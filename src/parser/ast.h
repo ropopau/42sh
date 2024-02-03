@@ -130,6 +130,7 @@ struct func
 {
     char *name;
     struct ast *body;
+    int is_subshell;
 };
 struct ast
 {

@@ -42,7 +42,34 @@ void free_func(struct func *func)
 {
     if (func == NULL)
         return;
+    if(func->is_subshell == 1)
+    {
+        if(func->body->type == u_co_list)
+        {
+            free_compound_list(func->body->cat.u_co_list);
+        }
+
+        if(func->body->type == u_if)
+        {
+            free_if(func->body->cat.u_if);
+        }
+        if(func->body->type == u_while)
+        {
+            free_while(func->body->cat.u_while);
+        }
+        if(func->body->type == u_until)
+        {
+            free_until(func->body->cat.u_until);
+        }
+        if(func->body->type == u_for)
+        {
+            free_for(func->body->cat.u_for);
+        }
+        free(func->body);
+        free(func->name);
+    }
     free(func);
+
 }
 
 void free_list(struct list *list)

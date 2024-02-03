@@ -51,21 +51,20 @@ char *my_itoa(int value, char *s)
 static void n_args2(size_t min, size_t max, struct simple_command *com,
                     struct hash_map *vars)
 {
-    int decalage = min;
 
     bool updated;
     for (size_t i = min; i < max; i++)
     {
         char *key = calloc(16, 1);
         char *value = calloc(128, 1);
-        my_itoa(i - decalage, key);
+        my_itoa(i , key);
         strcpy(value, com->args[i]);
         hash_map_insert(vars, key, value, &updated);
     }
     char *key_nb = calloc(16, 1);
     char *val_nb = calloc(128, 1);
     key_nb[0] = '#';
-    int size = max - 1 - decalage;
+    int size = max - 1;
     if (size < 0)
         size = 0;
     my_itoa(size, val_nb);
@@ -125,7 +124,7 @@ int execute_command(struct simple_command *com, struct hash_map *vars)
     return ret;
 }
 
-int create_pid(struct list_item *temp)
+static int create_pid(struct list_item *temp)
 {
     int file_fd = -1;
     if (strcmp(temp->item->cat.u_redir->value, ">") == 0)
@@ -148,7 +147,7 @@ int create_pid(struct list_item *temp)
     return file_fd;
 }
 
-int *create_tableau_pid(struct simple_command *com)
+static int *create_tableau_pid(struct simple_command *com)
 {
     struct list *list = com->redir_list;
     int *tableau_pid = malloc(list->size * sizeof(int));
@@ -202,7 +201,7 @@ int *create_tableau_pid(struct simple_command *com)
     return tableau_pid;
 }
 
-int *create_tableau_save(struct simple_command *com, int *tableau_pid)
+static int *create_tableau_save(struct simple_command *com, int *tableau_pid)
 {
     struct list *list = com->redir_list;
     int *tableau_save = malloc(list->size * sizeof(int));
@@ -215,7 +214,7 @@ int *create_tableau_save(struct simple_command *com, int *tableau_pid)
     return tableau_save;
 }
 
-int *create_tableau_pid_ionumber(struct simple_command *com)
+static int *create_tableau_pid_ionumber(struct simple_command *com)
 {
     struct list *list = com->redir_list;
     int *tableau_pid_ionumber = malloc(list->size * sizeof(int));

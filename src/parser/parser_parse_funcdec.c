@@ -13,6 +13,7 @@ struct func *create_func(char *name, struct ast *body)
     struct func *new = malloc(sizeof(struct func));
     new->name = name;
     new->body = body;
+    new->is_subshell = 0;
     return new;
 }
 
