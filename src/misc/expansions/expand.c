@@ -434,34 +434,19 @@ char *expand(char *oldstr, struct hash_map *vars)
     {
         if (verif_quote(&oldstr, &new_a, &quotings, &escaped))
             continue;
-        if (*oldstr != '`' && *oldstr == '$' && escaped == 0 && quotings != 1)
+        if ((*oldstr == '`' || *oldstr == '$') && escaped == 0 && quotings != 1)
         {
-            if (*oldstr == '$')
-                oldstr++;
             char *expanded = NULL;
-            if (*oldstr == '(' )
-                expanded = expand_command(&oldstr, vars, '(');
+            if (*oldstr == '$'){
+                    oldstr++;
+                if (*oldstr == '(' )
+                    expanded = expand_command(&oldstr, vars, '(');
+                else
+                    expanded = expand_var(&oldstr, vars);
+            }
             else
-                expanded = expand_var(&oldstr, vars);
-
-            if (expanded == NULL)
-            {
-                free(expanded);
-                continue;
-            }
-            for (size_t i = 0; i < strlen(expanded); i++)
-            {
-                *new_a = expanded[i];
-                new_a++;
-            }
-            free(expanded);
-            continue;
-        }
-        if (*oldstr == '`' && escaped == 0 && quotings != 1)
-        {
-            char *expanded = NULL;
-            expanded = expand_command(&oldstr, vars, '`');
-
+                expanded = expand_command(&oldstr, vars, '`');
+            
             if (expanded == NULL)
             {
                 free(expanded);
