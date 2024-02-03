@@ -11,7 +11,6 @@
 #include "parser/parser.h"
 #include "usage/usage.h"
 
-
 struct hash_map *vars = NULL;
 
 static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)

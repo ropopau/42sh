@@ -51,13 +51,12 @@ char *my_itoa(int value, char *s)
 static void n_args2(size_t min, size_t max, struct simple_command *com,
                     struct hash_map *vars)
 {
-
     bool updated;
     for (size_t i = min; i < max; i++)
     {
         char *key = calloc(16, 1);
         char *value = calloc(128, 1);
-        my_itoa(i , key);
+        my_itoa(i, key);
         strcpy(value, com->args[i]);
         hash_map_insert(vars, key, value, &updated);
     }

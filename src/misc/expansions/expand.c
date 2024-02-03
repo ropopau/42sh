@@ -145,7 +145,7 @@ static int get_varname_bracket(char *varname, char *oldstr)
 }
 
 static int get_varname_com_sub_par(char *varname,
-                               char *oldstr) //, struct hash_map *hash)
+                                   char *oldstr) //, struct hash_map *hash)
 {
     // Si la variable commence mal,
     int cpt = 0;
@@ -154,9 +154,10 @@ static int get_varname_com_sub_par(char *varname,
     int nb_subpar = 1;
     while (1)
     {
-        if (*oldstr == '\\'){
+        if (*oldstr == '\\')
+        {
             *varname = *oldstr;
-            *(varname + 1)= *(oldstr + 1);
+            *(varname + 1) = *(oldstr + 1);
             varname += 2;
             oldstr += 2;
             cpt += 2;
@@ -166,7 +167,8 @@ static int get_varname_com_sub_par(char *varname,
         if (*oldstr == '(')
             nb_subpar++;
 
-        if (*oldstr == ')'){
+        if (*oldstr == ')')
+        {
             if (nb_subpar == 0)
                 return -1;
             nb_subpar--;
@@ -185,7 +187,7 @@ static int get_varname_com_sub_par(char *varname,
     return cpt;
 }
 static int get_varname_com_sub_bq(char *varname,
-                               char *oldstr) //, struct hash_map *hash)
+                                  char *oldstr) //, struct hash_map *hash)
 {
     // Si la variable commence mal,
     int cpt = 0;
@@ -195,10 +197,11 @@ static int get_varname_com_sub_bq(char *varname,
     while (*oldstr != '`')
     {
         if (*oldstr == '\n' || *oldstr == '\0')
-            return -1; 
-        if (*oldstr == '\\'){
+            return -1;
+        if (*oldstr == '\\')
+        {
             *varname = *oldstr;
-            *(varname + 1)= *(oldstr + 1);
+            *(varname + 1) = *(oldstr + 1);
             varname += 2;
             oldstr += 2;
             cpt += 2;
@@ -225,7 +228,7 @@ static char *expand_command(char **oldstr, struct hash_map *vars, char actu)
         res = get_varname_com_sub_bq(command, *oldstr); //, vars);
 
     // Fichier contenant la commande
-    
+
     if (res == -1)
     {
         free(command);
@@ -437,16 +440,17 @@ char *expand(char *oldstr, struct hash_map *vars)
         if ((*oldstr == '`' || *oldstr == '$') && escaped == 0 && quotings != 1)
         {
             char *expanded = NULL;
-            if (*oldstr == '$'){
-                    oldstr++;
-                if (*oldstr == '(' )
+            if (*oldstr == '$')
+            {
+                oldstr++;
+                if (*oldstr == '(')
                     expanded = expand_command(&oldstr, vars, '(');
                 else
                     expanded = expand_var(&oldstr, vars);
             }
             else
                 expanded = expand_command(&oldstr, vars, '`');
-            
+
             if (expanded == NULL)
             {
                 free(expanded);

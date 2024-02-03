@@ -90,7 +90,8 @@ static int endofexp_bracket(struct lexer *lexer, char end)
     lexer->pos++;
     while (lexer->input[lexer->pos] != end)
     {
-        if (lexer->input[lexer->pos] == '\\'){
+        if (lexer->input[lexer->pos] == '\\')
+        {
             lexer->current_tok.value[strlen(lexer->current_tok.value)] =
                 lexer->input[lexer->pos];
             lexer->current_tok.value[strlen(lexer->current_tok.value)] =
@@ -118,7 +119,6 @@ static int endofexp_bracket(struct lexer *lexer, char end)
         lexer->current_tok.value[strlen(lexer->current_tok.value)] =
             lexer->input[lexer->pos];
         lexer->pos++;
-
     }
 
     lexer->current_tok.value[strlen(lexer->current_tok.value)] =
@@ -137,7 +137,8 @@ static int endofexp(struct lexer *lexer)
         lexer->current_tok = new_tok(TOKEN_WORDS, val);
         addfront_free(lexer, lexer->current_tok);
     }
-    if (lexer->input[lexer->pos] != '`'){
+    if (lexer->input[lexer->pos] != '`')
+    {
         lexer->current_tok.value[strlen(lexer->current_tok.value)] =
             lexer->input[lexer->pos];
         lexer->pos++;
