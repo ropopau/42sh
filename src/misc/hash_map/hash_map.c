@@ -106,7 +106,7 @@ struct hash_map *hash_map_dup(struct hash_map *old)
     return new;
 }
 
-void list_destroy(struct pair_list *list)
+static void list_destroy(struct pair_list *list)
 {
     if (list == NULL)
     {
@@ -131,34 +131,6 @@ void hash_map_free(struct hash_map *hash_map)
     }
     free(hash_map->data);
     free(hash_map);
-}
-
-void list_print(struct pair_list *list)
-{
-    if (list == NULL)
-    {
-        return;
-    }
-    struct pair_list *elem_actu = list;
-    if (list != NULL)
-    {
-        printf("%s: %s", elem_actu->key, elem_actu->value);
-        elem_actu = elem_actu->next;
-    }
-    while (elem_actu != NULL)
-    {
-        printf(", %s: %s", elem_actu->key, elem_actu->value);
-        elem_actu = elem_actu->next;
-    }
-    printf("\n");
-}
-
-void hash_map_dump(struct hash_map *hash_map)
-{
-    for (size_t i = 0; i < hash_map->size; i++)
-    {
-        list_print(hash_map->data[i]);
-    }
 }
 
 char *hash_map_get(struct hash_map *hash_map, char *key)
