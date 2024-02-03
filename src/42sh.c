@@ -60,7 +60,7 @@ int launch(int argc, char *argv[], FILE *ok, struct hash_map *vars)
     {
         hash_map_func_free(vars->func);
         hash_map_free(vars);
-        return 2;
+        return 127;
     }
     struct lexer *lexer = lexer_new(f);
     if (lexer == NULL)
