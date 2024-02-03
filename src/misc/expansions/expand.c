@@ -144,52 +144,92 @@ static int get_varname_bracket(char *varname, char *oldstr)
     return cpt;
 }
 
-static int get_varname_com_sub(char *varname,
+static int get_varname_com_sub_par(char *varname,
                                char *oldstr) //, struct hash_map *hash)
 {
     // Si la variable commence mal,
     int cpt = 0;
-    int is_bracket = (*oldstr == '(') ? 1 : 0;
     oldstr++;
     cpt++;
-    while (*oldstr != ')' && *oldstr != '`')
+    int nb_subpar = 1;
+    while (1)
     {
+        if (*oldstr == '\\'){
+            *varname = *oldstr;
+            *(varname + 1)= *(oldstr + 1);
+            varname += 2;
+            oldstr += 2;
+            cpt += 2;
+        }
         if (*oldstr == '\n' || *oldstr == '\0')
             return -1;
-        /*
-                if (*oldstr == '$'){
-                    oldstr += 1;
-                    char *expanded = NULL;
-                    if (*oldstr == '(' || *oldstr == '`')
-                        expanded = expand_command(&oldstr, vars);
-                    else
-                        expanded = expand_var(&oldstr, vars);
+        if (*oldstr == '(')
+            nb_subpar++;
 
-                }
-
-        */
+        if (*oldstr == ')'){
+            if (nb_subpar == 0)
+                return -1;
+            nb_subpar--;
+            if (nb_subpar == 0)
+                break;
+        }
         *varname = *oldstr;
         varname += 1;
         oldstr++;
         cpt++;
     }
-    if (!((*oldstr == ')' && is_bracket == 1)
-          || (*oldstr == '`' && is_bracket == 0)))
+    if (!(nb_subpar == 0))
         return -1;
     oldstr++;
     cpt++;
     return cpt;
 }
+static int get_varname_com_sub_bq(char *varname,
+                               char *oldstr) //, struct hash_map *hash)
+{
+    // Si la variable commence mal,
+    int cpt = 0;
+    oldstr++;
+    cpt++;
 
-static char *expand_command(char **oldstr, struct hash_map *vars)
+    while (*oldstr != '`')
+    {
+        if (*oldstr == '\n' || *oldstr == '\0')
+            return -1; 
+        if (*oldstr == '\\'){
+            *varname = *oldstr;
+            *(varname + 1)= *(oldstr + 1);
+            varname += 2;
+            oldstr += 2;
+            cpt += 2;
+        }
+        *varname = *oldstr;
+        varname += 1;
+        oldstr++;
+        cpt++;
+    }
+
+    oldstr++;
+    cpt++;
+    return cpt;
+}
+
+static char *expand_command(char **oldstr, struct hash_map *vars, char actu)
 {
     char *varname = calloc(128, 1);
     char *command = calloc(128, 1);
-    int res = get_varname_com_sub(command, *oldstr); //, vars);
+    int res = -1;
+    if (actu == '(')
+        res = get_varname_com_sub_par(command, *oldstr); //, vars);
+    else
+        res = get_varname_com_sub_bq(command, *oldstr); //, vars);
+
     // Fichier contenant la commande
+    
     if (res == -1)
     {
         free(command);
+        varname[0] = '$';
         return varname;
     }
     FILE *file = fmemopen(command, strlen(command) + 1, "r");
@@ -207,7 +247,8 @@ static char *expand_command(char **oldstr, struct hash_map *vars)
 
     fcntl(pipeline[0], F_SETFL, O_NONBLOCK);
     ssize_t nb = read(pipeline[0], varname, 128);
-    varname[nb - 1] = '\0';
+    if (nb > 0)
+        varname[nb - 1] = '\0';
 
     dup2(temp, STDOUT_FILENO);
 
@@ -393,14 +434,33 @@ char *expand(char *oldstr, struct hash_map *vars)
     {
         if (verif_quote(&oldstr, &new_a, &quotings, &escaped))
             continue;
-        if (*oldstr == '$' && escaped == 0 && quotings != 1)
+        if (*oldstr != '`' && *oldstr == '$' && escaped == 0 && quotings != 1)
         {
-            oldstr++;
+            if (*oldstr == '$')
+                oldstr++;
             char *expanded = NULL;
-            if (*oldstr == '(' || *oldstr == '`')
-                expanded = expand_command(&oldstr, vars);
+            if (*oldstr == '(' )
+                expanded = expand_command(&oldstr, vars, '(');
             else
                 expanded = expand_var(&oldstr, vars);
+
+            if (expanded == NULL)
+            {
+                free(expanded);
+                continue;
+            }
+            for (size_t i = 0; i < strlen(expanded); i++)
+            {
+                *new_a = expanded[i];
+                new_a++;
+            }
+            free(expanded);
+            continue;
+        }
+        if (*oldstr == '`' && escaped == 0 && quotings != 1)
+        {
+            char *expanded = NULL;
+            expanded = expand_command(&oldstr, vars, '`');
 
             if (expanded == NULL)
             {

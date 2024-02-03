@@ -90,6 +90,14 @@ static int endofexp_bracket(struct lexer *lexer, char end)
     lexer->pos++;
     while (lexer->input[lexer->pos] != end)
     {
+        if (lexer->input[lexer->pos] == '\\'){
+            lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+                lexer->input[lexer->pos];
+            lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+                lexer->input[lexer->pos + 1];
+            lexer->pos += 2;
+            continue;
+        }
         if (lexer->input[lexer->pos] == '$')
         {
             if (!endofexp(lexer))
@@ -110,6 +118,7 @@ static int endofexp_bracket(struct lexer *lexer, char end)
         lexer->current_tok.value[strlen(lexer->current_tok.value)] =
             lexer->input[lexer->pos];
         lexer->pos++;
+
     }
 
     lexer->current_tok.value[strlen(lexer->current_tok.value)] =
@@ -128,9 +137,11 @@ static int endofexp(struct lexer *lexer)
         lexer->current_tok = new_tok(TOKEN_WORDS, val);
         addfront_free(lexer, lexer->current_tok);
     }
-    lexer->current_tok.value[strlen(lexer->current_tok.value)] =
-        lexer->input[lexer->pos];
-    lexer->pos++;
+    if (lexer->input[lexer->pos] != '`'){
+        lexer->current_tok.value[strlen(lexer->current_tok.value)] =
+            lexer->input[lexer->pos];
+        lexer->pos++;
+    }
     int res = 1;
     if (lexer->input[lexer->pos] == '{')
         res = endofexp_bracket(lexer, '}');
@@ -411,7 +422,7 @@ int set_spe1(struct lexer *lexer)
         is_spe(lexer);
         return 1;
     }
-    if (actu == '$')
+    if (actu == '$' || actu == '`')
     {
         if (endofexp(lexer))
             return 2;

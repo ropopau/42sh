@@ -32,6 +32,8 @@ struct hash_map_func
     size_t size;
 };
 
+extern struct hash_map *vars;
+
 size_t hash(const char *str);
 struct hash_map *hash_map_init(size_t size);
 bool hash_map_insert(struct hash_map *hash_map, char *key, char *value,

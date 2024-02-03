@@ -11,6 +11,9 @@
 #include "parser/parser.h"
 #include "usage/usage.h"
 
+
+struct hash_map *vars = NULL;
+
 static void free_launch(struct lexer *lexer, FILE *f, struct hash_map *vars)
 {
     lexer_free(lexer);
@@ -125,7 +128,7 @@ static void init_vars(struct hash_map *vars)
 int main(int argc, char *argv[])
 {
     int ret = 0;
-    struct hash_map *vars = hash_map_init(8);
+    vars = hash_map_init(8);
     vars->func = hash_map_func_init(8);
     init_vars(vars);
     if (argc == 1 && isatty(STDIN_FILENO) == 1)
@@ -137,7 +140,6 @@ int main(int argc, char *argv[])
             char *resu = fgets(buffer, 1024, stdin);
             if (resu == NULL)
             {
-                //             free(buffer);
                 break;
             }
             if (strcmp(buffer, "\n") == 0)
@@ -147,7 +149,6 @@ int main(int argc, char *argv[])
 
             FILE *file = fmemopen(buffer, strlen(buffer) + 1, "r");
             ret = launch(argc, argv, file, vars);
-            //           free(buffer);
         }
         return 2;
     }
