@@ -1,3 +1,8 @@
+#!/bin/sh
+
 aclocal
-autotool
-automake --add-missing
+libtoolize --force --copy
+autoconf
+automake --add-missing --copy
+
+
