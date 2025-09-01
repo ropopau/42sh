@@ -1,0 +1,3 @@
+aclocal
+autotool
+automake --add-missing
